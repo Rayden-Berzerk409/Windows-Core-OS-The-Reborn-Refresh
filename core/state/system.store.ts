@@ -9,6 +9,7 @@ import type {
   ShellStatus,
   UserPreferences,
   SetupActivationState,
+  SetupEditionState,
   ShellActivationState,
 } from '../types/system.types'
 
@@ -28,6 +29,7 @@ import {
   defaultPreferences,
   defaultShells,
   defaultSetupActivation,
+  defaultSetupEdition,
   defaultShellActivation,
 } from './system.defaults'
 
@@ -35,10 +37,39 @@ import {
   validateRegionalPreferences,
 } from '../regional'
 
-import { validateProductKey, isShellLicensed, licenseCatalog } from '../licensing'
+import { validateProductKey, isShellLicensed, licenseCatalog, getAvailableInstallationShells } from '../licensing'
 import type { LicenseEntitlement, ProductKeyValidationResult } from '../licensing'
 
+import { shellMetadataList, isShellId } from '../shells'
+
+function allowedSetupShells(activation: SetupActivationState) {
+  return getAvailableInstallationShells(
+    activation.status === 'accepted' ? activation.license : null,
+  )
+}
+
+function reconcileEdition(
+  edition: SetupEditionState,
+  activation: SetupActivationState,
+): SetupEditionState {
+  const allowed = allowedSetupShells(activation)
+  return {
+    selectedShell: allowed.includes(edition.selectedShell)
+      ? edition.selectedShell
+      : shellMetadataList.find(shell => allowed.includes(shell.id))?.id
+        ?? defaultSetupEdition.selectedShell,
+    installationTarget: null,
+  }
+}
+
 interface SystemStore {
+  setupEdition: SetupEditionState
+  selectSetupShell: (shell: ShellId) => boolean
+  reconcileSetupEdition: () => void
+  confirmInstallationTarget: () => boolean
+  clearInstallationTarget: () => void
+  resetSetupEdition: () => void
+
   /* LICENSING & ACTIVATION */
   setupActivation: SetupActivationState
   installedLicenses: readonly LicenseEntitlement[]
@@ -110,26 +141,74 @@ export const useSystemStore = create<SystemStore>()(
     (set, get) => ({
       /* LICENSING & ACTIVATION */
 
+      setupEdition: { ...defaultSetupEdition },
+
+      selectSetupShell: (shell) => {
+        const state = get()
+        if (!isShellId(shell) ||
+            !allowedSetupShells(state.setupActivation).includes(shell)) return false
+        if (state.setupEdition.selectedShell !== shell) {
+          set({ setupEdition: { selectedShell: shell, installationTarget: null } })
+        }
+        return true
+      },
+
+      reconcileSetupEdition: () =>
+        set(state => ({
+          setupEdition: reconcileEdition(state.setupEdition, state.setupActivation),
+        })),
+
+      confirmInstallationTarget: () => {
+        const { setupActivation, setupEdition } = get()
+        if (setupActivation.status !== 'accepted' &&
+            setupActivation.status !== 'skipped') return false
+        if (!isShellId(setupEdition.selectedShell) ||
+            !allowedSetupShells(setupActivation).includes(setupEdition.selectedShell)) return false
+        set({ setupEdition: { ...setupEdition, installationTarget: setupEdition.selectedShell } })
+        return true
+      },
+
+      clearInstallationTarget: () =>
+        set(state => ({
+          setupEdition: { ...state.setupEdition, installationTarget: null },
+        })),
+
+      resetSetupEdition: () =>
+        set(state => ({
+          setupEdition: reconcileEdition(defaultSetupEdition, state.setupActivation),
+        })),
+
       setupActivation: { ...defaultSetupActivation },
       installedLicenses: [],
       shellActivation: { ...defaultShellActivation },
 
       validateSetupProductKey: (key) => {
-        set({ setupActivation: { status: 'validating' } })
+        set(state => ({
+          setupActivation: { status: 'validating' },
+          setupEdition: { ...state.setupEdition, installationTarget: null },
+        }))
         const result = validateProductKey(key)
-        set({
-          setupActivation: result.valid
-            ? { status: 'accepted', license: result.license }
-            : { status: 'invalid', error: result.error },
-        })
+        const activation: SetupActivationState = result.valid
+          ? { status: 'accepted', license: result.license }
+          : { status: 'invalid', error: result.error }
+        set(state => ({
+          setupActivation: activation,
+          setupEdition: reconcileEdition(state.setupEdition, activation),
+        }))
         return result
       },
 
       skipSetupActivation: () =>
-        set({ setupActivation: { status: 'skipped' } }),
+        set(state => ({
+          setupActivation: { status: 'skipped' },
+          setupEdition: reconcileEdition(state.setupEdition, { status: 'skipped' }),
+        })),
 
       resetSetupActivation: () =>
-        set({ setupActivation: { ...defaultSetupActivation } }),
+        set(state => ({
+          setupActivation: { ...defaultSetupActivation },
+          setupEdition: reconcileEdition(state.setupEdition, defaultSetupActivation),
+        })),
 
       commitSetupLicense: () => {
         const activation = get().setupActivation
@@ -335,6 +414,7 @@ resetRegionalPreferences: () =>
       resetSystem: () =>
         set({
           phase: 'setup',
+          setupEdition: { ...defaultSetupEdition },
           setupActivation: { ...defaultSetupActivation },
           installedLicenses: [],
           shellActivation: { ...defaultShellActivation },

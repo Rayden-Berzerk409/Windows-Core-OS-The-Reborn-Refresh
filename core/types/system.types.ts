@@ -98,3 +98,9 @@ export type SetupActivationState =
   | { status: 'invalid'; error: ProductKeyValidationError }
 
 export type ShellActivationState = Record<ShellId, ActivationStatus>
+
+/* SETUP EDITION SELECTION */
+export interface SetupEditionState {
+  selectedShell: ShellId
+  installationTarget: ShellId | null
+}
