@@ -1,0 +1,366 @@
+
+/* ========================================
+   WCOS Selection Controls Foundation
+   ======================================== */
+
+.wcos-setup-selection-control {
+  --setup-selection-size: 20px;
+  --setup-selection-gap: 10px;
+
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+
+  box-sizing: border-box;
+
+  min-width: 0;
+  min-height: 32px;
+
+  padding: 6px 0;
+  gap: var(--setup-selection-gap);
+
+  color: var(--setup-control-text);
+
+  font-family: inherit;
+  font-size: var(--setup-control-font-size);
+  line-height: 1.4;
+
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ========================================
+   Native accessible input
+   ======================================== */
+
+.wcos-setup-selection-input {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ========================================
+   Shared visual indicator
+   ======================================== */
+
+.wcos-setup-selection-indicator {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  box-sizing: border-box;
+
+  width: var(--setup-selection-size);
+  height: var(--setup-selection-size);
+
+  border: 1px solid
+    var(--setup-control-secondary-text);
+
+  background-color:
+    var(--setup-control-background);
+
+  transition:
+    background-color var(--setup-control-motion)
+      var(--setup-control-easing),
+
+    border-color var(--setup-control-motion)
+      var(--setup-control-easing),
+
+    transform var(--setup-control-motion)
+      var(--setup-control-easing);
+}
+
+/* Hover */
+
+.wcos-setup-selection-control:hover
+.wcos-setup-selection-input:not(:disabled)
++ .wcos-setup-selection-indicator {
+  background-color: var(--setup-control-hover);
+  border-color: var(--setup-control-text);
+}
+
+/* Pressed */
+
+/* Pressed */
+
+.wcos-setup-selection-control:active
+.wcos-setup-selection-input:not(:disabled)
++ .wcos-setup-selection-indicator {
+  background-color: var(--setup-control-pressed);
+}
+
+/* Keyboard focus */
+
+.wcos-setup-selection-input:focus-visible
++ .wcos-setup-selection-indicator {
+  outline: 2px solid var(--setup-control-accent);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   Label and description
+   ======================================== */
+
+.wcos-setup-selection-content {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 4px;
+}
+
+.wcos-setup-selection-label {
+  color: var(--setup-control-text);
+
+  font-size: var(--setup-control-font-size);
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.wcos-setup-selection-description {
+  color: var(--setup-control-secondary-text);
+
+  font-size: var(--wcos-text-caption, 0.75rem);
+  line-height: 1.5;
+}
+
+/* ========================================
+   RadioButton
+   ======================================== */
+
+.wcos-setup-radio-indicator {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  box-sizing: border-box;
+
+  width: var(--setup-selection-size);
+  height: var(--setup-selection-size);
+
+  padding: 0;
+
+  border: 2px solid
+    var(--setup-control-secondary-text);
+
+  border-radius: 50%;
+}
+
+.wcos-setup-radio-dot {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+
+  background-color: var(--setup-control-accent);
+
+  opacity: 0;
+
+  transform: translate(-50%, -50%);
+
+  pointer-events: none;
+
+  transition:
+    opacity var(--setup-control-motion)
+      var(--setup-control-easing);
+}
+
+/* Selected */
+
+.wcos-setup-radio
+.wcos-setup-selection-input:checked
++ .wcos-setup-radio-indicator {
+  border: 2px solid var(--setup-control-accent);
+}
+
+.wcos-setup-radio
+.wcos-setup-selection-input:checked
++ .wcos-setup-radio-indicator
+.wcos-setup-radio-dot {
+  opacity: 1;
+}
+
+/* Selected hover */
+
+.wcos-setup-radio:hover
+.wcos-setup-selection-input:checked:not(:disabled)
++ .wcos-setup-radio-indicator {
+  border-color: var(--setup-control-accent);
+}
+
+/* ========================================
+   CheckBox
+   ======================================== */
+
+.wcos-setup-checkbox-indicator {
+  border-radius: var(--setup-control-radius);
+
+  color: var(--setup-control-accent-text);
+}
+
+.wcos-setup-checkbox-checkmark,
+.wcos-setup-checkbox-mixed {
+  position: absolute;
+
+  width: 16px;
+  height: 16px;
+
+  opacity: 0;
+  transform: scale(0.5);
+
+  transition:
+    opacity var(--setup-control-motion)
+      var(--setup-control-easing),
+
+    transform var(--setup-control-motion)
+      var(--setup-control-easing);
+}
+
+/* Checked and indeterminate surfaces */
+
+.wcos-setup-checkbox
+.wcos-setup-selection-input:checked
++ .wcos-setup-checkbox-indicator,
+
+.wcos-setup-checkbox
+.wcos-setup-selection-input:indeterminate
++ .wcos-setup-checkbox-indicator {
+  background-color: var(--setup-control-accent);
+  border-color: var(--setup-control-accent);
+}
+
+/* Checked icon */
+
+.wcos-setup-checkbox
+.wcos-setup-selection-input:checked:not(:indeterminate)
++ .wcos-setup-checkbox-indicator
+.wcos-setup-checkbox-checkmark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Indeterminate icon */
+
+.wcos-setup-checkbox
+.wcos-setup-selection-input:indeterminate
++ .wcos-setup-checkbox-indicator
+.wcos-setup-checkbox-mixed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Checked hover */
+
+.wcos-setup-checkbox:hover
+.wcos-setup-selection-input:checked:not(:disabled)
++ .wcos-setup-checkbox-indicator,
+
+.wcos-setup-checkbox:hover
+.wcos-setup-selection-input:indeterminate:not(:disabled)
++ .wcos-setup-checkbox-indicator {
+  background-color: var(--setup-control-accent);
+  border-color: var(--setup-control-accent);
+
+  filter: brightness(0.94);
+}
+
+/* ========================================
+   Disabled state
+   ======================================== */
+
+.wcos-setup-selection-control[data-disabled="true"] {
+  opacity: var(--setup-control-disabled-opacity);
+  cursor: default;
+}
+
+/* ========================================
+   Selection groups
+   ======================================== */
+
+.wcos-setup-selection-group {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  padding: 0;
+  margin: 0;
+
+  gap: 6px;
+
+  border: none;
+}
+
+.wcos-setup-selection-group legend {
+  margin-bottom: 8px;
+  padding: 0;
+
+  color: var(--setup-control-text);
+
+  font-size: var(--setup-control-font-size);
+  font-weight: 500;
+}
+
+/* ========================================
+   High contrast
+   ======================================== */
+
+@media (forced-colors: active) {
+  .wcos-setup-selection-indicator {
+    border-color: ButtonText;
+  }
+
+  .wcos-setup-selection-input:checked
+  + .wcos-setup-selection-indicator,
+
+  .wcos-setup-selection-input:indeterminate
+  + .wcos-setup-selection-indicator {
+    forced-color-adjust: none;
+
+    border-color: Highlight;
+  }
+
+  .wcos-setup-radio-dot {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+
+  .wcos-setup-checkbox
+  .wcos-setup-selection-input:checked
+  + .wcos-setup-checkbox-indicator,
+
+  .wcos-setup-checkbox
+  .wcos-setup-selection-input:indeterminate
+  + .wcos-setup-checkbox-indicator {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .wcos-setup-selection-input:focus-visible
+  + .wcos-setup-selection-indicator {
+    outline-color: Highlight;
+  }
+}

@@ -1,0 +1,336 @@
+
+/* ========================================
+   WCOS Setup ProgressBar Foundation
+   ======================================== */
+
+.wcos-setup-progress {
+  --setup-progress-color:
+    var(--setup-control-accent, #60cdff);
+
+  --setup-progress-track-color:
+    var(--setup-control-border, #555555);
+
+  --setup-progress-duration:
+  var(--setup-progress-determinate-duration, 320ms);
+
+--setup-progress-easing:
+  var(
+    --setup-progress-determinate-easing,
+    cubic-bezier(0.16, 1, 0.3, 1)
+  );
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: 10px;
+
+  color: var(--setup-control-text, inherit);
+
+  font-family: inherit;
+  font-size: var(--setup-control-font-size, 0.875rem);
+}
+
+/* ========================================
+   Header
+   ======================================== */
+
+.wcos-setup-progress-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+
+  min-width: 0;
+  gap: 16px;
+}
+
+.wcos-setup-progress-label {
+  min-width: 0;
+
+  font-weight: 400;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.wcos-setup-progress-percentage {
+  flex-shrink: 0;
+
+  margin-inline-start: auto;
+
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+/* ========================================
+   Progress track
+   ======================================== */
+
+.wcos-setup-progress-track {
+  position: relative;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  height: var(--setup-progress-thickness, 4px);
+
+  overflow: hidden;
+
+  border-radius: 4px;
+
+  background-color:
+    var(--setup-progress-track-color);
+}
+
+/* ========================================
+   Progress fill
+   ======================================== */
+
+.wcos-setup-progress-fill {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: var(--setup-progress-value, 0%);
+  height: 100%;
+
+  border-radius: inherit;
+
+  background-color: var(--setup-progress-color);
+
+  transition:
+    width var(--setup-progress-duration)
+      var(--setup-progress-easing),
+
+    background-color var(--setup-control-motion, 150ms)
+      var(--setup-control-easing, ease-out);
+}
+
+/* ========================================
+   Determinate mode
+   ======================================== */
+
+.wcos-setup-progress[data-mode="determinate"]
+.wcos-setup-progress-fill {
+  animation: none;
+  transform: none;
+}
+
+
+
+/* ========================================
+   Indeterminate mode
+   Continuous Elastic Motion — V4
+   ======================================== */
+
+.wcos-setup-progress[data-mode="indeterminate"]
+.wcos-setup-progress-fill {
+  width: 35%;
+
+  transition: none;
+
+  animation:
+    wcos-setup-progress-slide
+    var(--setup-progress-indeterminate-duration, 2000ms)
+    var(--setup-progress-indeterminate-easing, linear)
+    infinite;
+}
+
+@keyframes wcos-setup-progress-slide {
+
+  /* Left endpoint — Maximum compression */
+
+  0%, 100% {
+    left: 0%;
+    width: 26%;
+  }
+
+  /* Left endpoint — Elastic release */
+
+  3% {
+    left: 0%;
+    width: 30%;
+  }
+
+  6% {
+    left: 2%;
+    width: 35%;
+  }
+
+  /* Rightward acceleration */
+
+  10% {
+    left: 7%;
+    width: 35%;
+  }
+
+  /* Rightward travel */
+
+  40% {
+    left: 58%;
+    width: 35%;
+  }
+
+  /* Right endpoint — Approach */
+
+  44% {
+    left: 63%;
+    width: 35%;
+  }
+
+  /* Right endpoint — Compression */
+
+  47% {
+    left: 70%;
+    width: 30%;
+  }
+
+  50% {
+    left: 74%;
+    width: 26%;
+  }
+
+  /* Right endpoint — Elastic release */
+
+  53% {
+    left: 70%;
+    width: 30%;
+  }
+
+  56% {
+    left: 63%;
+    width: 35%;
+  }
+
+  /* Leftward acceleration */
+
+  60% {
+    left: 58%;
+    width: 35%;
+  }
+
+  /* Leftward travel */
+
+  90% {
+    left: 7%;
+    width: 35%;
+  }
+
+  /* Left endpoint — Approach */
+
+  94% {
+    left: 2%;
+    width: 35%;
+  }
+
+  /* Left endpoint — Compression */
+
+  97% {
+    left: 0%;
+    width: 30%;
+  }
+}
+
+
+
+/* ========================================
+   Operation states
+   ======================================== */
+
+.wcos-setup-progress[data-status="paused"] {
+  --setup-progress-color:
+    var(--setup-control-warning, #f5b942);
+}
+
+.wcos-setup-progress[data-status="error"] {
+  --setup-progress-color:
+    var(--setup-control-error, #e85c5c);
+}
+
+.wcos-setup-progress[data-status="success"] {
+  --setup-progress-color:
+    var(--setup-control-success, #45b86b);
+}
+
+/* Pause an indeterminate operation */
+
+.wcos-setup-progress[data-status="paused"]
+.wcos-setup-progress-fill,
+
+.wcos-setup-progress[data-status="error"]
+.wcos-setup-progress-fill {
+  animation-play-state: paused;
+}
+
+/* ========================================
+   Description and status
+   ======================================== */
+
+.wcos-setup-progress-description {
+  color: var(--setup-control-secondary-text, inherit);
+
+  font-size: var(--wcos-text-caption, 0.75rem);
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.wcos-setup-progress-status {
+  font-weight: 500;
+}
+
+/* ========================================
+   Reduced Motion — Global & Local
+   ======================================== */
+
+/* Global SetupControls preference */
+
+.wcos-setup-controls[data-reduced-motion="true"]
+.wcos-setup-progress-fill,
+
+/* Local component preference */
+
+.wcos-setup-progress[data-reduced-motion="true"]
+.wcos-setup-progress-fill,
+
+/* Global WCOS accessibility preference */
+
+[data-motion="reduced"]
+.wcos-setup-progress-fill {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+/* Operating system preference */
+
+@media (prefers-reduced-motion: reduce) {
+  .wcos-setup-progress-fill {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ========================================
+   High Contrast
+   ======================================== */
+
+@media (forced-colors: active) {
+  .wcos-setup-progress-track {
+    forced-color-adjust: none;
+
+    background-color: Canvas;
+
+    outline: 1px solid CanvasText;
+  }
+
+  .wcos-setup-progress-fill {
+    forced-color-adjust: none;
+
+    background-color: Highlight;
+  }
+}

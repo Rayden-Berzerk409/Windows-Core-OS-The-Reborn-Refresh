@@ -1,0 +1,59 @@
+import type { SetupActivationState, ShellActivationState } from '../types/system.types'
+
+
+import type {
+  ShellId,
+  ShellStatus,
+  UserPreferences,
+} from '../types/system.types'
+
+import {
+  detectRegionalPreferences,
+} from '../regional'
+
+/* DEFAULT USER PREFERENCES */
+
+export const defaultPreferences: UserPreferences = {
+  theme: 'dark',
+
+  accentColor: '#0078D4',
+
+  graphicsQuality: 'full',
+
+  adaptiveRendering: false,
+
+  transparency: true,
+
+  motion: 'system',
+
+  textScale: 100,
+
+  experienceMode: 'authentic',
+
+  ...detectRegionalPreferences(),
+}
+
+/* INITIAL SHELL AVAILABILITY */
+
+export const defaultShells:
+  Record<ShellId, ShellStatus> = {
+    'windows-10x': 'unavailable',
+    aruba: 'unavailable',
+    scarlett: 'unavailable',
+    oasis: 'unavailable',
+    kiosk: 'unavailable',
+  }
+
+/* INITIAL ACTIVATION STATE */
+
+export const defaultSetupActivation: SetupActivationState = {
+  status: 'idle',
+}
+
+export const defaultShellActivation: ShellActivationState = {
+  'windows-10x': 'unactivated',
+  aruba: 'unactivated',
+  scarlett: 'unactivated',
+  oasis: 'unactivated',
+  kiosk: 'unactivated',
+}

@@ -1,0 +1,287 @@
+
+/* ========================================
+   WCOS Setup SelectionList
+   ======================================== */
+
+.wcos-setup-selection-list {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: 8px;
+
+  color: var(--setup-control-text);
+  font-size: var(--setup-control-font-size);
+}
+
+/* ========================================
+   List surface
+   ======================================== */
+
+.wcos-setup-list-surface {
+  box-sizing: border-box;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 4px;
+
+  border: 1px solid var(--setup-control-border);
+  border-radius: 6px;
+
+  background-color: var(--setup-control-flyout);
+}
+
+/* ========================================
+   Column headers
+   ======================================== */
+
+.wcos-setup-list-header {
+  display: grid;
+
+  grid-template-columns:
+    var(--setup-list-columns);
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 8px 12px 8px 20px;
+
+  margin-bottom: 4px;
+
+  border-bottom: 1px solid
+    var(--setup-control-border);
+
+  color: var(--setup-control-secondary-text);
+
+  font-size: var(--wcos-text-caption, 0.75rem);
+  font-weight: 500;
+}
+
+.wcos-setup-list-header > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Scrollable list body
+   ======================================== */
+
+.wcos-setup-list-body {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  max-height: var(--setup-list-max-height);
+
+  gap: 2px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+
+  border-radius: 4px;
+  outline: none;
+}
+
+.wcos-setup-list-body:focus-visible {
+  outline: 2px solid var(--setup-control-accent);
+  outline-offset: -2px;
+}
+
+/* ========================================
+   Selectable rows
+   ======================================== */
+
+.wcos-setup-list-row {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    var(--setup-list-columns);
+
+  align-items: center;
+
+  box-sizing: border-box;
+
+  min-width: 0;
+  min-height: 36px;
+
+  padding: 8px 12px 8px 20px;
+  gap: 12px;
+
+  border-radius: 4px;
+
+  background-color: transparent;
+
+  color: var(--setup-control-text);
+
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    background-color var(--setup-control-motion)
+      var(--setup-control-easing);
+}
+
+.wcos-setup-list-row:hover:not(
+  [aria-disabled="true"]
+) {
+  background-color: var(--setup-control-hover);
+}
+
+.wcos-setup-list-row:active:not(
+  [aria-disabled="true"]
+) {
+  background-color: var(--setup-control-pressed);
+}
+
+/* Selected row */
+
+.wcos-setup-list-row[aria-selected="true"] {
+  background-color: var(--setup-control-selection);
+}
+
+.wcos-setup-list-row[aria-selected="true"]:hover:not(
+  [aria-disabled="true"]
+) {
+  background-color: var(--setup-control-hover);
+}
+
+/* ========================================
+   Selection indicator
+   ======================================== */
+
+.wcos-setup-list-indicator {
+  position: absolute;
+
+  top: 50%;
+  left: 7px;
+
+  width: 3px;
+  height: 18px;
+
+  border-radius: 2px;
+
+  background-color: var(--setup-control-accent);
+
+  opacity: 0;
+
+  transform: translateY(-50%);
+
+  pointer-events: none;
+
+  transition:
+    opacity var(--setup-control-motion)
+      var(--setup-control-easing);
+}
+
+.wcos-setup-list-row[aria-selected="true"]
+.wcos-setup-list-indicator {
+  opacity: 1;
+}
+
+/* ========================================
+   Cells
+   ======================================== */
+
+.wcos-setup-list-cell {
+  min-width: 0;
+
+  font-size: var(--setup-control-font-size);
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Selected item description
+   ======================================== */
+
+.wcos-setup-list-description {
+  min-height: 3em;
+
+  color: var(--setup-control-secondary-text);
+
+  font-size: var(--wcos-text-caption, 0.75rem);
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Empty and disabled states
+   ======================================== */
+
+.wcos-setup-list-empty {
+  padding: 16px 12px;
+
+  color: var(--setup-control-secondary-text);
+
+  text-align: center;
+}
+
+.wcos-setup-list-row[aria-disabled="true"] {
+  opacity: var(--setup-control-disabled-opacity, 0.45);
+
+  cursor: default;
+}
+
+.wcos-setup-selection-list[data-disabled="true"]
+.wcos-setup-list-body {
+  pointer-events: none;
+}
+
+/* ========================================
+   Screen reader text
+   ======================================== */
+
+.wcos-setup-list-sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ========================================
+   Accessibility
+   ======================================== */
+
+@media (forced-colors: active) {
+  .wcos-setup-list-row[aria-selected="true"] {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+
+  .wcos-setup-list-indicator {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+
+  .wcos-setup-list-body:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wcos-setup-list-row,
+  .wcos-setup-list-indicator {
+    transition: none;
+  }
+}

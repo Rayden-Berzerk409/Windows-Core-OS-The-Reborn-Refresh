@@ -1,0 +1,22 @@
+{
+  "actions": {
+    "next": "Next",
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "continue": "Continue",
+    "install": "Install",
+    "restart": "Restart",
+    "retry": "Try again",
+    "apply": "Apply",
+    "accept": "Accept",
+    "repair": "Repair your computer"
+  },
+  "status": {
+    "loading": "Loading",
+    "preparing": "Preparing",
+    "completed": "Completed",
+    "paused": "Paused",
+    "error": "Error"
+  }
+}

@@ -1,0 +1,72 @@
+
+/* ========================================
+   WCOS Windows Setup
+   Language & Regional Configuration
+   ======================================== */
+
+.wcos-language-screen {
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* REGIONAL CONFIGURATION FIELD */
+
+.wcos-language-screen-field {
+  display: grid;
+
+  grid-template-columns: 24px minmax(0, 1fr);
+
+  align-items: center;
+  column-gap: 16px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* FLUENT SYSTEM ICON */
+
+.wcos-language-screen-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+
+  color: inherit;
+  opacity: 0.85;
+
+  flex-shrink: 0;
+}
+
+.wcos-language-screen-icon svg {
+  display: block;
+
+  width: 24px;
+  height: 24px;
+}
+
+/* CONTROL CONTAINER */
+
+.wcos-language-screen-control {
+  width: 100%;
+  min-width: 0;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 480px) {
+  .wcos-language-screen {
+    gap: 16px;
+  }
+
+  .wcos-language-screen-field {
+    column-gap: 12px;
+  }
+}

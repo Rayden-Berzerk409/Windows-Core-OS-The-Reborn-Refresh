@@ -1,0 +1,65 @@
+
+/* ==================================================
+   WCOS Theme System
+   ================================================== */
+
+/* LIGHT THEME */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --wcos-accent: #0067c0;
+  --wcos-accent-text: #ffffff;
+
+  --wcos-background: #f3f3f3;
+  --wcos-surface: #ffffff;
+  --wcos-surface-secondary: #f9f9f9;
+
+  --wcos-text-primary: #1a1a1a;
+  --wcos-text-secondary: #616161;
+  --wcos-text-disabled: #9e9e9e;
+
+  --wcos-border: rgba(0, 0, 0, 0.14);
+  --wcos-divider: rgba(0, 0, 0, 0.08);
+
+  --wcos-control-background: rgba(255, 255, 255, 0.8);
+  --wcos-control-hover: rgba(0, 0, 0, 0.04);
+  --wcos-control-pressed: rgba(0, 0, 0, 0.08);
+
+  --wcos-acrylic-tint: rgba(243, 243, 243, 0.72);
+  --wcos-mica-tint: #f3f3f3;
+
+  --wcos-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.16);
+}
+
+/* DARK THEME */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --wcos-accent: #60cdff;
+  --wcos-accent-text: #003047;
+
+  --wcos-background: #202020;
+  --wcos-surface: #272727;
+  --wcos-surface-secondary: #2c2c2c;
+
+  --wcos-text-primary: #ffffff;
+  --wcos-text-secondary: #c5c5c5;
+  --wcos-text-disabled: #777777;
+
+  --wcos-border: rgba(255, 255, 255, 0.14);
+  --wcos-divider: rgba(255, 255, 255, 0.08);
+
+  --wcos-control-background: rgba(255, 255, 255, 0.06);
+  --wcos-control-hover: rgba(255, 255, 255, 0.09);
+  --wcos-control-pressed: rgba(255, 255, 255, 0.04);
+
+  --wcos-acrylic-tint: rgba(32, 32, 32, 0.72);
+  --wcos-mica-tint: #202020;
+
+  --wcos-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4);
+}

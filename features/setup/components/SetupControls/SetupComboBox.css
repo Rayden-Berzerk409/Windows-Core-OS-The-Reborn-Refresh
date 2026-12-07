@@ -1,0 +1,217 @@
+
+/* ========================================
+   WCOS Setup ComboBox
+   ======================================== */
+
+.wcos-setup-combobox {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.wcos-setup-combobox[data-open="true"] {
+  z-index: 20;
+}
+
+.wcos-setup-combobox-container {
+  position: relative;
+  min-width: 0;
+}
+
+/* Trigger */
+
+.wcos-setup-combobox-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  gap: 12px;
+
+  text-align: left;
+  cursor: pointer;
+}
+
+.wcos-setup-combobox-trigger:active:not(:disabled) {
+  background-color: var(--setup-control-pressed);
+}
+
+.wcos-setup-combobox-trigger:disabled {
+  cursor: default;
+}
+
+.wcos-setup-combobox-value {
+  flex: 1;
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+/* Fluent Chevron */
+
+.wcos-setup-combobox-chevron {
+  flex-shrink: 0;
+
+  width: 16px;
+  height: 16px;
+
+  color: var(--setup-control-secondary-text);
+
+  transition:
+    transform var(--setup-control-motion)
+    var(--setup-control-easing);
+}
+
+.wcos-setup-combobox[data-open="true"]
+.wcos-setup-combobox-chevron {
+  transform: rotate(180deg);
+}
+
+/* ========================================
+   Flyout
+   ======================================== */
+
+.wcos-setup-combobox-flyout {
+  position: absolute;
+
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+
+  z-index: 30;
+
+  box-sizing: border-box;
+
+  max-height: 240px;
+  padding: 4px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  border: 1px solid var(--setup-control-border);
+  border-radius: 6px;
+
+  background-color: var(--setup-control-flyout);
+
+  box-shadow:
+    0 8px 24px rgb(0 0 0 / 24%),
+    0 2px 6px rgb(0 0 0 / 12%);
+
+  animation:
+    wcos-setup-combobox-enter
+    var(--setup-flyout-motion)
+    var(--setup-control-easing)
+    both;
+
+  scrollbar-width: thin;
+}
+
+/* ========================================
+   Options
+   ======================================== */
+
+.wcos-setup-combobox-option {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  box-sizing: border-box;
+
+  min-height: 36px;
+
+  padding: 8px 12px 8px 20px;
+
+  border-radius: 4px;
+
+  color: var(--setup-control-text);
+
+  font-size: var(--setup-control-font-size);
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    background-color var(--setup-control-motion)
+    var(--setup-control-easing);
+}
+
+/* Selected option */
+
+.wcos-setup-combobox-option[aria-selected="true"] {
+  background-color: var(--setup-control-selection);
+}
+
+/* Hover and keyboard navigation */
+
+.wcos-setup-combobox-option:hover,
+.wcos-setup-combobox-option[data-active="true"] {
+  background-color: var(--setup-control-hover);
+}
+
+.wcos-setup-combobox-option:active {
+  background-color: var(--setup-control-pressed);
+}
+
+/* Selection indicator */
+
+.wcos-setup-combobox-indicator {
+  position: absolute;
+
+  top: 50%;
+  left: 7px;
+
+  width: 3px;
+  height: 16px;
+
+  border-radius: 2px;
+
+  background-color: var(--setup-control-accent);
+
+  opacity: 0;
+
+  transform: translateY(-50%);
+
+  transition:
+    opacity var(--setup-control-motion)
+    var(--setup-control-easing);
+}
+
+.wcos-setup-combobox-option[aria-selected="true"]
+.wcos-setup-combobox-indicator {
+  opacity: 1;
+}
+
+/* ========================================
+   Motion
+   ======================================== */
+
+@keyframes wcos-setup-combobox-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* High contrast */
+
+@media (forced-colors: active) {
+  .wcos-setup-combobox-option[aria-selected="true"] {
+    outline: 1px solid Highlight;
+  }
+
+  .wcos-setup-combobox-indicator {
+    background-color: Highlight;
+  }
+}

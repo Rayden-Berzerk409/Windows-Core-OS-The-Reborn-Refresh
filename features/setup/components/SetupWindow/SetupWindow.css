@@ -1,0 +1,112 @@
+
+.wcos-setup-window {
+  --setup-window-width: 1000px;
+  --setup-window-min-height: 560px;
+  --setup-titlebar-height: 40px;
+  --setup-branding-width: 44%;
+
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  grid-template-columns:
+    var(--setup-branding-width)
+    minmax(0, 1fr);
+
+  width: min(100%, var(--setup-window-width));
+  min-height: var(--setup-window-min-height);
+
+  box-sizing: border-box;
+
+  color: var(--wcos-text-primary);
+
+  border: 1px solid rgb(128 128 128 / 35%);
+  border-radius: var(--wcos-radius-standard, 6px);
+
+  overflow: hidden;
+}
+
+/* Title bar slot */
+
+.wcos-setup-window-titlebar {
+  position: absolute;
+  inset: 0 0 auto;
+
+  z-index: 10;
+  height: var(--setup-titlebar-height);
+}
+
+/* Branding slot */
+
+.wcos-setup-window-branding {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Functional panel */
+
+.wcos-setup-window-functional {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 24px;
+  padding: 76px 48px 48px;
+}
+
+/* Main content slot */
+
+.wcos-setup-window-content {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-width: 0;
+}
+
+/* Navigation slot */
+
+.wcos-setup-window-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Layout without branding */
+
+.wcos-setup-window[data-has-branding="false"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Compact displays */
+
+@media (max-width: 768px) {
+  .wcos-setup-window {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .wcos-setup-window-branding {
+    min-height: 220px;
+    padding-top: var(--setup-titlebar-height);
+  }
+
+  .wcos-setup-window-functional {
+    padding: 32px 24px;
+  }
+
+  .wcos-setup-window[data-has-branding="false"]
+  .wcos-setup-window-functional {
+    padding-top: 64px;
+  }
+}

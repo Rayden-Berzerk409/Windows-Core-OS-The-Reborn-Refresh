@@ -1,0 +1,135 @@
+
+/* ==================================================
+   WINDOWS CORE OS — THE REBORN: REFRESH
+   WCOS Accessibility System v1.0
+   ================================================== */
+
+/* ACCESSIBILITY TOKENS */
+
+:root {
+  --wcos-text-scale: 1;
+  --wcos-focus-width: 2px;
+  --wcos-focus-offset: 2px;
+  --wcos-focus-color: var(--wcos-accent);
+}
+
+/* TEXT SCALING */
+
+[data-text-scale="100"] {
+  --wcos-text-scale: 1;
+}
+
+[data-text-scale="125"] {
+  --wcos-text-scale: 1.25;
+}
+
+[data-text-scale="150"] {
+  --wcos-text-scale: 1.5;
+}
+
+[data-text-scale="175"] {
+  --wcos-text-scale: 1.75;
+}
+
+[data-text-scale="200"] {
+  --wcos-text-scale: 2;
+}
+
+/* APPLY TEXT SCALING TO THE EXPERIENCE */
+
+[data-text-scale] {
+  font-size: var(--wcos-text-body);
+}
+
+/* KEYBOARD FOCUS */
+
+:focus-visible {
+  outline:
+    var(--wcos-focus-width)
+    solid var(--wcos-focus-color);
+
+  outline-offset: var(--wcos-focus-offset);
+}
+
+/* SCREEN READER UTILITIES */
+
+.wcos-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* REDUCED MOTION — MANUAL PREFERENCE */
+
+[data-motion="reduced"] {
+  --wcos-motion-instant: 0ms;
+  --wcos-motion-micro: 0ms;
+  --wcos-motion-fast: 0ms;
+  --wcos-motion-standard: 0ms;
+  --wcos-motion-extended: 0ms;
+  --wcos-motion-spatial: 0ms;
+  --wcos-motion-expressive: 0ms;
+  --wcos-motion-cinematic: 0ms;
+
+  --wcos-motion-hover: 0ms;
+  --wcos-motion-pressed: 0ms;
+  --wcos-motion-toggle: 0ms;
+  --wcos-motion-checkbox: 0ms;
+
+  --wcos-motion-window: 0ms;
+  --wcos-motion-shell: 0ms;
+  --wcos-motion-shell-opacity: 0ms;
+  --wcos-motion-context-menu: 0ms;
+  --wcos-motion-app-preview: 0ms;
+  --wcos-motion-tooltip: 0ms;
+  --wcos-motion-toast: 0ms;
+  --wcos-motion-dialog: 0ms;
+
+  --wcos-motion-navigation: 0ms;
+  --wcos-motion-setup: 0ms;
+  --wcos-motion-oobe: 0ms;
+  --wcos-motion-lockscreen: 0ms;
+  --wcos-motion-signin: 0ms;
+  --wcos-motion-theme: 0ms;
+  --wcos-motion-live-transition: 0ms;
+}
+
+
+/* EFFECTIVE REDUCED MOTION */
+
+[data-motion="reduced"] .wcos-decorative-motion {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+[data-motion="reduced"] .wcos-motion-preview:hover {
+  transform: none;
+}
+
+
+/* HOST SYSTEM — HIGH CONTRAST */
+
+@media (forced-colors: active) {
+  .wcos-acrylic,
+  .wcos-mica,
+  .wcos-solid,
+  .wcos-background-blur {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

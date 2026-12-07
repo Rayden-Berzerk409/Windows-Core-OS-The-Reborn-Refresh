@@ -1,0 +1,97 @@
+
+/* ==================================================
+   WCOS Fluent Material Implementations
+   ================================================== */
+
+/* ACRYLIC MATERIAL */
+
+.wcos-acrylic {
+  background-color: var(--wcos-surface);
+
+  border:
+    var(--wcos-material-border-width)
+    solid var(--wcos-border);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .wcos-acrylic {
+    background-color: var(--wcos-acrylic-tint);
+
+    backdrop-filter:
+      blur(var(--wcos-acrylic-blur))
+      saturate(var(--wcos-acrylic-saturation));
+  }
+}
+
+/* MICA MATERIAL */
+
+.wcos-mica {
+  background-color: var(--wcos-mica-tint);
+
+  background-color: color-mix(
+    in srgb,
+    var(--wcos-mica-tint) var(--wcos-mica-opacity),
+    var(--wcos-wallpaper-tint, var(--wcos-accent))
+  );
+
+  border:
+    var(--wcos-material-border-width)
+    solid var(--wcos-border);
+}
+
+/* SOLID MATERIAL */
+
+.wcos-solid {
+  background-color: var(--wcos-surface);
+
+  border:
+    var(--wcos-material-border-width)
+    solid var(--wcos-border);
+}
+
+/* BACKGROUND BLUR MATERIAL */
+
+.wcos-background-blur {
+  background-color: var(--wcos-background);
+
+  backdrop-filter:
+    blur(var(--wcos-background-blur));
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .wcos-background-blur {
+    background-color: color-mix(
+      in srgb,
+      var(--wcos-background) 25%,
+      transparent
+    );
+  }
+}
+
+/* ELEVATION UTILITIES */
+
+.wcos-elevation-low {
+  box-shadow: var(--wcos-elevation-low);
+}
+
+.wcos-elevation-medium {
+  box-shadow: var(--wcos-elevation-medium);
+}
+
+.wcos-elevation-high {
+  box-shadow: var(--wcos-elevation-high);
+}
+
+/* PERFORMANCE FALLBACKS */
+
+[data-quality="performance"] .wcos-acrylic,
+[data-quality="performance"] .wcos-background-blur,
+[data-transparency="disabled"] .wcos-acrylic,
+[data-transparency="disabled"] .wcos-background-blur {
+  backdrop-filter: none;
+  background-color: var(--wcos-surface);
+}
+
+[data-transparency="disabled"] .wcos-mica {
+  background-color: var(--wcos-surface);
+}

@@ -1,0 +1,59 @@
+
+@import "tailwindcss";
+
+@import "./design-system/tokens/design-tokens.css";
+@import "./design-system/tokens/motion-tokens.css";
+@import "./design-system/tokens/material-tokens.css";
+
+@import "./design-system/themes/themes.css";
+@import "./design-system/materials/materials.css";
+@import "./design-system/accessibility/accessibility.css";
+@import "./design-system/motion/motion-preview.css";
+
+/* WCOS GLOBAL FOUNDATION */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--wcos-font-system);
+  font-size: var(--wcos-text-body);
+  font-weight: 400;
+
+  background: var(--wcos-background);
+  color: var(--wcos-text-primary);
+
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+::selection {
+  background: var(--wcos-accent);
+  color: var(--wcos-accent-text);
+}

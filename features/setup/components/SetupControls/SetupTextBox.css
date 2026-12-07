@@ -1,0 +1,217 @@
+
+/* ========================================
+   WCOS Setup TextBox
+   ======================================== */
+
+.wcos-setup-textbox {
+  --setup-textbox-focus-background: #202020;
+  --setup-textbox-error: #ff99a4;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* Light theme */
+
+.wcos-setup-controls[data-theme="light"]
+.wcos-setup-textbox {
+  --setup-textbox-focus-background: #ffffff;
+  --setup-textbox-error: #c42b1c;
+}
+
+/* ========================================
+   TextBox surface
+   ======================================== */
+
+.wcos-setup-textbox-surface {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  cursor: text;
+}
+
+.wcos-setup-textbox-surface:focus-within {
+  background-color:
+    var(--setup-textbox-focus-background);
+
+  border-color: var(--setup-control-border-hover);
+}
+
+/* ========================================
+   Native input
+   ======================================== */
+
+.wcos-setup-textbox-input {
+  flex: 1;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  min-width: 0;
+  min-height: calc(var(--setup-control-height) - 2px);
+
+  padding: 7px var(--setup-control-padding);
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: var(--setup-control-text);
+  caret-color: var(--setup-control-text);
+
+  font: inherit;
+  line-height: 1.4;
+}
+
+.wcos-setup-textbox-input::placeholder {
+  color: var(--setup-control-secondary-text);
+  opacity: 1;
+}
+
+.wcos-setup-textbox-input::selection {
+  background-color: var(--setup-control-accent);
+  color: var(--setup-control-accent-text);
+}
+
+/* ========================================
+   Fluent focus indicator
+   ======================================== */
+
+.wcos-setup-textbox-indicator {
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  height: 2px;
+
+  background-color: var(--setup-control-accent);
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    opacity var(--setup-control-motion)
+    var(--setup-control-easing);
+}
+
+.wcos-setup-textbox-surface:focus-within
+.wcos-setup-textbox-indicator {
+  opacity: 1;
+}
+
+/* ========================================
+   Clear button
+   ======================================== */
+
+.wcos-setup-textbox-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 28px;
+  height: 28px;
+
+  margin-right: 4px;
+
+  border: none;
+  border-radius: var(--setup-control-radius);
+
+  background: transparent;
+
+  color: var(--setup-control-secondary-text);
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--setup-control-motion)
+    var(--setup-control-easing);
+}
+
+.wcos-setup-textbox-clear:hover {
+  background-color: var(--setup-control-selection);
+  color: var(--setup-control-text);
+}
+
+.wcos-setup-textbox-clear:active {
+  background-color: var(--setup-control-pressed);
+}
+
+.wcos-setup-textbox-clear:focus-visible {
+  outline: 2px solid var(--setup-control-accent);
+  outline-offset: -2px;
+}
+
+/* ========================================
+   Validation error
+   ======================================== */
+
+.wcos-setup-textbox[data-invalid="true"]
+.wcos-setup-textbox-surface {
+  border-color: var(--setup-textbox-error);
+}
+
+.wcos-setup-textbox[data-invalid="true"]
+.wcos-setup-textbox-indicator {
+  background-color: var(--setup-textbox-error);
+  opacity: 1;
+}
+
+.wcos-setup-textbox-error {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 6px;
+
+  color: var(--setup-textbox-error);
+
+  font-size: var(--wcos-text-caption, 0.75rem);
+  line-height: 1.5;
+}
+
+.wcos-setup-textbox-error svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ========================================
+   Disabled and read-only states
+   ======================================== */
+
+.wcos-setup-textbox[data-disabled="true"]
+.wcos-setup-textbox-surface,
+.wcos-setup-textbox-input:disabled {
+  cursor: default;
+}
+
+.wcos-setup-textbox[data-readonly="true"]
+.wcos-setup-textbox-surface {
+  background-color: var(--setup-control-pressed);
+}
+
+/* High contrast */
+
+@media (forced-colors: active) {
+  .wcos-setup-textbox-surface:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .wcos-setup-textbox-indicator {
+    background-color: Highlight;
+  }
+}

@@ -1,0 +1,19 @@
+
+{
+  "formats": {
+    "es-CO": "Español (Colombia)",
+    "es-ES": "Español (España)",
+    "es-MX": "Español (México)",
+    "en-US": "Inglés (Estados Unidos)",
+    "en-GB": "Inglés (Reino Unido)",
+    "pt-BR": "Portugués (Brasil)"
+  },
+  "keyboards": {
+    "latam": "Latinoamérica",
+    "es": "Español",
+    "us": "Estados Unidos",
+    "us-intl": "Estados Unidos - Internacional",
+    "uk": "Reino Unido",
+    "br-abnt2": "Portugués (Brasil ABNT2)"
+  }
+}

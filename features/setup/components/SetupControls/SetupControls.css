@@ -1,0 +1,200 @@
+
+/* ========================================
+   WCOS Setup Controls Foundation
+   ======================================== */
+
+.wcos-setup-controls {
+  /* Geometry */
+
+  --setup-control-height: 36px;
+  --setup-control-radius:
+    var(--wcos-radius-compact, 4px);
+
+  --setup-control-padding: 12px;
+
+  /* Typography */
+
+  --setup-control-font-size:
+    var(--wcos-text-body, 0.875rem);
+
+  /* Motion */
+
+  --setup-control-motion: 150ms;
+  --setup-flyout-motion: 200ms;
+
+  --setup-control-easing:
+    cubic-bezier(0, 0, 0.2, 1);
+
+  /* Dark theme defaults */
+
+  --setup-control-background: #333333;
+  --setup-control-hover: #3d3d3d;
+  --setup-control-pressed: #292929;
+
+  --setup-control-border: #595959;
+  --setup-control-border-hover: #777777;
+
+  --setup-control-text:
+    var(--wcos-text-primary, #ffffff);
+
+  --setup-control-secondary-text:
+    var(--wcos-text-secondary, #b3b3b3);
+
+  --setup-control-accent:
+    var(--wcos-accent, #60cdff);
+
+  --setup-control-accent-text: #10202b;
+
+  --setup-control-selection:
+    rgb(255 255 255 / 8%);
+
+  --setup-control-flyout: #303030;
+
+  --setup-control-disabled-opacity: 0.45;
+
+  /* Preserve the existing window layout */
+
+  display: contents;
+
+  /* Progress Motion Tokens */
+
+--setup-progress-determinate-duration: 320ms;
+
+--setup-progress-determinate-easing:
+  cubic-bezier(0.16, 1, 0.3, 1);
+
+--setup-progress-indeterminate-duration: 2000ms;
+
+--setup-progress-indeterminate-easing: linear;
+}
+
+/* ========================================
+   Light theme
+   ======================================== */
+
+.wcos-setup-controls[data-theme="light"] {
+  --setup-control-background: #ffffff;
+  --setup-control-hover: #f8f8f8;
+  --setup-control-pressed: #eeeeee;
+
+  --setup-control-border: #c5c5c5;
+  --setup-control-border-hover: #999999;
+
+  --setup-control-text:
+    var(--wcos-text-primary, #171717);
+
+  --setup-control-secondary-text:
+    var(--wcos-text-secondary, #606060);
+
+  --setup-control-accent:
+    var(--wcos-accent, #0067c0);
+
+  --setup-control-accent-text: #ffffff;
+
+  --setup-control-selection:
+    rgb(0 0 0 / 6%);
+
+  --setup-control-flyout: #f9f9f9;
+}
+
+/* ========================================
+   Shared control surface
+   ======================================== */
+
+.wcos-setup-control {
+  box-sizing: border-box;
+
+  min-width: 0;
+  min-height: var(--setup-control-height);
+
+  padding: 7px var(--setup-control-padding);
+
+  border: 1px solid var(--setup-control-border);
+  border-radius: var(--setup-control-radius);
+
+  background-color: var(--setup-control-background);
+  color: var(--setup-control-text);
+
+  font-family: inherit;
+  font-size: var(--setup-control-font-size);
+  font-weight: 400;
+  line-height: 1.4;
+
+  transition:
+    background-color
+      var(--setup-control-motion)
+      var(--setup-control-easing),
+
+    border-color
+      var(--setup-control-motion)
+      var(--setup-control-easing),
+
+    color
+      var(--setup-control-motion)
+      var(--setup-control-easing);
+}
+
+/* Hover */
+
+.wcos-setup-control:hover:not(:disabled)
+:not([aria-disabled="true"]) {
+  background-color: var(--setup-control-hover);
+  border-color: var(--setup-control-border-hover);
+}
+
+/* Keyboard focus */
+
+.wcos-setup-control:focus-visible {
+  outline: 2px solid var(--setup-control-accent);
+  outline-offset: 2px;
+}
+
+/* Disabled */
+
+.wcos-setup-control:disabled,
+.wcos-setup-control[aria-disabled="true"] {
+  opacity: var(--setup-control-disabled-opacity);
+  cursor: default;
+}
+
+/* ========================================
+   Shared field layout
+   ======================================== */
+
+.wcos-setup-field {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 8px;
+}
+
+.wcos-setup-field-label {
+  color: var(--setup-control-text);
+
+  font-size: var(--setup-control-font-size);
+  line-height: 1.4;
+}
+
+.wcos-setup-field-description {
+  color: var(--setup-control-secondary-text);
+
+  font-size: var(--wcos-text-caption, 0.75rem);
+  line-height: 1.5;
+}
+
+/* ========================================
+   Reduced Motion
+   ======================================== */
+
+.wcos-setup-controls[data-reduced-motion="true"] {
+  --setup-control-motion: 0ms;
+  --setup-flyout-motion: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wcos-setup-controls {
+    --setup-control-motion: 0ms;
+    --setup-flyout-motion: 0ms;
+  }
+}

@@ -1,0 +1,17 @@
+
+{
+  "categories": {
+    "personal-computing": "Informática personal",
+    "interactive-collaboration": "Colaboración interactiva",
+    "gaming": "Gaming y entretenimiento",
+    "mixed-reality": "Realidad mixta",
+    "dedicated-device": "Dispositivos dedicados"
+  },
+  "descriptions": {
+    "windows10x": "Una experiencia de Windows adaptable, diseñada para computadores personales, portátiles y tabletas.",
+    "aruba": "Una experiencia de Windows diseñada para pantallas interactivas, colaboración y productividad compartida.",
+    "scarlett": "Una experiencia de Windows inspirada en Xbox, diseñada para gaming y entretenimiento.",
+    "oasis": "Una experiencia espacial de Windows diseñada para la realidad mixta y la interacción inmersiva.",
+    "kiosk": "Una experiencia de Windows diseñada para terminales interactivos, dispositivos dedicados y sistemas integrados."
+  }
+}

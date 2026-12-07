@@ -1,0 +1,117 @@
+
+import i18n from 'i18next'
+import { initReactI18next } from 'react-i18next'
+
+import esCommon from './locales/es/common.json'
+import enCommon from './locales/en/common.json'
+import ptBRCommon from './locales/pt-BR/common.json'
+import esSetup from './locales/es/setup.json'
+import enSetup from './locales/en/setup.json'
+import ptBRSetup from './locales/pt-BR/setup.json'
+import esRegional from './locales/es/regional.json'
+import enRegional from './locales/en/regional.json'
+import ptBRRegional from './locales/pt-BR/regional.json'
+import esShells from './locales/es/shells.json'
+import enShells from './locales/en/shells.json'
+import ptBRShells from './locales/pt-BR/shells.json'
+
+export const supportedLanguages = [
+  'es',
+  'en',
+  'pt-BR',
+] as const
+
+export type WCOSLanguage =
+  (typeof supportedLanguages)[number]
+
+export function resolveLanguage(
+  locale: string
+): WCOSLanguage | undefined {
+  const normalized = locale.toLowerCase()
+  const base = normalized.split('-')[0]
+
+  switch (base) {
+    case 'es':
+      return 'es'
+
+    case 'en':
+      return 'en'
+
+    case 'pt':
+      return 'pt-BR'
+
+    default:
+      return undefined
+  }
+}
+
+function detectInitialLanguage(): WCOSLanguage {
+  if (typeof navigator !== 'undefined') {
+    const preferredLanguages =
+      navigator.languages?.length
+        ? navigator.languages
+        : [navigator.language]
+
+    for (const locale of preferredLanguages) {
+      const supported = resolveLanguage(locale)
+
+      if (supported) {
+        return supported
+      }
+    }
+  }
+
+  return 'en'
+}
+
+export const i18nReady = i18n
+  .use(initReactI18next)
+  .init({
+    resources: {
+  es: {
+    common: esCommon,
+    setup: esSetup,
+    regional: esRegional,
+    shells: esShells,
+  },
+
+  en: {
+    common: enCommon,
+    setup: enSetup,
+    regional: enRegional,
+    shells: enShells,
+  },
+
+  'pt-BR': {
+    common: ptBRCommon,
+    setup: ptBRSetup,
+    regional: ptBRRegional,
+    shells: ptBRShells,
+  },
+},
+
+    lng: detectInitialLanguage(),
+
+    fallbackLng: 'en',
+
+    supportedLngs: [...supportedLanguages],
+
+    ns: [
+  'common',
+  'setup',
+  'regional',
+  'shells',
+],
+
+    defaultNS: 'common',
+
+    interpolation: {
+      escapeValue: false,
+    },
+
+    react: {
+      useSuspense: false,
+    },
+  })
+
+export default i18n

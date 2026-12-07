@@ -1,0 +1,109 @@
+
+.wcos-setup-branding-panel {
+  --setup-branding-transition: 350ms;
+  --setup-branding-logo-width: 85%;
+  --setup-branding-logo-max-width: 360px;
+
+  position: absolute;
+  inset: 0;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  background-color: #123c78;
+
+  user-select: none;
+}
+
+/* Dynamic shell backgrounds */
+
+.wcos-setup-branding-backgrounds {
+  position: absolute;
+  inset: 0;
+
+  z-index: 0;
+}
+
+.wcos-setup-branding-layer {
+  position: absolute;
+  inset: 0;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  opacity: 0;
+
+  transition:
+    opacity var(--setup-branding-transition)
+    cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.wcos-setup-branding-layer[data-active="true"] {
+  opacity: 1;
+}
+
+/* Branding contrast layer */
+
+.wcos-setup-branding-shade {
+  position: absolute;
+  inset: 0;
+
+  z-index: 1;
+
+  background-color: rgb(0 0 0 / 12%);
+
+  pointer-events: none;
+}
+
+/* Master branding */
+
+.wcos-setup-branding-logo-container {
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+}
+
+.wcos-setup-branding-logo {
+  display: block;
+
+  width: var(--setup-branding-logo-width);
+  max-width: var(--setup-branding-logo-max-width);
+  height: auto;
+
+  object-fit: contain;
+}
+
+/* Compact displays */
+
+@media (max-width: 768px) {
+  .wcos-setup-branding-logo-container {
+    padding-top: 40px;
+  }
+
+  .wcos-setup-branding-logo {
+    max-width: 280px;
+  }
+}
+
+/* WCOS Reduced Motion */
+
+.wcos-setup-branding-panel[data-reduced-motion="true"]
+.wcos-setup-branding-layer {
+  transition: none;
+}
+
+/* Native accessibility preference */
+
+@media (prefers-reduced-motion: reduce) {
+  .wcos-setup-branding-layer {
+    transition: none;
+  }
+}

@@ -1,0 +1,23 @@
+
+/* ==================================================
+   WCOS Motion System
+   Development Preview
+   ================================================== */
+
+.wcos-motion-preview {
+  transform: translateY(0);
+
+  transition:
+    transform
+      var(--wcos-motion-window)
+      var(--wcos-ease-balanced),
+
+    box-shadow
+      var(--wcos-motion-window)
+      var(--wcos-ease-balanced);
+}
+
+.wcos-motion-preview:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--wcos-elevation-high);
+}

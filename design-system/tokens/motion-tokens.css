@@ -1,0 +1,64 @@
+
+/* ==================================================
+   WCOS Motion Design System
+   Motion Tokens v1.0
+   ================================================== */
+
+:root {
+  /* BASE DURATIONS */
+
+  --wcos-motion-instant: 50ms;
+  --wcos-motion-micro: 100ms;
+  --wcos-motion-fast: 150ms;
+  --wcos-motion-standard: 250ms;
+  --wcos-motion-extended: 350ms;
+  --wcos-motion-spatial: 500ms;
+  --wcos-motion-expressive: 800ms;
+  --wcos-motion-cinematic: 1500ms;
+
+  /* EASING CURVES */
+
+  --wcos-ease-linear: linear;
+
+  --wcos-ease-standard:
+    cubic-bezier(0.4, 0, 0.2, 1);
+
+  --wcos-ease-entrance:
+    cubic-bezier(0, 0, 0.2, 1);
+
+  --wcos-ease-exit:
+    cubic-bezier(0.4, 0, 1, 1);
+
+  --wcos-ease-emphasized:
+    cubic-bezier(0.2, 0, 0, 1);
+
+  --wcos-ease-balanced:
+    cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* COMPONENT-SPECIFIC DURATIONS */
+
+  --wcos-motion-hover: 150ms;
+  --wcos-motion-pressed: 150ms;
+  --wcos-motion-toggle: 220ms;
+  --wcos-motion-checkbox: 180ms;
+
+  --wcos-motion-window: 320ms;
+  --wcos-motion-shell: 320ms;
+  --wcos-motion-shell-opacity: 240ms;
+
+  --wcos-motion-context-menu: 180ms;
+  --wcos-motion-app-preview: 200ms;
+  --wcos-motion-tooltip: 150ms;
+  --wcos-motion-toast: 300ms;
+  --wcos-motion-dialog: 250ms;
+
+  /* SYSTEM TRANSITIONS */
+
+  --wcos-motion-navigation: 320ms;
+  --wcos-motion-setup: 200ms;
+  --wcos-motion-oobe: 320ms;
+  --wcos-motion-lockscreen: 350ms;
+  --wcos-motion-signin: 500ms;
+  --wcos-motion-theme: 350ms;
+  --wcos-motion-live-transition: 500ms;
+}

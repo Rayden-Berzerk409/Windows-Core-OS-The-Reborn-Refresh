@@ -1,0 +1,55 @@
+
+/* ==================================================
+   WCOS Material Design System
+   Material Tokens v1.0
+   ================================================== */
+
+:root {
+  /* ACRYLIC */
+
+  --wcos-acrylic-blur: 24px;
+  --wcos-acrylic-saturation: 150%;
+
+  /* MICA */
+
+  --wcos-mica-opacity: 92%;
+
+  /* BACKGROUND BLUR */
+
+  --wcos-background-blur: 32px;
+
+  /* SURFACE BORDERS */
+
+  --wcos-material-border-width: 1px;
+
+  /* ELEVATION */
+
+  --wcos-elevation-low:
+    0 2px 8px rgba(0, 0, 0, 0.12);
+
+  --wcos-elevation-medium:
+    0 4px 16px rgba(0, 0, 0, 0.20);
+
+  --wcos-elevation-high:
+    0 8px 32px rgba(0, 0, 0, 0.28);
+}
+
+/* BALANCED RENDERING PROFILE */
+
+[data-quality="balanced"] {
+  --wcos-acrylic-blur: 12px;
+  --wcos-acrylic-saturation: 120%;
+  --wcos-background-blur: 16px;
+}
+
+/* PERFORMANCE RENDERING PROFILE */
+
+[data-quality="performance"] {
+  --wcos-acrylic-blur: 0px;
+  --wcos-acrylic-saturation: 100%;
+  --wcos-background-blur: 0px;
+
+  --wcos-elevation-low: none;
+  --wcos-elevation-medium: none;
+  --wcos-elevation-high: none;
+}

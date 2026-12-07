@@ -1,0 +1,77 @@
+
+/* ==================================================
+   WINDOWS CORE OS — THE REBORN: REFRESH
+   WCOS Design System
+   Design Tokens v1.0
+   ================================================== */
+
+:root {
+  /* BRAND IDENTITY */
+
+  --wcos-brand-primary: #0078d4;
+
+  /* TYPOGRAPHY */
+
+  --wcos-font-system:
+    "Segoe UI Variable",
+    "Segoe UI",
+    sans-serif;
+
+  --wcos-font-brand: "Praise", cursive;
+
+  --wcos-font-monospace:
+    "Cascadia Mono",
+    "Consolas",
+    monospace;
+
+  /* GEOMETRY */
+
+  --wcos-radius-square: 0px;
+  --wcos-radius-subtle: 2px;
+  --wcos-radius-compact: 4px;
+  --wcos-radius-standard: 6px;
+  --wcos-radius-expanded: 8px;
+  --wcos-radius-large: 10px;
+
+  /* SPACING */
+
+  --wcos-space-1: 4px;
+  --wcos-space-2: 8px;
+  --wcos-space-3: 12px;
+  --wcos-space-4: 16px;
+  --wcos-space-5: 20px;
+  --wcos-space-6: 24px;
+  --wcos-space-8: 32px;
+  --wcos-space-12: 48px;
+
+  /* LAYERING */
+
+  --wcos-layer-desktop: 0;
+  --wcos-layer-window: 100;
+  --wcos-layer-taskbar: 200;
+  --wcos-layer-shell: 300;
+  --wcos-layer-flyout: 400;
+  --wcos-layer-dialog: 500;
+  --wcos-layer-tooltip: 600;
+  --wcos-layer-transition: 1000;
+
+}
+
+/* SCALABLE TYPOGRAPHY */
+:root,
+[data-text-scale] {
+--wcos-text-caption:
+  calc(12px * var(--wcos-text-scale, 1));
+
+--wcos-text-body:
+  calc(14px * var(--wcos-text-scale, 1));
+
+--wcos-text-subtitle:
+  calc(20px * var(--wcos-text-scale, 1));
+
+--wcos-text-title:
+  calc(28px * var(--wcos-text-scale, 1));
+
+--wcos-text-display:
+  calc(40px * var(--wcos-text-scale, 1));
+}

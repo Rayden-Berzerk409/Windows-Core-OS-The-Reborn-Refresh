@@ -1,0 +1,50 @@
+{
+  "window": {
+    "title": "Programa de instalación de Windows"
+  },
+  "language": {
+    "title": "Instalar Windows",
+    "subtitle": "Una nueva experiencia en tu PC te está esperando.",
+    "description": "Comencemos configurando el idioma y tu región para instalar Windows.",
+    "displayLanguage": "Idioma que se va a instalar",
+    "regionalFormat": "Formato de hora y moneda",
+    "keyboardLayout": "Teclado o método de entrada",
+    "reset": "Restablecer configuración recomendada"
+  },
+  "activation": {
+    "title": "Activar Windows",
+    "subtitle": "Da el siguiente paso hacia tu nueva experiencia.",
+    "description": "Introduce tu clave de producto para continuar con la instalación de Windows Core OS.",
+    "productKey": "Clave de producto",
+    "hint": "La clave de producto contiene 25 caracteres.",
+    "invalidKey": "Introduce una clave de producto de 25 caracteres.",
+    "skip": "No tengo una clave de producto",
+    "validating": "Comprobando la clave de producto..."
+  },
+  "validation": {
+  "empty": "Introduce una clave de producto para continuar.",
+  "invalid-format": "La clave de producto no tiene un formato válido.",
+  "unknown-key": "No se ha reconocido esta clave de producto. Compruébala e inténtalo de nuevo."
+},
+  "edition": {
+    "title": "Selecciona una edición",
+    "subtitle": "Una experiencia de Windows para cada necesidad.",
+    "description": "Selecciona la edición de Windows Core OS que deseas instalar en tu equipo.",
+    "available": "Ediciones disponibles",
+    "operatingSystem": "Sistema operativo",
+    "architecture": "Arquitectura",
+    "descriptions": {
+      "windows10x": "Una experiencia de Windows adaptable para equipos y tabletas.",
+      "aruba": "Una experiencia diseñada para pantallas interactivas y colaboración.",
+      "scarlett": "Una experiencia inspirada en Xbox, diseñada para jugar.",
+      "oasis": "Una experiencia espacial para realidad mixta.",
+      "kiosk": "Una experiencia para dispositivos dedicados y sistemas integrados."
+    }
+  },
+  "controls": {
+    "empty": "No hay elementos disponibles.",
+    "clear": "Borrar",
+    "lightTheme": "Cambiar a tema claro",
+    "darkTheme": "Cambiar a tema oscuro"
+  }
+}
