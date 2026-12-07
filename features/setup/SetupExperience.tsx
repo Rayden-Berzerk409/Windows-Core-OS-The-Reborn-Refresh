@@ -2,18 +2,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import type {
-  SetupShellIdentity,
-} from '../../assets/setup.assets'
-
 import { SetupFramework } from './framework'
 
 import SetupNavigationButton from
   './components/SetupNavigation/SetupNavigationButton'
-
-import {
-  SetupSelectionList,
-} from './components/SetupControls'
 
 import { useSystemStore } from '../../core/state/system.store'
 import type { ShellId } from '../../core/types/system.types'
@@ -22,17 +14,14 @@ import { ActivationScreen } from './screens/ActivationScreen'
 
 import { LanguageScreen } from './screens/LanguageScreen'
 
-import { setupEditions } from './data/setup.editions'
+import { EditionScreen } from './screens/EditionScreen'
+import { getSetupShellIdentity } from './data/setup.shell-identity'
+import { shellMetadataList } from '../../core/shells'
 
 type PreviewScreen =
   | 'language'
   | 'productKey'
   | 'edition'
-
-const shellIds: Record<SetupShellIdentity, ShellId> = {
-  windows10x: 'windows-10x',
-  aruba: 'aruba', scarlett: 'scarlett', oasis: 'oasis', kiosk: 'kiosk',
-}
 
 export default function SetupExperience() {
   const { t } = useTranslation([
@@ -43,7 +32,7 @@ export default function SetupExperience() {
   /* SETUP STATE */
 
   const [selectedShell, setSelectedShell] =
-    useState<SetupShellIdentity>('windows10x')
+    useState<ShellId>('windows-10x')
 
   const [previewScreen, setPreviewScreen] =
     useState<PreviewScreen>('language')
@@ -57,9 +46,7 @@ export default function SetupExperience() {
   const isValidating = setupActivation.status === 'validating'
   const license = setupActivation.status === 'accepted' ? setupActivation.license : null
   const availableShells = getAvailableInstallationShells(license)
-  const availableEditions = setupEditions.filter(edition =>
-    availableShells.includes(shellIds[edition.id]),
-  )
+
 
   useEffect(() => () => {
     if (timer.current !== null) {
@@ -121,8 +108,8 @@ export default function SetupExperience() {
       if (!result.valid) return
       const allowed = getAvailableInstallationShells(result.license)
       setSelectedShell(previous => {
-        if (allowed.includes(shellIds[previous])) return previous
-        return setupEditions.find(edition => allowed.includes(shellIds[edition.id]))?.id ?? 'windows10x'
+        if (allowed.includes(previous)) return previous
+        return shellMetadataList.find(shell => allowed.includes(shell.id))?.id ?? previous
       })
       setPreviewScreen('edition')
     }, experienceMode === 'express' ? 150 : 1500)
@@ -147,6 +134,7 @@ export default function SetupExperience() {
         break
 
       case 'edition':
+        if (!availableShells.includes(selectedShell)) return
         console.info(
           '[WCOS Setup] Selected edition:',
           selectedShell,
@@ -169,7 +157,7 @@ export default function SetupExperience() {
 
   return (
     <SetupFramework
-      shell={selectedShell}
+      shell={getSetupShellIdentity(selectedShell)}
       screenKey={previewScreen}
       {...screenDetails[previewScreen]}
       onClose={handleSetupClose}
@@ -212,7 +200,7 @@ export default function SetupExperience() {
         <SetupNavigationButton
           variant="primary"
           onClick={handleNext}
-          disabled={isValidating}
+          disabled={isValidating || (previewScreen === 'edition' && !availableShells.includes(selectedShell))}
         >
           {previewScreen === 'language'
             ? t('common:actions.install')
@@ -237,44 +225,14 @@ export default function SetupExperience() {
       /* EDITION SELECTION */
 
       ) : (
-        <SetupSelectionList
-          label={t('setup:edition.available')}
-          value={selectedShell}
-          onChange={(value) => {
-            const edition = availableEditions.find(
-              (item) => item.id === value,
-            )
-
-            if (edition) {
-              setSelectedShell(edition.id)
+        <EditionScreen
+          availableShells={availableShells}
+          selectedShell={selectedShell}
+          onShellChange={(shell) => {
+            if (availableShells.includes(shell)) {
+              setSelectedShell(shell)
             }
           }}
-          columns={[
-            {
-              key: 'name',
-              label: t('setup:edition.operatingSystem'),
-              width: 'minmax(0, 1fr)',
-            },
-            {
-              key: 'architecture',
-              label: t('setup:edition.architecture'),
-              width: 'auto',
-              align: 'right',
-            },
-          ]}
-          items={availableEditions.map((edition) => ({
-            id: edition.id,
-
-            cells: {
-              name: edition.name,
-              architecture: edition.architecture,
-            },
-
-            description: t(
-              `setup:edition.descriptions.${edition.id}`,
-            ),
-          }))}
-          maxHeight={240}
         />
       )}
 
