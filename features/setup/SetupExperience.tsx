@@ -8,7 +8,6 @@ import SetupNavigationButton from
   './components/SetupNavigation/SetupNavigationButton'
 
 import { useSystemStore } from '../../core/state/system.store'
-import type { ShellId } from '../../core/types/system.types'
 import { getAvailableInstallationShells } from '../../core/licensing'
 import { ActivationScreen } from './screens/ActivationScreen'
 
@@ -16,7 +15,6 @@ import { LanguageScreen } from './screens/LanguageScreen'
 
 import { EditionScreen } from './screens/EditionScreen'
 import { getSetupShellIdentity } from './data/setup.shell-identity'
-import { shellMetadataList } from '../../core/shells'
 
 type PreviewScreen =
   | 'language'
@@ -31,8 +29,8 @@ export default function SetupExperience() {
 
   /* SETUP STATE */
 
-  const [selectedShell, setSelectedShell] =
-    useState<ShellId>('windows-10x')
+  const selectedShell = useSystemStore(state => state.setupEdition.selectedShell)
+  const selectSetupShell = useSystemStore(state => state.selectSetupShell)
 
   const [previewScreen, setPreviewScreen] =
     useState<PreviewScreen>('language')
@@ -46,6 +44,8 @@ export default function SetupExperience() {
   const isValidating = setupActivation.status === 'validating'
   const license = setupActivation.status === 'accepted' ? setupActivation.license : null
   const availableShells = getAvailableInstallationShells(license)
+  const canConfirm = (setupActivation.status === 'accepted' ||
+    setupActivation.status === 'skipped') && availableShells.includes(selectedShell)
 
 
   useEffect(() => () => {
@@ -101,16 +101,11 @@ export default function SetupExperience() {
 
   function handleProductKeyNext() {
     if (timer.current !== null) return
-    useSystemStore.setState({ setupActivation: { status: 'validating' } })
+    useSystemStore.getState().beginSetupActivationValidation()
     timer.current = window.setTimeout(() => {
       timer.current = null
       const result = useSystemStore.getState().validateSetupProductKey(productKey)
       if (!result.valid) return
-      const allowed = getAvailableInstallationShells(result.license)
-      setSelectedShell(previous => {
-        if (allowed.includes(previous)) return previous
-        return shellMetadataList.find(shell => allowed.includes(shell.id))?.id ?? previous
-      })
       setPreviewScreen('edition')
     }, experienceMode === 'express' ? 150 : 1500)
   }
@@ -134,10 +129,10 @@ export default function SetupExperience() {
         break
 
       case 'edition':
-        if (!availableShells.includes(selectedShell)) return
+        if (!useSystemStore.getState().confirmInstallationTarget()) return
         console.info(
-          '[WCOS Setup] Selected edition:',
-          selectedShell,
+          '[WCOS Setup] Confirmed installation target:',
+          useSystemStore.getState().setupEdition.installationTarget,
         )
         break
     }
@@ -200,7 +195,7 @@ export default function SetupExperience() {
         <SetupNavigationButton
           variant="primary"
           onClick={handleNext}
-          disabled={isValidating || (previewScreen === 'edition' && !availableShells.includes(selectedShell))}
+          disabled={isValidating || (previewScreen === 'edition' && !canConfirm)}
         >
           {previewScreen === 'language'
             ? t('common:actions.install')
@@ -229,9 +224,7 @@ export default function SetupExperience() {
           availableShells={availableShells}
           selectedShell={selectedShell}
           onShellChange={(shell) => {
-            if (availableShells.includes(shell)) {
-              setSelectedShell(shell)
-            }
+            selectSetupShell(shell)
           }}
         />
       )}

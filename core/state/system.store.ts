@@ -74,6 +74,7 @@ interface SystemStore {
   setupActivation: SetupActivationState
   installedLicenses: readonly LicenseEntitlement[]
   shellActivation: ShellActivationState
+  beginSetupActivationValidation: () => void
   validateSetupProductKey: (key: string) => ProductKeyValidationResult
   skipSetupActivation: () => void
   resetSetupActivation: () => void
@@ -182,11 +183,16 @@ export const useSystemStore = create<SystemStore>()(
       installedLicenses: [],
       shellActivation: { ...defaultShellActivation },
 
-      validateSetupProductKey: (key) => {
+      beginSetupActivationValidation: () =>
         set(state => ({
           setupActivation: { status: 'validating' },
           setupEdition: { ...state.setupEdition, installationTarget: null },
-        }))
+        })),
+
+      validateSetupProductKey: (key) => {
+        if (get().setupActivation.status !== 'validating') {
+          get().beginSetupActivationValidation()
+        }
         const result = validateProductKey(key)
         const activation: SetupActivationState = result.valid
           ? { status: 'accepted', license: result.license }
