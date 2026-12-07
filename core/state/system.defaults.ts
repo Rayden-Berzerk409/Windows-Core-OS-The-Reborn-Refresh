@@ -2,6 +2,7 @@ import type { SetupActivationState, ShellActivationState } from '../types/system
 
 
 import type {
+  SetupEditionState,
   ShellId,
   ShellStatus,
   UserPreferences,
@@ -56,4 +57,10 @@ export const defaultShellActivation: ShellActivationState = {
   scarlett: 'unactivated',
   oasis: 'unactivated',
   kiosk: 'unactivated',
+}
+
+/* INITIAL EDITION SELECTION */
+export const defaultSetupEdition: SetupEditionState = {
+  selectedShell: 'windows-10x',
+  installationTarget: null,
 }
