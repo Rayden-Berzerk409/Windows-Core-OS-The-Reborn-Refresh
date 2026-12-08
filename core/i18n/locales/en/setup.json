@@ -46,5 +46,27 @@
     "clear": "Clear",
     "lightTheme": "Switch to light theme",
     "darkTheme": "Switch to dark theme"
+  },
+  "installationType": {
+  "title": "Installation type",
+  "subtitle": "Your Windows experience, your way.",
+  "description": "Choose how you want to install Windows Core OS on your device.",
+  "optionsLabel": "Available installation methods",
+  "options": {
+    "upgrade": {
+      "title": "Upgrade",
+      "description": "Install Windows and keep your files, settings, and compatible apps."
+    },
+    "custom": {
+      "title": "Custom",
+      "description": "Install Windows only (advanced). Select the drive or partition where you want to install Windows Core OS."
+    }
+  },
+  "validation": {
+    "installation-target-required": "You must confirm a Windows Core OS edition before continuing.",
+    "installation-type-required": "Select an installation method to continue.",
+    "invalid-installation-type": "The selected installation method is invalid.",
+    "upgrade-unavailable": "The upgrade option is not available in this installation experience."
   }
+}
 }
