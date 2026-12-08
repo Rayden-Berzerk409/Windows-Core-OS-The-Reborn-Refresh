@@ -44,3 +44,11 @@ export type {
   SetupProgressBarMode,
   SetupProgressBarStatus,
 } from './SetupProgressBar'
+
+export {
+  default as SetupOptionCard,
+} from './SetupOptionCard'
+
+export type {
+  SetupOptionCardProps,
+} from './SetupOptionCard'
