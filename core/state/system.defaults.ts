@@ -3,7 +3,6 @@ import type { SetupActivationState, ShellActivationState } from '../types/system
 
 import type {
   SetupEditionState,
-  SetupInstallationState,
   ShellId,
   ShellStatus,
   UserPreferences,
@@ -12,6 +11,8 @@ import type {
 import {
   detectRegionalPreferences,
 } from '../regional'
+
+import type { SetupInstallationState } from '../types/system.types'
 
 /* DEFAULT USER PREFERENCES */
 
@@ -66,7 +67,8 @@ export const defaultSetupEdition: SetupEditionState = {
   installationTarget: null,
 }
 
-export const defaultSetupInstallation: SetupInstallationState = {
-  selectedType: null,
-  confirmedType: null,
-}
+export const defaultSetupInstallation:
+  SetupInstallationState = {
+    selectedType: null,
+    confirmedType: null,
+  }
