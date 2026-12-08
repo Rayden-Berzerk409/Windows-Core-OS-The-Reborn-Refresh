@@ -13,6 +13,8 @@ import { ActivationScreen } from './screens/ActivationScreen'
 
 import { LanguageScreen } from './screens/LanguageScreen'
 
+import { resolveInstallationRoute } from '../../core/installation'
+import { InstallationTypeScreen } from './screens/InstallationTypeScreen'
 import { EditionScreen } from './screens/EditionScreen'
 import { getSetupShellIdentity } from './data/setup.shell-identity'
 
@@ -20,6 +22,9 @@ type PreviewScreen =
   | 'language'
   | 'productKey'
   | 'edition'
+  | 'installation-type'
+  | 'setup-error'
+  | 'partition'
 
 export default function SetupExperience() {
   const { t } = useTranslation([
@@ -30,6 +35,9 @@ export default function SetupExperience() {
   /* SETUP STATE */
 
   const selectedShell = useSystemStore(state => state.setupEdition.selectedShell)
+  const installationTarget = useSystemStore(state => state.setupEdition.installationTarget)
+  const setupInstallation = useSystemStore(state => state.setupInstallation)
+  const selectInstallationType = useSystemStore(state => state.selectInstallationType)
   const selectSetupShell = useSystemStore(state => state.selectSetupShell)
 
   const [previewScreen, setPreviewScreen] =
@@ -47,6 +55,20 @@ export default function SetupExperience() {
   const canConfirm = (setupActivation.status === 'accepted' ||
     setupActivation.status === 'skipped') && availableShells.includes(selectedShell)
 
+
+  const canSelectInstallation = canConfirm && installationTarget === selectedShell
+
+  useEffect(() => {
+    if (previewScreen === 'installation-type' || previewScreen === 'setup-error' || previewScreen === 'partition') {
+      if (!canSelectInstallation) {
+        setPreviewScreen(canConfirm ? 'edition' : 'productKey')
+      } else if (previewScreen === 'partition' && setupInstallation.confirmedType !== 'custom') {
+        setPreviewScreen('installation-type')
+      } else if (previewScreen === 'setup-error' && setupInstallation.selectedType !== 'upgrade') {
+        setPreviewScreen('installation-type')
+      }
+    }
+  }, [previewScreen, canSelectInstallation, canConfirm, setupInstallation.confirmedType, setupInstallation.selectedType])
 
   useEffect(() => () => {
     if (timer.current !== null) {
@@ -83,6 +105,21 @@ export default function SetupExperience() {
       title: t('setup:edition.title'),
       subtitle: t('setup:edition.subtitle'),
       description: t('setup:edition.description'),
+    },
+    'installation-type': {
+      title: t('setup:installationType.title'),
+      subtitle: t('setup:installationType.subtitle'),
+      description: t('setup:installationType.description'),
+    },
+    'setup-error': {
+      title: t('common:status.error'),
+      subtitle: '',
+      description: '',
+    },
+    partition: {
+      title: t('setup:installationType.options.custom.title'),
+      subtitle: '',
+      description: '',
     },
   }
 
@@ -130,22 +167,44 @@ export default function SetupExperience() {
 
       case 'edition':
         if (!useSystemStore.getState().confirmInstallationTarget()) return
-        console.info(
-          '[WCOS Setup] Confirmed installation target:',
-          useSystemStore.getState().setupEdition.installationTarget,
-        )
+        setPreviewScreen('installation-type')
+        break
+
+      case 'installation-type': {
+        const result = useSystemStore.getState().confirmInstallationType()
+        setPreviewScreen(resolveInstallationRoute(result))
+        break
+      }
+
+      case 'setup-error':
+      case 'partition':
         break
     }
   }
 
   function handleBack() {
-    cancelValidation()
-
-    setPreviewScreen(
-      previewScreen === 'edition'
-        ? 'productKey'
-        : 'language',
-    )
+    const state = useSystemStore.getState()
+    switch (previewScreen) {
+      case 'productKey':
+        cancelValidation()
+        setPreviewScreen('language')
+        break
+      case 'edition':
+        cancelValidation()
+        setPreviewScreen('productKey')
+        break
+      case 'installation-type':
+        state.clearInstallationTarget()
+        setPreviewScreen('edition')
+        break
+      case 'setup-error':
+      case 'partition':
+        state.clearInstallationTypeConfirmation()
+        setPreviewScreen('installation-type')
+        break
+      case 'language':
+        break
+    }
   }
 
   /* SETUP EXPERIENCE */
@@ -195,7 +254,9 @@ export default function SetupExperience() {
         <SetupNavigationButton
           variant="primary"
           onClick={handleNext}
-          disabled={isValidating || (previewScreen === 'edition' && !canConfirm)}
+          disabled={isValidating || (previewScreen === 'edition' && !canConfirm) ||
+            (previewScreen === 'installation-type' && (!canSelectInstallation || setupInstallation.selectedType === null)) ||
+            previewScreen === 'setup-error' || previewScreen === 'partition'}
         >
           {previewScreen === 'language'
             ? t('common:actions.install')
@@ -219,7 +280,7 @@ export default function SetupExperience() {
 
       /* EDITION SELECTION */
 
-      ) : (
+      ) : previewScreen === 'edition' ? (
         <EditionScreen
           availableShells={availableShells}
           selectedShell={selectedShell}
@@ -227,6 +288,18 @@ export default function SetupExperience() {
             selectSetupShell(shell)
           }}
         />
+      ) : previewScreen === 'installation-type' ? (
+        <InstallationTypeScreen
+          selectedType={setupInstallation.selectedType}
+          disabled={!canSelectInstallation}
+          onTypeChange={type => { selectInstallationType(type) }}
+        />
+      ) : (
+        <div role={previewScreen === 'setup-error' ? 'alert' : 'status'}>
+          {previewScreen === 'setup-error'
+            ? t('setup:installationType.validation.upgrade-unavailable')
+            : t('setup:installationType.options.custom.description')}
+        </div>
       )}
 
     </SetupFramework>
