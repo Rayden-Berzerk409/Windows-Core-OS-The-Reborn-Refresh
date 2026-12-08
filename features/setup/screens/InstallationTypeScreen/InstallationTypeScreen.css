@@ -1,0 +1,60 @@
+
+/* ========================================
+   WCOS Installation Type Screen
+   ======================================== */
+
+.wcos-installation-type-screen {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--setup-control-text);
+}
+
+/* ========================================
+   Native radio group
+   ======================================== */
+
+.wcos-installation-type-options {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  gap: 12px;
+
+  border: 0;
+}
+
+/* ========================================
+   Accessible group label
+   ======================================== */
+
+.wcos-installation-type-legend {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  margin: -1px;
+  padding: 0;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+
+  border: 0;
+}

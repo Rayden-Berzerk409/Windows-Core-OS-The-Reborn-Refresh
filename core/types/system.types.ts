@@ -1,3 +1,4 @@
+import type { InstallationType } from '../installation/installation.types'
 import type {
   ActivationStatus,
   LicenseEntitlement,
@@ -103,4 +104,10 @@ export type ShellActivationState = Record<ShellId, ActivationStatus>
 export interface SetupEditionState {
   selectedShell: ShellId
   installationTarget: ShellId | null
+}
+
+/* SETUP INSTALLATION TYPE */
+export interface SetupInstallationState {
+  selectedType: InstallationType | null
+  confirmedType: InstallationType | null
 }

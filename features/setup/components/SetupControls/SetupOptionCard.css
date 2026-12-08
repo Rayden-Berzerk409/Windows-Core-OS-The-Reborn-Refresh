@@ -1,0 +1,328 @@
+
+/* ========================================
+   WCOS Setup OptionCard
+   ======================================== */
+
+.wcos-setup-option-card {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--setup-control-text);
+  font-size: var(--setup-control-font-size);
+}
+
+/* ========================================
+   Native radio input
+   ======================================== */
+
+.wcos-setup-option-input {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  margin: -1px;
+  padding: 0;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ========================================
+   Interactive surface
+   ======================================== */
+
+.wcos-setup-option-surface {
+  display: grid;
+
+  grid-template-columns:
+    24px minmax(0, 1fr) 16px;
+
+  align-items: start;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 16px;
+  gap: 12px;
+
+  border: 1px solid var(--setup-control-border);
+  border-radius: 6px;
+
+  background-color: var(--setup-control-flyout);
+
+  cursor: pointer;
+
+  transition:
+    background-color 150ms
+      var(--setup-control-easing, ease),
+    border-color 150ms
+      var(--setup-control-easing, ease);
+}
+
+/* ========================================
+   Icon
+   ======================================== */
+
+.wcos-setup-option-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+
+  color: var(--setup-control-secondary-text);
+
+  transition:
+    color 150ms
+      var(--setup-control-easing, ease);
+}
+
+/* ========================================
+   Content
+   ======================================== */
+
+.wcos-setup-option-content {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 4px;
+
+  overflow-wrap: anywhere;
+}
+
+.wcos-setup-option-title {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.wcos-setup-option-description {
+  color: var(--setup-control-secondary-text);
+
+  font-size: var(--wcos-text-caption, 0.75rem);
+  line-height: 1.5;
+}
+
+/* ========================================
+   Radio indicator
+   ======================================== */
+
+.wcos-setup-option-indicator {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  box-sizing: border-box;
+
+  width: 16px;
+  height: 16px;
+
+  margin-top: 4px;
+
+  border: 1px solid
+    var(--setup-control-secondary-text);
+
+  border-radius: 50%;
+
+  transition:
+    border-color 150ms
+      var(--setup-control-easing, ease);
+}
+
+.wcos-setup-option-indicator::after {
+  content: '';
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background-color: var(--setup-control-accent);
+
+  opacity: 0;
+  transform: scale(0.5);
+
+  transition:
+    opacity 150ms
+      var(--setup-control-easing, ease),
+    transform 150ms
+      var(--setup-control-easing, ease);
+}
+
+/* ========================================
+   Hover
+   ======================================== */
+
+.wcos-setup-option-card:hover
+.wcos-setup-option-input:not(:disabled)
++ .wcos-setup-option-surface {
+  background-color: var(--setup-control-hover);
+}
+
+/* ========================================
+   Pressed
+   ======================================== */
+
+.wcos-setup-option-card:active
+.wcos-setup-option-input:not(:disabled)
++ .wcos-setup-option-surface {
+  background-color: var(--setup-control-pressed);
+}
+
+/* ========================================
+   Selected
+   ======================================== */
+
+.wcos-setup-option-input:checked
++ .wcos-setup-option-surface {
+  border-color: var(--setup-control-accent);
+  background-color: var(--setup-control-selection);
+}
+
+.wcos-setup-option-input:checked
++ .wcos-setup-option-surface
+.wcos-setup-option-icon {
+  color: var(--setup-control-accent);
+}
+
+.wcos-setup-option-input:checked
++ .wcos-setup-option-surface
+.wcos-setup-option-indicator {
+  border-color: var(--setup-control-accent);
+}
+
+.wcos-setup-option-input:checked
++ .wcos-setup-option-surface
+.wcos-setup-option-indicator::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Selected hover */
+
+.wcos-setup-option-card:hover
+.wcos-setup-option-input:checked:not(:disabled)
++ .wcos-setup-option-surface {
+  background-color: var(--setup-control-hover);
+}
+
+/* Selected pressed */
+
+.wcos-setup-option-card:active
+.wcos-setup-option-input:checked:not(:disabled)
++ .wcos-setup-option-surface {
+  background-color: var(--setup-control-pressed);
+}
+
+/* ========================================
+   Keyboard focus
+   ======================================== */
+
+.wcos-setup-option-input:focus-visible
++ .wcos-setup-option-surface {
+  outline: 2px solid var(--setup-control-accent);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   Disabled
+   ======================================== */
+
+.wcos-setup-option-input:disabled
++ .wcos-setup-option-surface {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   Responsive layout
+   ======================================== */
+
+@media (max-width: 480px) {
+  .wcos-setup-option-surface {
+    padding: 12px;
+    gap: 8px;
+  }
+}
+
+/* ========================================
+   Reduced Motion
+   ======================================== */
+
+[data-motion="reduced"]
+.wcos-setup-option-surface,
+
+[data-motion="reduced"]
+.wcos-setup-option-surface *,
+
+[data-motion="reduced"]
+.wcos-setup-option-indicator::after {
+  transition: none;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wcos-setup-option-surface,
+  .wcos-setup-option-surface *,
+  .wcos-setup-option-indicator::after {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ========================================
+   Forced Colors / High Contrast
+   ======================================== */
+
+@media (forced-colors: active) {
+  .wcos-setup-option-surface {
+    border-color: ButtonText;
+  }
+
+  .wcos-setup-option-indicator {
+    border-color: ButtonText;
+  }
+
+  .wcos-setup-option-input:checked
+  + .wcos-setup-option-surface {
+    border-color: Highlight;
+  }
+
+  .wcos-setup-option-input:checked
+  + .wcos-setup-option-surface
+  .wcos-setup-option-indicator {
+    border-color: Highlight;
+  }
+
+  .wcos-setup-option-indicator::after {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+
+  .wcos-setup-option-input:focus-visible
+  + .wcos-setup-option-surface {
+    outline-color: Highlight;
+  }
+
+  .wcos-setup-option-input:disabled
+  + .wcos-setup-option-surface {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}

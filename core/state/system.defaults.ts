@@ -12,6 +12,8 @@ import {
   detectRegionalPreferences,
 } from '../regional'
 
+import type { SetupInstallationState } from '../types/system.types'
+
 /* DEFAULT USER PREFERENCES */
 
 export const defaultPreferences: UserPreferences = {
@@ -64,3 +66,9 @@ export const defaultSetupEdition: SetupEditionState = {
   selectedShell: 'windows-10x',
   installationTarget: null,
 }
+
+export const defaultSetupInstallation:
+  SetupInstallationState = {
+    selectedType: null,
+    confirmedType: null,
+  }

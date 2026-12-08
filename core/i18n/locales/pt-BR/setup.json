@@ -46,5 +46,27 @@
     "clear": "Limpar",
     "lightTheme": "Alternar para o tema claro",
     "darkTheme": "Alternar para o tema escuro"
+  },
+  "installationType": {
+  "title": "Tipo de instalação",
+  "subtitle": "Sua experiência com o Windows, do seu jeito.",
+  "description": "Escolha como deseja instalar o Windows Core OS em seu dispositivo.",
+  "optionsLabel": "Métodos de instalação disponíveis",
+  "options": {
+    "upgrade": {
+      "title": "Atualização",
+      "description": "Instalar o Windows e manter seus arquivos, configurações e aplicativos compatíveis."
+    },
+    "custom": {
+      "title": "Personalizada",
+      "description": "Instalar somente o Windows (avançado). Selecione a unidade ou partição em que deseja instalar o Windows Core OS."
+    }
+  },
+  "validation": {
+    "installation-target-required": "Você deve confirmar uma edição do Windows Core OS antes de continuar.",
+    "installation-type-required": "Selecione um método de instalação para continuar.",
+    "invalid-installation-type": "O método de instalação selecionado não é válido.",
+    "upgrade-unavailable": "A opção de atualização não está disponível nesta experiência de instalação."
   }
+}
 }
