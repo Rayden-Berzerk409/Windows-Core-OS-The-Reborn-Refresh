@@ -21,6 +21,30 @@ export const setupErrorCatalog = {
       destination: 'installation-type',
     },
   },
+  'partition-provisioning-failed': {
+    id: 'partition-provisioning-failed',
+    category: 'storage',
+    severity: 'error',
+    recoverable: true,
+    localization: {
+      title: 'errors.partitionProvisioningFailed.title',
+      subtitle: 'errors.partitionProvisioningFailed.subtitle',
+      description: 'errors.partitionProvisioningFailed.description',
+    },
+    recovery: { action: 'back', destination: 'partition' },
+  },
+  'storage-integrity-failed': {
+    id: 'storage-integrity-failed',
+    category: 'storage',
+    severity: 'error',
+    recoverable: true,
+    localization: {
+      title: 'errors.storageIntegrityFailed.title',
+      subtitle: 'errors.storageIntegrityFailed.subtitle',
+      description: 'errors.storageIntegrityFailed.description',
+    },
+    recovery: { action: 'back', destination: 'partition' },
+  },
 } as const satisfies Record<
   SetupErrorId,
   SetupErrorMetadata

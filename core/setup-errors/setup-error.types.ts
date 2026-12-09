@@ -1,8 +1,11 @@
 export type SetupErrorId =
   | 'upgrade-unavailable'
+  | 'partition-provisioning-failed'
+  | 'storage-integrity-failed'
 
 export type SetupErrorCategory =
   | 'compatibility'
+  | 'storage'
 
 export type SetupErrorSeverity =
   | 'information'
@@ -14,6 +17,7 @@ export type SetupErrorRecoveryAction =
 
 export type SetupErrorRecoveryDestination =
   | 'installation-type'
+  | 'partition'
 
 export interface SetupErrorLocalizationKeys {
   readonly title: string

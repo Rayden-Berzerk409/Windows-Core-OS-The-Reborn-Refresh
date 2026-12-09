@@ -50,3 +50,8 @@ export function resolveInstallationSetupError(
 
   return getSetupErrorMetadata(errorId)
 }
+
+import type { StorageErrorResolution } from '../storage-errors/storage-error.types'
+export function resolveStorageSetupError(resolution: StorageErrorResolution | null): SetupErrorMetadata | null {
+  return resolution?.presentation === 'setup-error' ? getSetupErrorMetadata(resolution.setupErrorId) : null
+}
