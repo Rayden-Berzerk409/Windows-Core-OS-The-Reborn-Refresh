@@ -232,6 +232,18 @@
     "firmware": {
       "uefi": "UEFI",
       "legacy-bios": "Legacy BIOS"
+    },
+    "feedback": {
+      "refresh": "Storage information refreshed.",
+      "create": "Partition created successfully.",
+      "delete": "Partition deleted successfully.",
+      "format": "Partition formatted successfully.",
+      "extend": "Partition extended successfully.",
+      "reset": "Virtual storage reset."
+    },
+    "ready": {
+      "title": "Ready to install Windows",
+      "description": "The installation destination has been prepared successfully."
     }
   }
 }

@@ -20,6 +20,13 @@ import { getSetupErrorMetadata } from '../../core/setup-errors'
 import { EditionScreen } from './screens/EditionScreen'
 import { getSetupShellIdentity } from './data/setup.shell-identity'
 
+import {useSetupStorageController} from './controllers/storage/useSetupStorageController'
+import {PartitionScreen} from './screens/PartitionScreen'
+import {PartitionOperationDialogs} from './screens/PartitionScreen/dialogs'
+import {InstallationReadyScreen} from './screens/InstallationReadyScreen'
+import {useSystemEnvironment} from '../../core/services/useSystemEnvironment'
+import type {SetupErrorId} from '../../core/setup-errors'
+
 type PreviewScreen =
   | 'language'
   | 'productKey'
@@ -27,6 +34,7 @@ type PreviewScreen =
   | 'installation-type'
   | 'setup-error'
   | 'partition'
+  | 'installation-ready'
 
 export default function SetupExperience() {
   const { t } = useTranslation([
@@ -61,22 +69,31 @@ export default function SetupExperience() {
 
   const canSelectInstallation = canConfirm && installationTarget === selectedShell
 
-  const errorId = setupError.status === 'active' ? setupError.errorId : null
+  const [storageError,setStorageError]=useState<SetupErrorId|null>(null)
+  const regionalFormat=useSystemStore(s=>s.preferences.regionalFormat)
+  const {reducedMotion}=useSystemEnvironment()
+  const errorId = (requestedScreen==='setup-error'?storageError:null) ?? (setupError.status === 'active' ? setupError.errorId : null)
   const errorPresentation = useSetupErrorPresentation(errorId)
 
   // Resolve invalid navigation before rendering, not after a stale screen paints.
   let previewScreen: PreviewScreen = requestedScreen
-  if (requestedScreen === 'installation-type' || requestedScreen === 'setup-error' || requestedScreen === 'partition') {
+  if (requestedScreen === 'installation-type' || requestedScreen === 'setup-error' || requestedScreen === 'partition' || requestedScreen === 'installation-ready') {
     if (!canSelectInstallation) {
       previewScreen = canConfirm ? 'edition' : 'productKey'
-    } else if (requestedScreen === 'partition' && setupInstallation.confirmedType !== 'custom') {
+    } else if ((requestedScreen === 'partition' || requestedScreen === 'installation-ready' || (requestedScreen === 'setup-error' && storageError !== null)) && setupInstallation.confirmedType !== 'custom') {
       previewScreen = 'installation-type'
     } else if (requestedScreen === 'setup-error' &&
-      (errorId === null || setupInstallation.selectedType !== 'upgrade' || setupInstallation.confirmedType !== null)) {
+      (errorId === null || (storageError === null && (setupInstallation.selectedType !== 'upgrade' || setupInstallation.confirmedType !== null)))) {
       previewScreen = 'installation-type'
     }
   }
 
+  useEffect(()=>{if(previewScreen!=='setup-error'&&storageError!==null)setStorageError(null)},[previewScreen,storageError])
+  const controller=useSetupStorageController(previewScreen==='partition',()=>setPreviewScreen('installation-ready'),id=>{setStorageError(id);setPreviewScreen('setup-error')})
+  const reportedIntegrity=useRef<typeof controller.topology>(null)
+  useEffect(()=>{if(previewScreen==='partition'&&controller.integrityFailed&&reportedIntegrity.current!==controller.topology){reportedIntegrity.current=controller.topology;setStorageError('storage-integrity-failed');setPreviewScreen('setup-error')}},[previewScreen,controller.integrityFailed,controller.topology])
+  const destination=controller.storage.status==='ready'?controller.storage.confirmedDestination:null
+  if(previewScreen==='installation-ready'&&(!destination||destination.shellId!==selectedShell||controller.integrityFailed))previewScreen='partition'
   useEffect(() => {
     if (requestedScreen !== previewScreen) {
       setPreviewScreen(previewScreen)
@@ -130,15 +147,15 @@ export default function SetupExperience() {
       description: errorPresentation?.description ?? '',
     },
     partition: {
-      title: t('setup:installationType.options.custom.title'),
-      subtitle: '',
-      description: '',
+      title:t('setup:storage.screen.title'),subtitle:t('setup:storage.screen.subtitle'),description:t('setup:storage.screen.description'),
     },
+    'installation-ready': {title:t('setup:storage.ready.title'),subtitle:'',description:t('setup:storage.ready.description')},
   }
 
   /* SETUP ACTIONS */
 
   function handleSetupClose() {
+    controller.cancel()
     if (timer.current !== null) cancelValidation()
     console.info('[WCOS Setup] Close requested')
   }
@@ -189,13 +206,14 @@ export default function SetupExperience() {
         break
       }
 
-      case 'setup-error':
-      case 'partition':
-        break
+      case 'partition': controller.next(); break
+      case 'installation-ready':
+      case 'setup-error': break
     }
   }
 
   function handleErrorRecovery() {
+    if(storageError){setStorageError(null);setPreviewScreen('partition');return}
     const state = useSystemStore.getState()
     if (state.setupError.status !== 'active') return
 
@@ -207,6 +225,7 @@ export default function SetupExperience() {
   }
 
   function handleBack() {
+    if(controller.blocked)return
     const state = useSystemStore.getState()
     switch (previewScreen) {
       case 'productKey':
@@ -224,7 +243,9 @@ export default function SetupExperience() {
       case 'setup-error':
         handleErrorRecovery()
         break
+      case 'installation-ready': state.clearStorageDestination();setPreviewScreen('partition');break
       case 'partition':
+        controller.cancel()
         state.clearInstallationTypeConfirmation()
         setPreviewScreen('installation-type')
         break
@@ -270,6 +291,7 @@ export default function SetupExperience() {
           <SetupNavigationButton
             variant="secondary"
             onClick={handleBack}
+            disabled={controller.blocked}
           >
             {t('common:actions.back')}
           </SetupNavigationButton>
@@ -287,11 +309,11 @@ export default function SetupExperience() {
           onClick={handleNext}
           disabled={isValidating || (previewScreen === 'edition' && !canConfirm) ||
             (previewScreen === 'installation-type' && (!canSelectInstallation || setupInstallation.selectedType === null)) ||
-            previewScreen === 'partition'}
+            (previewScreen === 'partition' && (controller.blocked || !controller.canNext)) || previewScreen === 'installation-ready'}
         >
           {previewScreen === 'language'
             ? t('common:actions.install')
-            : t('common:actions.next')}
+            : previewScreen==='installation-ready'?t('common:actions.install'):t('common:actions.next')}
         </SetupNavigationButton>
         )
       }
@@ -329,9 +351,11 @@ export default function SetupExperience() {
       ) : previewScreen === 'setup-error' && errorId !== null ? (
         <SetupErrorScreen errorId={errorId} />
       ) : (
-        <div role="status">
-          {t('setup:installationType.options.custom.description')}
-        </div>
+        previewScreen==='partition'?<>
+          <PartitionScreen topology={controller.topology} selection={controller.selection} regionalFormat={regionalFormat} shellId={selectedShell} pendingOperation={controller.pending} disabled={controller.blocked} reducedMotion={reducedMotion} onSelectionChange={controller.select} onActionRequest={controller.action}/>
+          {controller.feedback&&<div role="status">{t('setup:'+controller.feedback)}</div>}
+          <PartitionOperationDialogs state={controller.dialog} topology={controller.topology} regionalFormat={regionalFormat} reducedMotion={reducedMotion} onDismiss={controller.cancel} onRequest={controller.request}/>
+        </>:destination?<InstallationReadyScreen destination={destination} topology={controller.topology} regionalFormat={regionalFormat}/>:null
       )}
 
     </SetupFramework>

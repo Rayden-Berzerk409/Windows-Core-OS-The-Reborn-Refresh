@@ -232,6 +232,18 @@
     "firmware": {
       "uefi": "UEFI",
       "legacy-bios": "Legacy BIOS"
+    },
+    "feedback": {
+      "refresh": "Información de almacenamiento actualizada.",
+      "create": "Partición creada correctamente.",
+      "delete": "Partición eliminada correctamente.",
+      "format": "Partición formateada correctamente.",
+      "extend": "Partición extendida correctamente.",
+      "reset": "Almacenamiento virtual restablecido."
+    },
+    "ready": {
+      "title": "Listo para instalar Windows",
+      "description": "El destino de instalación ha sido preparado correctamente."
     }
   }
 }

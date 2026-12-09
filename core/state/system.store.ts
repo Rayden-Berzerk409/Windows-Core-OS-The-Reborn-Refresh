@@ -118,6 +118,7 @@ interface SystemStore {
   validateSetupStorageDestination: () => InstallationStorageValidation | { readonly valid: false; readonly error: StorageSessionError }
   confirmSetupStorageDestination: () => InstallationStorageResult | StorageSessionRejection
   clearStorageDestination: () => void
+  reconstructSetupStorage: () => boolean
   resetSetupStorage: () => void
 
   setupError: SetupErrorState
@@ -269,6 +270,7 @@ export const useSystemStore = create<SystemStore>()(
         const storage = get().setupStorage, next = invalidateStorage(storage)
         if (next !== storage) set({ setupStorage: next })
       },
+      reconstructSetupStorage: () => { const state=get(); if(!storageAuthorized(state))return false; set({setupStorage:readyStorage(state.setupStorage.profileId)});return true },
       resetSetupStorage: () => set({ setupStorage: { ...defaultSetupStorage } }),
 
       setupError: { ...defaultSetupError },
