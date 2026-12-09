@@ -68,5 +68,15 @@
     "invalid-installation-type": "The selected installation method is invalid.",
     "upgrade-unavailable": "The upgrade option is not available in this installation experience."
   }
+},
+"errors": {
+  "upgradeUnavailable": {
+    "title": "Windows cannot be upgraded",
+    "subtitle": "The upgrade option is not available.",
+    "description": "To continue installing Windows Core OS, return to the previous screen and select the Custom option."
+  },
+  "actions": {
+    "back": "Back"
+  }
 }
 }
