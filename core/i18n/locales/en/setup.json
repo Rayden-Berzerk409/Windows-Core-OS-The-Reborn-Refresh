@@ -183,7 +183,14 @@
         "title": "The operation could not be completed"
       },
       "irreversible": "This action cannot be undone.",
-      "maximum": "Maximum available: {{capacity}}"
+      "maximum": "Maximum available: {{capacity}}",
+      "useMaximum": "Maximum",
+      "requestedCapacity": "Requested capacity",
+      "remainingCapacity": "Remaining space",
+      "finalCapacity": "Final capacity",
+      "acknowledgement": "I understand the consequences of this operation.",
+      "auxiliaryPartitions": "New auxiliary partitions",
+      "invalidSize": "Enter a whole number between 1 and {{maximum}} MB."
     },
     "accessibility": {
       "partitionList": "Available drives and partitions",

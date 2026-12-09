@@ -183,7 +183,14 @@
         "title": "No se pudo completar la operación"
       },
       "irreversible": "Esta acción no se puede deshacer.",
-      "maximum": "Máximo disponible: {{capacity}}"
+      "maximum": "Máximo disponible: {{capacity}}",
+      "useMaximum": "Máximo",
+      "requestedCapacity": "Capacidad solicitada",
+      "remainingCapacity": "Espacio restante",
+      "finalCapacity": "Tamaño final",
+      "acknowledgement": "Comprendo las consecuencias de esta operación.",
+      "auxiliaryPartitions": "Particiones auxiliares nuevas",
+      "invalidSize": "Introduce un número entero entre 1 y {{maximum}} MB."
     },
     "accessibility": {
       "partitionList": "Unidades y particiones disponibles",

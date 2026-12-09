@@ -1,0 +1,13 @@
+.wcos-native-dialog { box-sizing:border-box; position:fixed; inset:0; margin:auto; padding:0; width:min(480px,calc(100% - 32px)); max-height:calc(100dvh - 32px); overflow:auto; border:1px solid var(--setup-control-border); border-radius:8px; background:var(--setup-control-flyout); color:var(--setup-control-text); font:inherit; box-shadow:0 12px 40px #0005; }
+.wcos-native-dialog[open]{animation:wcos-dialog-enter 250ms cubic-bezier(.16,1,.3,1)}
+.wcos-native-dialog::backdrop{background:#0008; animation:wcos-dialog-backdrop 200ms ease-out}
+.wcos-dialog-body{padding:24px; display:grid; gap:12px; overflow-wrap:anywhere}
+.wcos-dialog-body h2,.wcos-dialog-body p{margin:0}.wcos-dialog-body h2{font-size:1.35em;font-weight:600}
+.wcos-dialog-actions{padding:16px;display:flex;flex-wrap:wrap;gap:8px;background:var(--setup-control-selection)}
+.wcos-dialog-actions button,.wcos-dialog-max{font:inherit;color:var(--setup-control-text);background:var(--setup-control-background);border:1px solid var(--setup-control-border);border-radius:4px;padding:8px 12px;min-height:36px;overflow-wrap:anywhere}
+.wcos-dialog-actions button{flex:1 1 100px}.wcos-dialog-actions button[data-primary]{background:var(--setup-control-accent);color:var(--setup-control-accent-text)}
+.wcos-dialog-actions button:disabled,.wcos-dialog-max:disabled{opacity:.45}.wcos-native-dialog button:focus-visible{outline:2px solid var(--setup-control-accent);outline-offset:2px}
+@keyframes wcos-dialog-enter{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}@keyframes wcos-dialog-backdrop{from{opacity:0}to{opacity:1}}
+.wcos-native-dialog[data-reduced-motion=true],.wcos-native-dialog[data-reduced-motion=true]::backdrop,.wcos-setup-controls[data-reduced-motion=true] .wcos-native-dialog,.wcos-setup-controls[data-reduced-motion=true] .wcos-native-dialog::backdrop{animation:none}
+@media(prefers-reduced-motion:reduce){.wcos-native-dialog,.wcos-native-dialog::backdrop{animation:none}}
+@media(forced-colors:active){.wcos-native-dialog{border:2px solid CanvasText}.wcos-dialog-actions button:focus-visible{outline:2px solid Highlight}}
