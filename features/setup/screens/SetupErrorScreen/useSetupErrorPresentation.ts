@@ -10,8 +10,11 @@ export interface SetupErrorPresentation {
   metadata: SetupErrorMetadata
 }
 
-export function useSetupErrorPresentation(errorId: SetupErrorId): SetupErrorPresentation {
+export function useSetupErrorPresentation(errorId: SetupErrorId): SetupErrorPresentation
+export function useSetupErrorPresentation(errorId: SetupErrorId | null): SetupErrorPresentation | null
+export function useSetupErrorPresentation(errorId: SetupErrorId | null): SetupErrorPresentation | null {
   const { t } = useTranslation('setup')
+  if (errorId === null) return null
   const metadata = getSetupErrorMetadata(errorId)
 
   return {
