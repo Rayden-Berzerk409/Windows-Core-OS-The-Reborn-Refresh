@@ -22,10 +22,10 @@
     "validating": "Checking your product key..."
   },
   "validation": {
-  "empty": "Enter a product key to continue.",
-  "invalid-format": "The product key format is invalid.",
-  "unknown-key": "This product key was not recognized. Check it and try again."
-},
+    "empty": "Enter a product key to continue.",
+    "invalid-format": "The product key format is invalid.",
+    "unknown-key": "This product key was not recognized. Check it and try again."
+  },
   "edition": {
     "title": "Select an edition",
     "subtitle": "A Windows experience for every need.",
@@ -48,35 +48,183 @@
     "darkTheme": "Switch to dark theme"
   },
   "installationType": {
-  "title": "Installation type",
-  "subtitle": "Your Windows experience, your way.",
-  "description": "Choose how you want to install Windows Core OS on your device.",
-  "optionsLabel": "Available installation methods",
-  "options": {
-    "upgrade": {
-      "title": "Upgrade",
-      "description": "Install Windows and keep your files, settings, and compatible apps."
+    "title": "Installation type",
+    "subtitle": "Your Windows experience, your way.",
+    "description": "Choose how you want to install Windows Core OS on your device.",
+    "optionsLabel": "Available installation methods",
+    "options": {
+      "upgrade": {
+        "title": "Upgrade",
+        "description": "Install Windows and keep your files, settings, and compatible apps."
+      },
+      "custom": {
+        "title": "Custom",
+        "description": "Install Windows only (advanced). Select the drive or partition where you want to install Windows Core OS."
+      }
     },
-    "custom": {
-      "title": "Custom",
-      "description": "Install Windows only (advanced). Select the drive or partition where you want to install Windows Core OS."
+    "validation": {
+      "installation-target-required": "You must confirm a Windows Core OS edition before continuing.",
+      "installation-type-required": "Select an installation method to continue.",
+      "invalid-installation-type": "The selected installation method is invalid.",
+      "upgrade-unavailable": "The upgrade option is not available in this installation experience."
     }
   },
-  "validation": {
-    "installation-target-required": "You must confirm a Windows Core OS edition before continuing.",
-    "installation-type-required": "Select an installation method to continue.",
-    "invalid-installation-type": "The selected installation method is invalid.",
-    "upgrade-unavailable": "The upgrade option is not available in this installation experience."
-  }
-},
-"errors": {
-  "upgradeUnavailable": {
-    "title": "Windows cannot be upgraded",
-    "subtitle": "The upgrade option is not available.",
-    "description": "To continue installing Windows Core OS, return to the previous screen and select the Custom option."
+  "errors": {
+    "upgradeUnavailable": {
+      "title": "Windows cannot be upgraded",
+      "subtitle": "The upgrade option is not available.",
+      "description": "To continue installing Windows Core OS, return to the previous screen and select the Custom option."
+    },
+    "actions": {
+      "back": "Back"
+    },
+    "partitionProvisioningFailed": {
+      "title": "Windows installation could not be prepared",
+      "subtitle": "The required partitions could not be prepared.",
+      "description": "Return to the previous screen to review your storage configuration and try again."
+    },
+    "storageIntegrityFailed": {
+      "title": "Storage could not be verified",
+      "subtitle": "An inconsistency was detected in the virtual storage configuration.",
+      "description": "Return to the previous screen to review the recovery options. Your virtual drives will not be reset automatically."
+    }
   },
-  "actions": {
-    "back": "Back"
+  "storage": {
+    "screen": {
+      "title": "Where do you want to install Windows?",
+      "subtitle": "Prepare your storage space.",
+      "description": "Select the drive or partition where you want to install Windows Core OS."
+    },
+    "columns": {
+      "name": "Name",
+      "total": "Total size",
+      "free": "Free space",
+      "type": "Type"
+    },
+    "actions": {
+      "refresh": "Refresh",
+      "delete": "Delete",
+      "format": "Format",
+      "create": "New",
+      "extend": "Extend",
+      "reset": "Reset",
+      "apply": "Apply",
+      "cancel": "Cancel"
+    },
+    "regions": {
+      "partition": "Drive {{disk}} Partition {{partition}}",
+      "unallocated": "Drive {{disk}} Unallocated Space",
+      "drive": "Drive {{disk}}",
+      "primary": "Primary",
+      "efi": "System",
+      "msr": "MSR (Reserved)",
+      "systemReserved": "System Reserved",
+      "recovery": "Recovery",
+      "unallocatedType": "Unallocated",
+      "reserved": "Reserved metadata"
+    },
+    "fileSystems": {
+      "none": "No file system",
+      "ntfs": "NTFS",
+      "fat32": "FAT32",
+      "raw": "RAW"
+    },
+    "status": {
+      "refresh": "Refreshing drives...",
+      "create": "Creating partition...",
+      "delete": "Deleting partition...",
+      "format": "Formatting partition...",
+      "extend": "Extending partition...",
+      "provisioning": "Preparing partitions for installation...",
+      "empty": "No drives are available.",
+      "offline": "Offline",
+      "online": "Online",
+      "readOnly": "Read-only",
+      "ready": "The selected destination is compatible.",
+      "recommended": "At least {{capacity}} is recommended for this edition.",
+      "locked": "Storage requires recovery."
+    },
+    "dialogs": {
+      "create": {
+        "title": "Create a new partition",
+        "description": "Specify the size of the partition to create.",
+        "size": "Partition size (MB)"
+      },
+      "extend": {
+        "title": "Extend partition",
+        "description": "Specify the additional space to allocate.",
+        "size": "Additional space (MB)"
+      },
+      "delete": {
+        "title": "Delete this partition?",
+        "description": "The partition and its virtual data will be deleted."
+      },
+      "format": {
+        "title": "Format this partition?",
+        "description": "Virtual data will be erased and NTFS applied."
+      },
+      "reserved": {
+        "title": "Delete a reserved partition?",
+        "description": "This partition supports system functions. Deleting it may prevent an existing installation from working."
+      },
+      "reset": {
+        "title": "Reset virtual storage?",
+        "description": "Changes to all virtual drives will be discarded and the selected profile rebuilt."
+      },
+      "profile": {
+        "title": "Change storage profile?",
+        "description": "The current virtual configuration will be discarded."
+      },
+      "provisioning": {
+        "title": "Prepare installation",
+        "description": "The required installation partitions will be prepared."
+      },
+      "error": {
+        "title": "The operation could not be completed"
+      },
+      "irreversible": "This action cannot be undone.",
+      "maximum": "Maximum available: {{capacity}}"
+    },
+    "accessibility": {
+      "partitionList": "Available drives and partitions",
+      "storageMap": "Storage layout for drive {{disk}}",
+      "selectedRegion": "Selected: {{name}}. Total size: {{total}}. Free space: {{free}}.",
+      "operationCompleted": "Storage operation completed.",
+      "operationFailed": "Storage operation could not be completed.",
+      "storageLocked": "Operations are locked until recovery is complete."
+    },
+    "errors": {
+      "auxiliary-space-unavailable": "There is not enough space to create the required installation partitions.",
+      "disk-not-found": "The selected drive was not found.",
+      "disk-offline": "The selected drive is offline.",
+      "disk-read-only": "The selected drive is write-protected.",
+      "firmware-incompatible": "The partition style is incompatible with the current firmware mode.",
+      "format-required": "Format the partition with a compatible file system before continuing.",
+      "insufficient-contiguous-space": "There is not enough contiguous space to extend this partition.",
+      "insufficient-disk-space": "There is not enough available space to install the selected Windows Core OS edition.",
+      "invalid-operation": "The requested storage operation could not be performed.",
+      "partition-incompatible": "This action cannot be performed on the selected partition.",
+      "partition-limit-reached": "The maximum number of partitions allowed on this drive has been reached.",
+      "partition-size-invalid": "Specify a valid partition size.",
+      "region-not-found": "The selected storage region is no longer available.",
+      "reserved-confirmation-required": "Additional confirmation is required to delete this reserved partition.",
+      "storage-integrity-failed": "An inconsistency was detected in the virtual storage configuration.",
+      "storage-selection-required": "Select a drive or partition to continue.",
+      "storage-session-unavailable": "The storage session is unavailable.",
+      "unknown-shell": "The selected Windows Core OS edition could not be identified."
+    },
+    "media": {
+      "hdd": "HDD",
+      "sata-ssd": "SATA SSD",
+      "nvme-ssd": "NVMe SSD"
+    },
+    "styles": {
+      "gpt": "GPT",
+      "mbr": "MBR"
+    },
+    "firmware": {
+      "uefi": "UEFI",
+      "legacy-bios": "Legacy BIOS"
+    }
   }
-}
 }

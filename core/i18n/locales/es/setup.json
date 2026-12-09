@@ -22,10 +22,10 @@
     "validating": "Comprobando la clave de producto..."
   },
   "validation": {
-  "empty": "Introduce una clave de producto para continuar.",
-  "invalid-format": "La clave de producto no tiene un formato válido.",
-  "unknown-key": "No se ha reconocido esta clave de producto. Compruébala e inténtalo de nuevo."
-},
+    "empty": "Introduce una clave de producto para continuar.",
+    "invalid-format": "La clave de producto no tiene un formato válido.",
+    "unknown-key": "No se ha reconocido esta clave de producto. Compruébala e inténtalo de nuevo."
+  },
   "edition": {
     "title": "Selecciona una edición",
     "subtitle": "Una experiencia de Windows para cada necesidad.",
@@ -48,36 +48,183 @@
     "darkTheme": "Cambiar a tema oscuro"
   },
   "installationType": {
-  "title": "Tipo de instalación",
-  "subtitle": "Tu experiencia de Windows, a tu manera.",
-  "description": "Selecciona cómo deseas instalar Windows Core OS en tu equipo.",
-  "optionsLabel": "Métodos de instalación disponibles",
-  "options": {
-    "upgrade": {
-      "title": "Actualización",
-      "description": "Instalar Windows y conservar los archivos, la configuración y las aplicaciones compatibles."
+    "title": "Tipo de instalación",
+    "subtitle": "Tu experiencia de Windows, a tu manera.",
+    "description": "Selecciona cómo deseas instalar Windows Core OS en tu equipo.",
+    "optionsLabel": "Métodos de instalación disponibles",
+    "options": {
+      "upgrade": {
+        "title": "Actualización",
+        "description": "Instalar Windows y conservar los archivos, la configuración y las aplicaciones compatibles."
+      },
+      "custom": {
+        "title": "Personalizada",
+        "description": "Instalar solo Windows (avanzado). Selecciona la unidad o partición donde deseas instalar Windows Core OS."
+      }
     },
-    "custom": {
-      "title": "Personalizada",
-      "description": "Instalar solo Windows (avanzado). Selecciona la unidad o partición donde deseas instalar Windows Core OS."
+    "validation": {
+      "installation-target-required": "Debes confirmar una edición de Windows Core OS antes de continuar.",
+      "installation-type-required": "Selecciona un método de instalación para continuar.",
+      "invalid-installation-type": "El método de instalación seleccionado no es válido.",
+      "upgrade-unavailable": "La opción de actualización no está disponible en esta experiencia de instalación."
     }
   },
-  "validation": {
-    "installation-target-required": "Debes confirmar una edición de Windows Core OS antes de continuar.",
-    "installation-type-required": "Selecciona un método de instalación para continuar.",
-    "invalid-installation-type": "El método de instalación seleccionado no es válido.",
-    "upgrade-unavailable": "La opción de actualización no está disponible en esta experiencia de instalación."
-  }
-},
-"errors": {
-  "upgradeUnavailable": {
-    "title": "No se puede actualizar Windows",
-    "subtitle": "La opción de actualización no está disponible.",
-    "description": "Para continuar con la instalación de Windows Core OS, regresa a la pantalla anterior y selecciona la opción Personalizada."
+  "errors": {
+    "upgradeUnavailable": {
+      "title": "No se puede actualizar Windows",
+      "subtitle": "La opción de actualización no está disponible.",
+      "description": "Para continuar con la instalación de Windows Core OS, regresa a la pantalla anterior y selecciona la opción Personalizada."
+    },
+    "actions": {
+      "back": "Volver"
+    },
+    "partitionProvisioningFailed": {
+      "title": "No se pudo preparar la instalación",
+      "subtitle": "No se pudieron preparar las particiones necesarias.",
+      "description": "Regresa a la pantalla anterior para revisar la configuración de almacenamiento y volver a intentarlo."
+    },
+    "storageIntegrityFailed": {
+      "title": "No se pudo verificar el almacenamiento",
+      "subtitle": "Se detectó una inconsistencia en la configuración de almacenamiento virtual.",
+      "description": "Regresa a la pantalla anterior para revisar las opciones de recuperación. No se restablecerán automáticamente tus unidades virtuales."
+    }
   },
-  "actions": {
-    "back": "Volver"
+  "storage": {
+    "screen": {
+      "title": "¿Dónde quieres instalar Windows?",
+      "subtitle": "Prepara tu espacio de almacenamiento.",
+      "description": "Selecciona la unidad o partición donde deseas instalar Windows Core OS."
+    },
+    "columns": {
+      "name": "Nombre",
+      "total": "Tamaño total",
+      "free": "Espacio libre",
+      "type": "Tipo"
+    },
+    "actions": {
+      "refresh": "Actualizar",
+      "delete": "Eliminar",
+      "format": "Formatear",
+      "create": "Nuevo",
+      "extend": "Extender",
+      "reset": "Restablecer",
+      "apply": "Aplicar",
+      "cancel": "Cancelar"
+    },
+    "regions": {
+      "partition": "Unidad {{disk}} Partición {{partition}}",
+      "unallocated": "Espacio sin asignar de la unidad {{disk}}",
+      "drive": "Unidad {{disk}}",
+      "primary": "Principal",
+      "efi": "Sistema",
+      "msr": "MSR (reservado)",
+      "systemReserved": "Reservado para el sistema",
+      "recovery": "Recuperación",
+      "unallocatedType": "Sin asignar",
+      "reserved": "Metadatos reservados"
+    },
+    "fileSystems": {
+      "none": "Sin sistema de archivos",
+      "ntfs": "NTFS",
+      "fat32": "FAT32",
+      "raw": "RAW"
+    },
+    "status": {
+      "refresh": "Actualizando unidades...",
+      "create": "Creando partición...",
+      "delete": "Eliminando partición...",
+      "format": "Formateando partición...",
+      "extend": "Extendiendo partición...",
+      "provisioning": "Preparando las particiones para la instalación...",
+      "empty": "No hay unidades disponibles.",
+      "offline": "Sin conexión",
+      "online": "En línea",
+      "readOnly": "Solo lectura",
+      "ready": "El destino seleccionado es compatible.",
+      "recommended": "Se recomienda disponer de {{capacity}} para esta edición.",
+      "locked": "El almacenamiento requiere recuperación."
+    },
+    "dialogs": {
+      "create": {
+        "title": "Crear una nueva partición",
+        "description": "Especifica el tamaño de la partición que deseas crear.",
+        "size": "Tamaño de la partición (MB)"
+      },
+      "extend": {
+        "title": "Extender partición",
+        "description": "Especifica el espacio adicional que deseas asignar.",
+        "size": "Espacio adicional (MB)"
+      },
+      "delete": {
+        "title": "¿Eliminar esta partición?",
+        "description": "Se eliminarán la partición y sus datos virtuales."
+      },
+      "format": {
+        "title": "¿Formatear esta partición?",
+        "description": "Se eliminarán los datos virtuales y se aplicará NTFS."
+      },
+      "reserved": {
+        "title": "¿Eliminar una partición reservada?",
+        "description": "Esta partición cumple funciones del sistema. Eliminarla puede impedir que una instalación existente funcione."
+      },
+      "reset": {
+        "title": "¿Restablecer el almacenamiento virtual?",
+        "description": "Se descartarán las modificaciones de todos los discos virtuales y se reconstruirá el perfil seleccionado."
+      },
+      "profile": {
+        "title": "¿Cambiar el perfil de almacenamiento?",
+        "description": "Se descartará la configuración virtual actual."
+      },
+      "provisioning": {
+        "title": "Preparar la instalación",
+        "description": "Se prepararán las particiones necesarias para la instalación."
+      },
+      "error": {
+        "title": "No se pudo completar la operación"
+      },
+      "irreversible": "Esta acción no se puede deshacer.",
+      "maximum": "Máximo disponible: {{capacity}}"
+    },
+    "accessibility": {
+      "partitionList": "Unidades y particiones disponibles",
+      "storageMap": "Distribución del almacenamiento de la unidad {{disk}}",
+      "selectedRegion": "Selección: {{name}}. Tamaño total: {{total}}. Espacio libre: {{free}}.",
+      "operationCompleted": "Operación de almacenamiento completada.",
+      "operationFailed": "No se pudo completar la operación de almacenamiento.",
+      "storageLocked": "Las operaciones están bloqueadas hasta completar la recuperación."
+    },
+    "errors": {
+      "auxiliary-space-unavailable": "No hay espacio suficiente para crear las particiones necesarias para la instalación.",
+      "disk-not-found": "No se encontró la unidad seleccionada.",
+      "disk-offline": "La unidad seleccionada no está disponible.",
+      "disk-read-only": "La unidad seleccionada está protegida contra escritura.",
+      "firmware-incompatible": "El estilo de partición no es compatible con el modo de firmware actual.",
+      "format-required": "Debes formatear la partición con un sistema de archivos compatible antes de continuar.",
+      "insufficient-contiguous-space": "No hay suficiente espacio contiguo para extender esta partición.",
+      "insufficient-disk-space": "No hay suficiente espacio disponible para instalar la edición seleccionada de Windows Core OS.",
+      "invalid-operation": "No se pudo realizar la operación de almacenamiento solicitada.",
+      "partition-incompatible": "No se puede realizar esta acción en la partición seleccionada.",
+      "partition-limit-reached": "Se ha alcanzado el número máximo de particiones permitidas en esta unidad.",
+      "partition-size-invalid": "Especifica un tamaño de partición válido.",
+      "region-not-found": "La región de almacenamiento seleccionada ya no está disponible.",
+      "reserved-confirmation-required": "Se requiere confirmación adicional para eliminar esta partición reservada.",
+      "storage-integrity-failed": "Se detectó una inconsistencia en la configuración de almacenamiento virtual.",
+      "storage-selection-required": "Selecciona una unidad o partición para continuar.",
+      "storage-session-unavailable": "La sesión de almacenamiento no está disponible.",
+      "unknown-shell": "No se pudo identificar la edición seleccionada de Windows Core OS."
+    },
+    "media": {
+      "hdd": "HDD",
+      "sata-ssd": "SATA SSD",
+      "nvme-ssd": "NVMe SSD"
+    },
+    "styles": {
+      "gpt": "GPT",
+      "mbr": "MBR"
+    },
+    "firmware": {
+      "uefi": "UEFI",
+      "legacy-bios": "Legacy BIOS"
+    }
   }
 }
-}
-
