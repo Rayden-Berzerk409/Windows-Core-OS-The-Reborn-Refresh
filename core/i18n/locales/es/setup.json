@@ -68,6 +68,16 @@
     "invalid-installation-type": "El método de instalación seleccionado no es válido.",
     "upgrade-unavailable": "La opción de actualización no está disponible en esta experiencia de instalación."
   }
+},
+"errors": {
+  "upgradeUnavailable": {
+    "title": "No se puede actualizar Windows",
+    "subtitle": "La opción de actualización no está disponible.",
+    "description": "Para continuar con la instalación de Windows Core OS, regresa a la pantalla anterior y selecciona la opción Personalizada."
+  },
+  "actions": {
+    "back": "Volver"
+  }
 }
 }
 

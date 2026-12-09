@@ -3,6 +3,7 @@ import type { SetupActivationState, ShellActivationState } from '../types/system
 
 import type {
   SetupEditionState,
+  SetupErrorState,
   ShellId,
   ShellStatus,
   UserPreferences,
@@ -72,3 +73,8 @@ export const defaultSetupInstallation:
     selectedType: null,
     confirmedType: null,
   }
+
+/* INITIAL SETUP ERROR */
+export const defaultSetupError: SetupErrorState = {
+  status: 'idle',
+}
