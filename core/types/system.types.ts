@@ -1,3 +1,4 @@
+import type { StorageProfileId, StorageTopology, InstallationStorageTarget } from '../storage'
 import type { SetupErrorId } from '../setup-errors'
 import type { InstallationType } from '../installation/installation.types'
 import type {
@@ -117,3 +118,22 @@ export interface SetupInstallationState {
 export type SetupErrorState =
   | { status: 'idle' }
   | { status: 'active'; errorId: SetupErrorId }
+
+/* SETUP STORAGE SESSION */
+export interface StorageSelection {
+  readonly diskId: string
+  readonly regionId: string
+}
+export interface ConfirmedStorageDestination {
+  readonly shellId: ShellId
+  readonly target: InstallationStorageTarget
+  readonly availableSectors: number
+  readonly recommendedSatisfied: boolean
+}
+export type SetupStorageState =
+  | { readonly status: 'idle'; readonly profileId: StorageProfileId }
+  | { readonly status: 'ready'; readonly profileId: StorageProfileId;
+      readonly topology: StorageTopology; readonly selection: StorageSelection | null;
+      readonly confirmedDestination: ConfirmedStorageDestination | null }
+export type StorageSessionError = 'storage-session-unavailable' | 'storage-selection-required'
+export type StorageSessionRejection = { readonly success: false; readonly error: StorageSessionError }

@@ -1,3 +1,6 @@
+import { createStorageTopology, storageProfileCatalog, executeStorageOperation, validateStorageTopology, validateInstallationStorage, prepareInstallationStorage } from '../storage'
+import type { StorageProfileId, StorageTopology, StorageOperation, StorageOperationResult, InstallationStorageValidation, InstallationStorageResult } from '../storage'
+import type { SetupStorageState, StorageSelection, StorageSessionError, StorageSessionRejection } from '../types/system.types'
 
 
 import { create } from 'zustand'
@@ -34,6 +37,7 @@ import {
   defaultSetupEdition,
   defaultSetupInstallation,
   defaultSetupError,
+  defaultSetupStorage,
   defaultShellActivation,
 } from './system.defaults'
 
@@ -79,7 +83,43 @@ function authorizedInstallationTarget(state: SystemStore): ShellId | null {
     allowedSetupShells(setupActivation).includes(target) ? target : null
 }
 
+function invalidateStorage(state: SetupStorageState): SetupStorageState {
+  return state.status === 'ready' && state.confirmedDestination !== null
+    ? { ...state, confirmedDestination: null } : state
+}
+function storageAuthorized(state: SystemStore): ShellId | null {
+  return state.phase === 'setup' && state.setupInstallation.confirmedType === 'custom' &&
+    state.setupInstallation.selectedType === 'custom' ? authorizedInstallationTarget(state) : null
+}
+function selectable(topology: StorageTopology, selection: StorageSelection): boolean {
+  return topology.disks.some(d => d.id === selection.diskId &&
+    d.regions.some(r => r.id === selection.regionId && r.kind !== 'reserved'))
+}
+function firstSelection(topology: StorageTopology): StorageSelection | null {
+  for (const disk of topology.disks) {
+    const region = disk.regions.find(r => r.kind !== 'reserved')
+    if (region) return { diskId: disk.id, regionId: region.id }
+  }
+  return null
+}
+function readyStorage(profileId: StorageProfileId): SetupStorageState {
+  const topology = createStorageTopology(profileId)
+  return { status: 'ready', profileId, topology, selection: firstSelection(topology), confirmedDestination: null }
+}
+
 interface SystemStore {
+  setupStorage: SetupStorageState
+  initializeSetupStorage: () => boolean
+  setStorageProfile: (profileId: StorageProfileId) => boolean
+  selectStorageRegion: (selection: StorageSelection) => boolean
+  clearStorageSelection: () => void
+  dispatchStorageOperation: (operation: StorageOperation) => StorageOperationResult | StorageSessionRejection
+  refreshSetupStorage: () => boolean
+  validateSetupStorageDestination: () => InstallationStorageValidation | { readonly valid: false; readonly error: StorageSessionError }
+  confirmSetupStorageDestination: () => InstallationStorageResult | StorageSessionRejection
+  clearStorageDestination: () => void
+  resetSetupStorage: () => void
+
   setupError: SetupErrorState
   clearSetupError: () => void
 
@@ -168,6 +208,69 @@ export const useSystemStore = create<SystemStore>()(
     (set, get) => ({
       /* LICENSING & ACTIVATION */
 
+      setupStorage: { ...defaultSetupStorage },
+      initializeSetupStorage: () => {
+        const state = get()
+        if (!storageAuthorized(state)) return false
+        if (state.setupStorage.status === 'idle') set({ setupStorage: readyStorage(state.setupStorage.profileId) })
+        return true
+      },
+      setStorageProfile: (profileId) => {
+        const state = get()
+        if (state.phase !== 'setup' || !Object.prototype.hasOwnProperty.call(storageProfileCatalog, profileId)) return false
+        if (state.setupStorage.profileId === profileId) return true
+        set({ setupStorage: storageAuthorized(state) ? readyStorage(profileId) : { status: 'idle', profileId } })
+        return true
+      },
+      selectStorageRegion: (selection) => {
+        const state = get(), storage = state.setupStorage
+        if (!storageAuthorized(state) || storage.status !== 'ready' || !selectable(storage.topology, selection)) return false
+        if (storage.selection?.diskId !== selection.diskId || storage.selection.regionId !== selection.regionId)
+          set({ setupStorage: { ...storage, selection: { ...selection }, confirmedDestination: null } })
+        return true
+      },
+      clearStorageSelection: () => {
+        const storage = get().setupStorage
+        if (storage.status === 'ready' && storage.selection !== null)
+          set({ setupStorage: { ...storage, selection: null, confirmedDestination: null } })
+      },
+      dispatchStorageOperation: (operation) => {
+        const state = get(), storage = state.setupStorage
+        if (!storageAuthorized(state) || storage.status !== 'ready') return { success: false, error: 'storage-session-unavailable' }
+        const result = executeStorageOperation(storage.topology, operation)
+        if (result.success) set({ setupStorage: { ...storage, topology: result.topology,
+          selection: { diskId: operation.diskId, regionId: result.selectedRegionId }, confirmedDestination: null } })
+        return result
+      },
+      refreshSetupStorage: () => {
+        const state = get(), storage = state.setupStorage
+        if (!storageAuthorized(state) || storage.status !== 'ready' || validateStorageTopology(storage.topology).length) return false
+        if (!storage.selection || !selectable(storage.topology, storage.selection))
+          set({ setupStorage: { ...storage, selection: firstSelection(storage.topology), confirmedDestination: null } })
+        return true
+      },
+      validateSetupStorageDestination: () => {
+        const state = get(), storage = state.setupStorage, shellId = storageAuthorized(state)
+        if (!shellId || storage.status !== 'ready') return { valid: false, error: 'storage-session-unavailable' }
+        if (!storage.selection) return { valid: false, error: 'storage-selection-required' }
+        return validateInstallationStorage(storage.topology, { shellId, ...storage.selection })
+      },
+      confirmSetupStorageDestination: () => {
+        const state = get(), storage = state.setupStorage, shellId = storageAuthorized(state)
+        if (!shellId || storage.status !== 'ready') return { success: false, error: 'storage-session-unavailable' }
+        if (!storage.selection) return { success: false, error: 'storage-selection-required' }
+        const result = prepareInstallationStorage(storage.topology, { shellId, ...storage.selection })
+        if (result.success) set({ setupStorage: { ...storage, topology: result.topology,
+          selection: { diskId: result.target.diskId, regionId: result.target.partitionId },
+          confirmedDestination: { shellId, target: result.target, availableSectors: result.availableSectors, recommendedSatisfied: result.recommendedSatisfied } } })
+        return result
+      },
+      clearStorageDestination: () => {
+        const storage = get().setupStorage, next = invalidateStorage(storage)
+        if (next !== storage) set({ setupStorage: next })
+      },
+      resetSetupStorage: () => set({ setupStorage: { ...defaultSetupStorage } }),
+
       setupError: { ...defaultSetupError },
       clearSetupError: () => set({ setupError: { ...defaultSetupError } }),
 
@@ -177,7 +280,7 @@ export const useSystemStore = create<SystemStore>()(
         const state = get()
         if (!authorizedInstallationTarget(state) || !isInstallationType(type)) return false
         if (state.setupInstallation.selectedType !== type) {
-          set({ setupInstallation: { selectedType: type, confirmedType: null }, setupError: { ...defaultSetupError } })
+          set({ setupInstallation: { selectedType: type, confirmedType: null }, setupError: { ...defaultSetupError }, setupStorage: invalidateStorage(get().setupStorage) })
         }
         return true
       },
@@ -194,6 +297,9 @@ export const useSystemStore = create<SystemStore>()(
             ...state.setupInstallation,
             confirmedType: result.valid ? result.type : null,
           },
+          setupStorage: result.valid && result.type === 'custom' ?
+            (state.phase === 'setup' && state.setupStorage.status === 'idle' ? readyStorage(state.setupStorage.profileId) : state.setupStorage)
+            : invalidateStorage(state.setupStorage),
           setupError: errorId === null
             ? { ...defaultSetupError }
             : { status: 'active', errorId },
@@ -202,10 +308,10 @@ export const useSystemStore = create<SystemStore>()(
       },
 
       clearInstallationTypeConfirmation: () =>
-        set(state => ({ setupInstallation: { ...state.setupInstallation, confirmedType: null }, setupError: { ...defaultSetupError } })),
+        set(state => ({ setupInstallation: { ...state.setupInstallation, confirmedType: null }, setupError: { ...defaultSetupError }, setupStorage: invalidateStorage(get().setupStorage) })),
 
       resetSetupInstallation: () =>
-        set({ setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError } }),
+        set({ setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError }, setupStorage: invalidateStorage(get().setupStorage) }),
 
       setupEdition: { ...defaultSetupEdition },
 
@@ -214,7 +320,7 @@ export const useSystemStore = create<SystemStore>()(
         if (!isShellId(shell) ||
             !allowedSetupShells(state.setupActivation).includes(shell)) return false
         if (state.setupEdition.selectedShell !== shell) {
-          set({ setupEdition: { selectedShell: shell, installationTarget: null }, setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError } })
+          set({ setupEdition: { selectedShell: shell, installationTarget: null }, setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError }, setupStorage: invalidateStorage(get().setupStorage) })
         }
         return true
       },
@@ -222,7 +328,7 @@ export const useSystemStore = create<SystemStore>()(
       reconcileSetupEdition: () =>
         set(state => ({
           setupEdition: reconcileEdition(state.setupEdition, state.setupActivation),
-          setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError },
+          setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError }, setupStorage: invalidateStorage(get().setupStorage),
         })),
 
       confirmInstallationTarget: () => {
@@ -233,7 +339,7 @@ export const useSystemStore = create<SystemStore>()(
             !allowedSetupShells(setupActivation).includes(setupEdition.selectedShell)) return false
         if (setupEdition.installationTarget !== setupEdition.selectedShell) {
           set({ setupEdition: { ...setupEdition, installationTarget: setupEdition.selectedShell },
-            setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError } })
+            setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError }, setupStorage: invalidateStorage(get().setupStorage) })
         }
         return true
       },
@@ -241,13 +347,13 @@ export const useSystemStore = create<SystemStore>()(
       clearInstallationTarget: () =>
         set(state => ({
           setupEdition: { ...state.setupEdition, installationTarget: null },
-          setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError },
+          setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError }, setupStorage: invalidateStorage(get().setupStorage),
         })),
 
       resetSetupEdition: () =>
         set(state => ({
           setupEdition: reconcileEdition(defaultSetupEdition, state.setupActivation),
-          setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError },
+          setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError }, setupStorage: invalidateStorage(get().setupStorage),
         })),
 
       setupActivation: { ...defaultSetupActivation },
@@ -258,7 +364,7 @@ export const useSystemStore = create<SystemStore>()(
         set(state => ({
           setupActivation: { status: 'validating' },
           setupEdition: { ...state.setupEdition, installationTarget: null },
-          setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError },
+          setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError }, setupStorage: invalidateStorage(get().setupStorage),
         })),
 
       validateSetupProductKey: (key) => {
@@ -272,7 +378,7 @@ export const useSystemStore = create<SystemStore>()(
         set(state => ({
           setupActivation: activation,
           setupEdition: reconcileEdition(state.setupEdition, activation),
-          setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError },
+          setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError }, setupStorage: invalidateStorage(get().setupStorage),
         }))
         return result
       },
@@ -281,14 +387,14 @@ export const useSystemStore = create<SystemStore>()(
         set(state => ({
           setupActivation: { status: 'skipped' },
           setupEdition: reconcileEdition(state.setupEdition, { status: 'skipped' }),
-          setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError },
+          setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError }, setupStorage: invalidateStorage(get().setupStorage),
         })),
 
       resetSetupActivation: () =>
         set(state => ({
           setupActivation: { ...defaultSetupActivation },
           setupEdition: reconcileEdition(state.setupEdition, defaultSetupActivation),
-          setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError },
+          setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError }, setupStorage: invalidateStorage(get().setupStorage),
         })),
 
       commitSetupLicense: () => {
@@ -496,7 +602,7 @@ resetRegionalPreferences: () =>
         set({
           phase: 'setup',
           setupEdition: { ...defaultSetupEdition },
-          setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError },
+          setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError }, setupStorage: { ...defaultSetupStorage },
           setupActivation: { ...defaultSetupActivation },
           installedLicenses: [],
           shellActivation: { ...defaultShellActivation },

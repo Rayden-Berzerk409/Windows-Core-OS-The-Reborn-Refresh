@@ -1,3 +1,5 @@
+import { defaultStorageProfileId } from '../storage'
+import type { SetupStorageState } from '../types/system.types'
 import type { SetupActivationState, ShellActivationState } from '../types/system.types'
 
 
@@ -78,3 +80,5 @@ export const defaultSetupInstallation:
 export const defaultSetupError: SetupErrorState = {
   status: 'idle',
 }
+
+export const defaultSetupStorage: SetupStorageState = { status: 'idle', profileId: defaultStorageProfileId }
