@@ -1,3 +1,4 @@
+import type { SetupErrorId } from '../setup-errors'
 import type { InstallationType } from '../installation/installation.types'
 import type {
   ActivationStatus,
@@ -111,3 +112,8 @@ export interface SetupInstallationState {
   selectedType: InstallationType | null
   confirmedType: InstallationType | null
 }
+
+/* SETUP ERROR STATE */
+export type SetupErrorState =
+  | { status: 'idle' }
+  | { status: 'active'; errorId: SetupErrorId }
