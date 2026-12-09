@@ -1,0 +1,6 @@
+import type { StorageTopology, InstallationStorageTarget, PartitionKind, FileSystemType } from '../storage.types'
+export type InstallationShellId = 'windows-10x' | 'aruba' | 'scarlett' | 'oasis' | 'kiosk'
+export interface InstallationStorageRequest { readonly shellId: InstallationShellId; readonly diskId: string; readonly regionId: string }
+export interface AuxiliaryPartitionSpec { readonly kind: PartitionKind; readonly fileSystem: FileSystemType; readonly sizeMiB: number }
+export type InstallationStorageError = 'storage-integrity-failed' | 'unknown-shell' | 'disk-not-found' | 'disk-offline' | 'disk-read-only' | 'region-not-found' | 'firmware-incompatible' | 'partition-incompatible' | 'format-required' | 'insufficient-disk-space' | 'partition-limit-reached' | 'auxiliary-space-unavailable'
+export type InstallationStorageResult = { readonly success: false; readonly topology: StorageTopology; readonly error: InstallationStorageError } | { readonly success: true; readonly topology: StorageTopology; readonly target: InstallationStorageTarget; readonly availableSectors: number; readonly recommendedSatisfied: boolean; readonly createdPartitionIds: readonly string[]; readonly reusedAuxiliaryIds: readonly string[] }
