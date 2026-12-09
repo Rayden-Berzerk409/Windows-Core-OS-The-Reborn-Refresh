@@ -1,0 +1,63 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+Thumbs.db
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Master design resources
+*.psd
+*.psb
+*.ai
+*.aep
+*.ffu
+*.vhd
+*.vhdx
+*.wim
+*.esd
+*.iso
+
+
+# Temporary WCOS certification fixtures
+/storage-vfv.html
+/storage-vfv-browser.html
+/scripts/storage-vfv.ts
+/scripts/storage-vfv-browser.tsx
+
+# Temporary delivery integrity manifests
+/SHA256SUMS.txt
+
+# Temporary certification entry points
+/ssi-certification.html
+/scripts/ssi-certification.tsx
+
+# Legacy certification utilities
+/scripts/partition-dialog-certification.cjs
+/scripts/partition-screen-certification.cjs
