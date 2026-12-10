@@ -24,7 +24,7 @@
   background-position: center;
   background-repeat: no-repeat;
 
-  font-family: "Segoe UI Variable", "Segoe UI", sans-serif;
+  font-family: var(--wcos-font-system);
 }
 
 .setup-asset-lab[data-lab-theme="light"] {

@@ -12,17 +12,22 @@
 
   /* TYPOGRAPHY */
 
-  --wcos-font-system:
-    "Segoe UI Variable",
-    "Segoe UI",
-    sans-serif;
+  --wcos-font-display:
+  "Segoe UI Variable Display",
+  "Segoe UI",
+  sans-serif;
 
-  --wcos-font-brand: "Praise", cursive;
+--wcos-font-text:
+  "Segoe UI Variable Text",
+  "Segoe UI",
+  sans-serif;
 
-  --wcos-font-monospace:
-    "Cascadia Mono",
-    "Consolas",
-    monospace;
+--wcos-font-small:
+  "Segoe UI Variable Small",
+  "Segoe UI",
+  sans-serif;
+
+--wcos-font-system: var(--wcos-font-text);
 
   /* GEOMETRY */
 
