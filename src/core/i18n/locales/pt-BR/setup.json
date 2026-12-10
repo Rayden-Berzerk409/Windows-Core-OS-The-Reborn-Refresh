@@ -245,5 +245,22 @@
       "title": "Pronto para instalar o Windows",
       "description": "O destino da instalação foi preparado com sucesso."
     }
+  },
+  "installationProgress": {
+    "title": "Instalando o Windows",
+    "subtitle": "Em breve você aproveitará seu PC ao máximo.",
+    "stages": {
+      "copying": "Copiando arquivos do Windows",
+      "preparing": "Preparando arquivos para a instalação",
+      "features": "Instalando recursos",
+      "updates": "Instalando atualizações",
+      "finishing": "Concluindo"
+    },
+    "restart": "Prepare-se! O computador será reiniciado em alguns segundos.",
+    "status": {
+      "pending": "Pendente",
+      "active": "Em andamento",
+      "completed": "Concluído"
+    }
   }
 }

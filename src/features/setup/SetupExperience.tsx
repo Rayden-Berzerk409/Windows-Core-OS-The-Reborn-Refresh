@@ -23,7 +23,8 @@ import { getSetupShellIdentity } from './data/setup.shell-identity'
 import {useSetupStorageController} from './controllers/storage/useSetupStorageController'
 import {PartitionScreen} from './screens/PartitionScreen'
 import {PartitionOperationDialogs} from './screens/PartitionScreen/dialogs'
-import {InstallationReadyScreen} from './screens/InstallationReadyScreen'
+import { InstallationProgressScreen, InstallationRestartNotice } from './screens/InstallationProgressScreen'
+import { useInstallationProgress } from './controllers/installation/useInstallationProgress'
 import {useSystemEnvironment} from '../../core/services/useSystemEnvironment'
 import type {SetupErrorId} from '../../core/setup-errors'
 
@@ -103,12 +104,14 @@ export default function SetupExperience() {
   const errorPresentation = useSetupErrorPresentation(errorId)
   const controller = useSetupStorageController(
     previewScreen === 'partition',
-    () => setPreviewScreen('installation-ready'),
+    () => setPreviewScreen('installation-progress'),
     (id: SetupErrorId) => setNavigation(previous => ({
       route: { screen: 'setup-error', source: 'storage', errorId: id },
       reportedIntegrity: id === 'storage-integrity-failed' ? topology : previous.reportedIntegrity,
     })),
   )
+
+  const progress = useInstallationProgress(previewScreen === 'installation-progress', experienceMode)
 
   useEffect(() => () => {
     if (timer.current !== null) {
@@ -159,12 +162,13 @@ export default function SetupExperience() {
     partition: {
       title:t('setup:storage.screen.title'),subtitle:t('setup:storage.screen.subtitle'),description:t('setup:storage.screen.description'),
     },
-    'installation-ready': {title:t('setup:storage.ready.title'),subtitle:'',description:t('setup:storage.ready.description')},
+    'installation-progress': {title:t('setup:installationProgress.title'),subtitle:t('setup:installationProgress.subtitle'),description:''},
   }
 
   /* SETUP ACTIONS */
 
   function handleSetupClose() {
+    if (previewScreen === 'installation-progress') return
     controller.cancel()
     if (timer.current !== null) cancelValidation()
     console.info('[WCOS Setup] Close requested')
@@ -217,7 +221,7 @@ export default function SetupExperience() {
       }
 
       case 'partition': controller.next(); break
-      case 'installation-ready':
+      case 'installation-progress':
       case 'setup-error': break
     }
   }
@@ -256,7 +260,7 @@ export default function SetupExperience() {
       case 'setup-error':
         handleErrorRecovery()
         break
-      case 'installation-ready': state.clearStorageDestination();setPreviewScreen('partition');break
+      case 'installation-progress': break
       case 'partition':
         controller.cancel()
         state.clearInstallationTypeConfirmation()
@@ -296,7 +300,7 @@ export default function SetupExperience() {
       }
 
       secondary={
-        previewScreen === 'setup-error' ? undefined : previewScreen === 'language' ? (
+        previewScreen === 'setup-error' || previewScreen === 'installation-progress' ? undefined : previewScreen === 'language' ? (
           <SetupNavigationButton variant="secondary" onClick={() => useSystemStore.getState().resetRegionalPreferences()}>
             {t('setup:language.resetShort', { defaultValue: t('setup:language.reset') })}
           </SetupNavigationButton>
@@ -312,7 +316,9 @@ export default function SetupExperience() {
       }
 
       primary={
-        previewScreen === 'setup-error' && errorPresentation ? (
+        previewScreen === 'installation-progress' ? (
+          progress.completed ? <InstallationRestartNotice reducedMotion={reducedMotion} /> : null
+        ) : previewScreen === 'setup-error' && errorPresentation ? (
           <SetupNavigationButton variant="primary" onClick={handleErrorRecovery}>
             {errorPresentation.recoveryLabel}
           </SetupNavigationButton>
@@ -322,11 +328,11 @@ export default function SetupExperience() {
           onClick={handleNext}
           disabled={isValidating || (previewScreen === 'edition' && !canConfirm) ||
             (previewScreen === 'installation-type' && (!canSelectInstallation || setupInstallation.selectedType === null)) ||
-            (previewScreen === 'partition' && (controller.blocked || !controller.canNext)) || previewScreen === 'installation-ready'}
+            (previewScreen === 'partition' && (controller.blocked || !controller.canNext))}
         >
           {previewScreen === 'language'
             ? t('common:actions.install')
-            : previewScreen==='installation-ready'?t('common:actions.install'):t('common:actions.next')}
+            : t('common:actions.next')}
         </SetupNavigationButton>
         )
       }
@@ -368,7 +374,7 @@ export default function SetupExperience() {
           <PartitionScreen topology={controller.topology} selection={controller.selection} regionalFormat={regionalFormat} shellId={selectedShell} pendingOperation={controller.pending} disabled={controller.blocked} reducedMotion={reducedMotion} onSelectionChange={controller.select} onActionRequest={controller.action}/>
           {controller.feedback&&<div role="status">{t('setup:'+controller.feedback)}</div>}
           <PartitionOperationDialogs state={controller.dialog} topology={controller.topology} regionalFormat={regionalFormat} reducedMotion={reducedMotion} onDismiss={controller.cancel} onRequest={controller.request}/>
-        </>:destination?<InstallationReadyScreen destination={destination} topology={controller.topology} regionalFormat={regionalFormat}/>:null
+        </>:previewScreen === 'installation-progress' ? <InstallationProgressScreen progress={progress} reducedMotion={reducedMotion} /> : null
       )}
 
     </SetupFramework>

@@ -2,7 +2,7 @@ import type { SetupErrorId } from '../../core/setup-errors/setup-error.types'
 import type { StorageTopology } from '../../core/storage/storage.types'
 
 export type PreviewScreen = 'language' | 'productKey' | 'edition' |
-  'installation-type' | 'setup-error' | 'partition' | 'installation-ready'
+  'installation-type' | 'setup-error' | 'partition' | 'installation-progress'
 
 export type SetupRoute =
   | { screen: Exclude<PreviewScreen, 'setup-error'> }
@@ -34,15 +34,15 @@ export function resolveSetupNavigation(state: SetupNavigationState, context: Nav
   let reportedIntegrity = state.reportedIntegrity === context.topology ? state.reportedIntegrity : null
   const screen = route.screen
   const storageError = route.screen === 'setup-error' && route.source === 'storage'
-  if (screen === 'installation-type' || screen === 'setup-error' || screen === 'partition' || screen === 'installation-ready') {
+  if (screen === 'installation-type' || screen === 'setup-error' || screen === 'partition' || screen === 'installation-progress') {
     if (!context.canSelectInstallation) {
       route = routeForScreen(context.canConfirm ? 'edition' : 'productKey')
-    } else if ((screen === 'partition' || screen === 'installation-ready' || storageError) && context.confirmedType !== 'custom') {
+    } else if ((screen === 'partition' || screen === 'installation-progress' || storageError) && context.confirmedType !== 'custom') {
       route = routeForScreen('installation-type')
     } else if (screen === 'setup-error' && !storageError &&
       (context.installationError === null || context.selectedType !== 'upgrade' || context.confirmedType !== null)) {
       route = routeForScreen('installation-type')
-    } else if (screen === 'installation-ready' && (!context.destinationValid || context.integrityFailed)) {
+    } else if (screen === 'installation-progress' && (!context.destinationValid || context.integrityFailed)) {
       route = routeForScreen('partition')
     }
   }
