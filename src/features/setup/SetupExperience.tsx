@@ -27,14 +27,9 @@ import {InstallationReadyScreen} from './screens/InstallationReadyScreen'
 import {useSystemEnvironment} from '../../core/services/useSystemEnvironment'
 import type {SetupErrorId} from '../../core/setup-errors'
 
-type PreviewScreen =
-  | 'language'
-  | 'productKey'
-  | 'edition'
-  | 'installation-type'
-  | 'setup-error'
-  | 'partition'
-  | 'installation-ready'
+import { validateStorageTopology } from '../../core/storage'
+import { resolveSetupNavigation, routeForScreen } from './setup-navigation'
+import type { PreviewScreen, SetupNavigationState } from './setup-navigation'
 
 export default function SetupExperience() {
   const { t } = useTranslation([
@@ -51,8 +46,14 @@ export default function SetupExperience() {
   const selectInstallationType = useSystemStore(state => state.selectInstallationType)
   const selectSetupShell = useSystemStore(state => state.selectSetupShell)
 
-  const [requestedScreen, setPreviewScreen] =
-    useState<PreviewScreen>('language')
+  const [navigation, setNavigation] = useState<SetupNavigationState>({
+    route: { screen: 'language' },
+    reportedIntegrity: null,
+  })
+
+  function setPreviewScreen(screen: PreviewScreen) {
+    setNavigation(previous => ({ ...previous, route: routeForScreen(screen) }))
+  }
 
   const [productKey, setProductKey] =
     useState('')
@@ -69,36 +70,45 @@ export default function SetupExperience() {
 
   const canSelectInstallation = canConfirm && installationTarget === selectedShell
 
-  const [storageError,setStorageError]=useState<SetupErrorId|null>(null)
-  const regionalFormat=useSystemStore(s=>s.preferences.regionalFormat)
-  const {reducedMotion}=useSystemEnvironment()
-  const errorId = (requestedScreen==='setup-error'?storageError:null) ?? (setupError.status === 'active' ? setupError.errorId : null)
-  const errorPresentation = useSetupErrorPresentation(errorId)
+  const storage = useSystemStore(state => state.setupStorage)
+  const regionalFormat = useSystemStore(state => state.preferences.regionalFormat)
+  const { reducedMotion } = useSystemEnvironment()
+  const topology = storage.status === 'ready' ? storage.topology : null
+  const destination = storage.status === 'ready' ? storage.confirmedDestination : null
+  const integrityFailed = topology !== null && validateStorageTopology(topology).length > 0
+  const installationError = setupError.status === 'active' ? setupError.errorId : null
 
-  // Resolve invalid navigation before rendering, not after a stale screen paints.
-  let previewScreen: PreviewScreen = requestedScreen
-  if (requestedScreen === 'installation-type' || requestedScreen === 'setup-error' || requestedScreen === 'partition' || requestedScreen === 'installation-ready') {
-    if (!canSelectInstallation) {
-      previewScreen = canConfirm ? 'edition' : 'productKey'
-    } else if ((requestedScreen === 'partition' || requestedScreen === 'installation-ready' || (requestedScreen === 'setup-error' && storageError !== null)) && setupInstallation.confirmedType !== 'custom') {
-      previewScreen = 'installation-type'
-    } else if (requestedScreen === 'setup-error' &&
-      (errorId === null || (storageError === null && (setupInstallation.selectedType !== 'upgrade' || setupInstallation.confirmedType !== null)))) {
-      previewScreen = 'installation-type'
-    }
+  const resolved = resolveSetupNavigation(navigation, {
+    canConfirm,
+    canSelectInstallation,
+    selectedType: setupInstallation.selectedType,
+    confirmedType: setupInstallation.confirmedType,
+    installationError,
+    destinationValid: destination !== null && destination.shellId === selectedShell,
+    topology,
+    integrityFailed,
+  })
+
+  // Conditional render-time reconciliation prevents an invalidated route
+  // from resurfacing when its prerequisites are restored. The resolver is
+  // idempotent and returns the original reference once reconciled.
+  if (resolved !== navigation) {
+    setNavigation(resolved)
   }
 
-  useEffect(()=>{if(previewScreen!=='setup-error'&&storageError!==null)setStorageError(null)},[previewScreen,storageError])
-  const controller=useSetupStorageController(previewScreen==='partition',()=>setPreviewScreen('installation-ready'),id=>{setStorageError(id);setPreviewScreen('setup-error')})
-  const reportedIntegrity=useRef<typeof controller.topology>(null)
-  useEffect(()=>{if(previewScreen==='partition'&&controller.integrityFailed&&reportedIntegrity.current!==controller.topology){reportedIntegrity.current=controller.topology;setStorageError('storage-integrity-failed');setPreviewScreen('setup-error')}},[previewScreen,controller.integrityFailed,controller.topology])
-  const destination=controller.storage.status==='ready'?controller.storage.confirmedDestination:null
-  if(previewScreen==='installation-ready'&&(!destination||destination.shellId!==selectedShell||controller.integrityFailed))previewScreen='partition'
-  useEffect(() => {
-    if (requestedScreen !== previewScreen) {
-      setPreviewScreen(previewScreen)
-    }
-  }, [requestedScreen, previewScreen])
+  const previewScreen = resolved.route.screen
+  const storageError = resolved.route.screen === 'setup-error' && resolved.route.source === 'storage'
+    ? resolved.route.errorId : null
+  const errorId = previewScreen === 'setup-error' ? storageError ?? installationError : null
+  const errorPresentation = useSetupErrorPresentation(errorId)
+  const controller = useSetupStorageController(
+    previewScreen === 'partition',
+    () => setPreviewScreen('installation-ready'),
+    (id: SetupErrorId) => setNavigation(previous => ({
+      route: { screen: 'setup-error', source: 'storage', errorId: id },
+      reportedIntegrity: id === 'storage-integrity-failed' ? topology : previous.reportedIntegrity,
+    })),
+  )
 
   useEffect(() => () => {
     if (timer.current !== null) {
@@ -213,7 +223,10 @@ export default function SetupExperience() {
   }
 
   function handleErrorRecovery() {
-    if(storageError){setStorageError(null);setPreviewScreen('partition');return}
+    if (storageError) {
+      setPreviewScreen('partition')
+      return
+    }
     const state = useSystemStore.getState()
     if (state.setupError.status !== 'active') return
 

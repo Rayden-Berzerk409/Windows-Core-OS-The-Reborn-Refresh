@@ -61,3 +61,4 @@ Thumbs.db
 # Legacy certification utilities
 /scripts/partition-dialog-certification.cjs
 /scripts/partition-screen-certification.cjs
+/scripts/storage-vfv-browser-harness.tsx
