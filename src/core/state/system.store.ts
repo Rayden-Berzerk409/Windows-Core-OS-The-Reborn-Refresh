@@ -108,6 +108,9 @@ function readyStorage(profileId: StorageProfileId): SetupStorageState {
 }
 
 interface SystemStore {
+  restartMode: UserPreferences['experienceMode'] | null
+  completeSetup: (expectedStorage: SetupStorageState, mode: UserPreferences['experienceMode']) => boolean
+
   setupStorage: SetupStorageState
   initializeSetupStorage: () => boolean
   setStorageProfile: (profileId: StorageProfileId) => boolean
@@ -440,9 +443,38 @@ export const useSystemStore = create<SystemStore>()(
           }
         }),
 
+      completeSetup: (expectedStorage, mode) => {
+        const state = get()
+        const shell = storageAuthorized(state)
+        const storage = state.setupStorage
+        if (!shell || storage !== expectedStorage || storage.status !== 'ready' ||
+          storage.confirmedDestination?.shellId !== shell || state.shells[shell] !== 'unavailable') return false
+        const target = storage.confirmedDestination.target
+        const validation = validateInstallationStorage(storage.topology, {
+          shellId: shell, diskId: target.diskId, regionId: target.partitionId,
+        })
+        if (!validation.valid) return false
+        const activation = state.setupActivation
+        const entry = activation.status === 'accepted'
+          ? licenseCatalog.find(item => item.license.id === activation.license.id) : undefined
+        if (activation.status === 'accepted' && !entry) return false
+        const installedLicenses = [...state.installedLicenses]
+        const shellActivation = { ...state.shellActivation }
+        if (entry && !installedLicenses.some(item => item.id === entry.license.id)) {
+          installedLicenses.push(entry.license)
+          for (const covered of entry.license.coveredShells) {
+            if (shellActivation[covered] === 'unactivated') shellActivation[covered] = 'pending'
+          }
+        }
+        set({ installedLicenses, shellActivation, shells: { ...state.shells, [shell]: 'staged' },
+          restartMode: mode, phase: 'restart' })
+        return true
+      },
+
       /* SYSTEM LIFECYCLE */
 
       phase: 'setup',
+      restartMode: null,
 
       setPhase: (phase) => set({ phase }),
 
@@ -602,6 +634,7 @@ resetRegionalPreferences: () =>
 
       resetSystem: () =>
         set({
+          restartMode: null,
           phase: 'setup',
           setupEdition: { ...defaultSetupEdition },
           setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError }, setupStorage: { ...defaultSetupStorage },

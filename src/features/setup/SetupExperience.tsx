@@ -113,6 +113,18 @@ export default function SetupExperience() {
 
   const progress = useInstallationProgress(previewScreen === 'installation-progress', experienceMode)
 
+  useEffect(() => {
+    if (previewScreen !== 'installation-progress' || !progress.completed) return
+    const mode = progress.totalMs === 9000 ? 'express' : 'authentic'
+    const timeout = window.setTimeout(() => {
+      const state = useSystemStore.getState()
+      if (state.phase === 'setup' && !state.completeSetup(storage, mode)) {
+        state.clearStorageDestination()
+      }
+    }, mode === 'express' ? 1500 : 10000)
+    return () => window.clearTimeout(timeout)
+  }, [previewScreen, progress.completed, progress.totalMs, storage])
+
   useEffect(() => () => {
     if (timer.current !== null) {
       window.clearTimeout(timer.current)

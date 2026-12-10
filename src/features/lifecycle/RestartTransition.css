@@ -1,0 +1,12 @@
+.wcos-restart-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: #000;
+  animation: wcos-restart-fade 500ms ease both;
+}
+@keyframes wcos-restart-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.wcos-restart-overlay[data-reduced-motion="true"] { animation: none; }
