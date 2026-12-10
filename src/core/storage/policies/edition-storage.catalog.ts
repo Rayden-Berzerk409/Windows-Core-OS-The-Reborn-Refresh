@@ -1,0 +1,2 @@
+import type { InstallationShellId } from './storage-policy.types'
+export const editionStorageCatalog = { 'windows-10x': { minimumGiB:32, recommendedGiB:64 }, aruba:{minimumGiB:32,recommendedGiB:64}, scarlett:{minimumGiB:64,recommendedGiB:128}, oasis:{minimumGiB:64,recommendedGiB:128}, kiosk:{minimumGiB:16,recommendedGiB:32} } as const satisfies Record<InstallationShellId,{minimumGiB:number;recommendedGiB:number}>

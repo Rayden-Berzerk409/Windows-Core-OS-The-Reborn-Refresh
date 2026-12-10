@@ -1,0 +1,1 @@
+export const storageTimings = { authentic: {refresh:600,create:1500,delete:800,format:3000,extend:1500,provisioning:4000}, express:{refresh:100,create:150,delete:100,format:250,extend:150,provisioning:350} } as const
