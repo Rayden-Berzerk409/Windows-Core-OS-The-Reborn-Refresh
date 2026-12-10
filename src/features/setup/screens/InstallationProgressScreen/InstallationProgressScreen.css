@@ -1,0 +1,14 @@
+.wcos-installation-progress { display: flex; flex: 1; align-items: center; min-width: 0; }
+.wcos-installation-progress ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.wcos-installation-progress li { display: flex; align-items: center; gap: 12px; min-height: 28px; color: var(--wcos-text-secondary, inherit); overflow-wrap: anywhere; }
+.wcos-installation-progress li[data-status="active"] { color: var(--wcos-text-primary); font-weight: 500; }
+.wcos-installation-indicator { width: 28px; flex: 0 0 28px; display: grid; place-items: center; color: #16834f; }
+[data-theme="dark"] .wcos-installation-indicator { color: #20b77a; }
+.wcos-installation-spinner { display: inline-block; width: 20px; height: 20px; flex: 0 0 20px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: wcos-installation-spin 900ms linear infinite; }
+.wcos-installation-restart { display: flex; align-items: center; justify-content: flex-end; gap: 16px; color: var(--wcos-text-primary); }
+.wcos-installation-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes wcos-installation-spin { to { transform: rotate(360deg); } }
+[data-reduced-motion="true"] .wcos-installation-spinner { animation: none; }
+@media (prefers-reduced-motion: reduce) { .wcos-installation-spinner { animation: none; } }
+
+.wcos-installation-indicator .wcos-installation-spinner { color: var(--wcos-text-primary); }

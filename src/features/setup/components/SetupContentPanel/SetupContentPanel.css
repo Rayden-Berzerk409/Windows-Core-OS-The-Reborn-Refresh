@@ -47,7 +47,6 @@
   font-weight: 600;
   line-height: 1.25;
 
-  font-family: var(--wcos-font-small);
   color: var(--wcos-text-primary);
 
   overflow-wrap: anywhere;
