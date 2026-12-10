@@ -9,7 +9,7 @@ export function RestartTransition() {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const state = useSystemStore.getState()
-      if (state.phase === 'restart') state.setPhase('boot')
+      if (state.phase === 'restart') state.beginInstalledBoot()
     }, 500 + (mode === 'express' ? 500 : 2900))
     return () => window.clearTimeout(timer)
   }, [mode])
