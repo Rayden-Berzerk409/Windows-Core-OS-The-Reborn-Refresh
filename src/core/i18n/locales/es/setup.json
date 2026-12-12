@@ -265,5 +265,14 @@
       "active": "En curso",
       "completed": "Completado"
     }
+  },
+  "postInstallation": {
+    "devices": "Preparando dispositivos",
+    "services": "Iniciando servicios",
+    "preparing": "Preparando",
+    "restarting": "Reiniciando",
+    "percent": "Preparando dispositivos ({{percent}}%)",
+    "moment": "Un momento...",
+    "reset": "Reiniciar sesión virtual"
   }
 }
