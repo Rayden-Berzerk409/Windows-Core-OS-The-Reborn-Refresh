@@ -1,4 +1,5 @@
 import { ExperienceConfiguration } from './features/boot/ExperienceConfiguration'
+import { PostInstallationExperience } from './features/boot/PostInstallationExperience'
 import { BootExperience } from './features/boot/BootExperience'
 import SetupExperience from './features/setup/SetupExperience'
 import { BootToSetupEntrance } from './features/boot/BootToSetupEntrance'
@@ -10,8 +11,10 @@ export default function App() {
   const session = useSystemStore(state => state.bootSession)
   return <>
     {phase === 'experience-configuration' && <ExperienceConfiguration />}
-    {(phase === 'setup' || phase === 'restart') && <BootToSetupEntrance restarting={phase === 'restart'}><SetupExperience /></BootToSetupEntrance>}
+    {(phase === 'setup' || (phase === 'restart' && session?.context === 'installed-system')) && <BootToSetupEntrance restarting={phase === 'restart'}><SetupExperience /></BootToSetupEntrance>}
     {phase === 'restart' && <RestartTransition />}
-    {phase === 'boot' && (session ? <BootExperience session={session} /> : <div style={{ position: 'fixed', inset: 0, background: '#000' }} />)}
+    {(phase === 'boot' || phase === 'device-preparation') && (session ? session.context === 'installation-media' ? <BootExperience session={session} /> : <PostInstallationExperience key={session.context} session={session} /> : <div style={{ position: 'fixed', inset: 0, background: '#000' }} />)}
+    {phase === 'restart' && session?.context === 'first-experience' && <div style={{ position: 'fixed', inset: 0, background: '#000' }} />}
+    {phase === 'oobe' && <main className="wcos-boot-surface" style={{ display: 'grid', placeItems: 'center' }}><p>OOBE — Handover</p><button className="wcos-boot-reset" onClick={() => useSystemStore.getState().resetSystem()}>Reset virtual session</button></main>}
   </>
 }

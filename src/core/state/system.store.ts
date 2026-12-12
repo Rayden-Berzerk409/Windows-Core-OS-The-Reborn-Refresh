@@ -113,6 +113,10 @@ interface SystemStore {
   bootSession: BootSession | null
   startInstallationBoot: (profileId: StorageProfileId) => boolean
   beginInstalledBoot: () => boolean
+  beginDevicePreparation: (expected: BootSession) => boolean
+  beginShellProvisioning: (expected: BootSession) => boolean
+  completeDevicePreparation: (expected: BootSession) => boolean
+  completeFirstExperienceBoot: (expected: BootSession) => boolean
   completeInstallationBoot: (expected: BootSession) => boolean
   restartMode: UserPreferences['experienceMode'] | null
   completeSetup: (expectedStorage: SetupStorageState, mode: UserPreferences['experienceMode']) => boolean
@@ -473,7 +477,7 @@ export const useSystemStore = create<SystemStore>()(
           }
         }
         set({ installedLicenses, shellActivation, shells: { ...state.shells, [shell]: 'staged' },
-          restartMode: mode, phase: 'restart', bootSession: null })
+          restartMode: mode, phase: 'restart', bootSession: { context: 'installed-system', mode, oem: state.preferences.oemProfile, dellLogoVariant: state.preferences.dellLogoVariant } })
         return true
       },
 
@@ -494,9 +498,37 @@ export const useSystemStore = create<SystemStore>()(
       },
       beginInstalledBoot: () => {
         const state = get()
-        if (state.phase !== 'restart' || state.restartMode === null) return false
-        set({ phase: 'boot', bootSession: { context: 'installed-system',
-          mode: state.restartMode, oem: state.preferences.oemProfile, dellLogoVariant: state.preferences.dellLogoVariant }, restartMode: null })
+        if (state.phase !== 'restart' || state.restartMode === null || !state.bootSession || state.bootSession.context === 'installation-media') return false
+        set({ phase: 'boot', restartMode: null })
+        return true
+      },
+      beginDevicePreparation: (expected) => {
+        const state = get()
+        const shell = state.setupEdition.installationTarget
+        if (state.phase !== 'boot' || state.bootSession !== expected || expected.context !== 'installed-system' || !shell || state.shells[shell] !== 'staged') return false
+        set({ phase: 'device-preparation' })
+        return true
+      },
+      beginShellProvisioning: (expected) => {
+        const state = get()
+        const shell = state.setupEdition.installationTarget
+        if (state.phase !== 'device-preparation' || state.bootSession !== expected || expected.context !== 'installed-system' || !shell || state.shells[shell] !== 'staged') return false
+        set({ shells: { ...state.shells, [shell]: 'provisioning' } })
+        return true
+      },
+      completeDevicePreparation: (expected) => {
+        const state = get()
+        const shell = state.setupEdition.installationTarget
+        if (state.phase !== 'device-preparation' || state.bootSession !== expected || expected.context !== 'installed-system' || !shell || state.shells[shell] !== 'provisioning') return false
+        set({ shells: { ...state.shells, [shell]: 'ready' }, phase: 'restart', restartMode: expected.mode,
+          bootSession: { ...expected, context: 'first-experience' } })
+        return true
+      },
+      completeFirstExperienceBoot: (expected) => {
+        const state = get()
+        const shell = state.setupEdition.installationTarget
+        if (state.phase !== 'boot' || state.bootSession !== expected || expected.context !== 'first-experience' || !shell || state.shells[shell] !== 'ready') return false
+        set({ phase: 'oobe', bootSession: null })
         return true
       },
       completeInstallationBoot: (expected) => {

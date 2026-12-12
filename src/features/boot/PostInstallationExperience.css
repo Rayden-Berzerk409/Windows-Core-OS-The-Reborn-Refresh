@@ -1,0 +1,7 @@
+.wcos-post-installation[data-stage="oem-reveal"][data-reduced-motion="false"] .wcos-boot-branding { animation: wcos-first-oem-reveal 4000ms linear both; }
+@keyframes wcos-first-oem-reveal { from { opacity: 0; } to { opacity: 1; } }
+.wcos-post-installation[data-stage="initial-wait"] .wcos-boot-ring,
+.wcos-post-installation[data-stage="preparation"] .wcos-boot-ring { top: 67%; }
+.wcos-post-installation[data-stage="handover"] .wcos-boot-ring { top: 50%; }
+.wcos-post-installation-status { position: absolute; top: calc(67% + 36px); left: 12px; right: 12px; margin: 0; text-align: center; font: 600 22px/1.4 var(--wcos-font-text, "Segoe UI", sans-serif); color: #fff; }
+.wcos-post-installation[data-stage="handover"] .wcos-post-installation-status { top: calc(50% + 36px); font: 700 28px/1.4 var(--wcos-font-display, "Segoe UI", sans-serif); }
