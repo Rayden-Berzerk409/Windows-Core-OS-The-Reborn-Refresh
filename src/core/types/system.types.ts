@@ -1,3 +1,4 @@
+import type { OEMProfileId, DellLogoVariant } from '../boot/boot.types'
 import type { StorageProfileId, StorageTopology, InstallationStorageTarget } from '../storage'
 import type { SetupErrorId } from '../setup-errors'
 import type { InstallationType } from '../installation/installation.types'
@@ -18,6 +19,7 @@ import type {
 /* SYSTEM LIFECYCLE */
 
 export type SystemPhase =
+  | 'experience-configuration'
   | 'setup'
   | 'boot'
   | 'device-preparation'
@@ -91,6 +93,8 @@ export interface UserPreferences
   motion: MotionPreference
   textScale: TextScale
   experienceMode: ExperienceMode
+  oemProfile: OEMProfileId
+  dellLogoVariant: DellLogoVariant
 }
 
 /* WCOS LICENSING & ACTIVATION */

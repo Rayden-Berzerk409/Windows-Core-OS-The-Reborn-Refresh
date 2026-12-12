@@ -15,6 +15,10 @@ import esShells from './locales/es/shells.json'
 import enShells from './locales/en/shells.json'
 import ptBRShells from './locales/pt-BR/shells.json'
 
+import esExperience from './locales/es/experience.json'
+import enExperience from './locales/en/experience.json'
+import ptBRExperience from './locales/pt-BR/experience.json'
+
 export const supportedLanguages = [
   'es',
   'en',
@@ -73,6 +77,7 @@ export const i18nReady = i18n
     setup: esSetup,
     regional: esRegional,
     shells: esShells,
+    experience: esExperience,
   },
 
   en: {
@@ -80,6 +85,7 @@ export const i18nReady = i18n
     setup: enSetup,
     regional: enRegional,
     shells: enShells,
+    experience: enExperience,
   },
 
   'pt-BR': {
@@ -87,6 +93,7 @@ export const i18nReady = i18n
     setup: ptBRSetup,
     regional: ptBRRegional,
     shells: ptBRShells,
+    experience: ptBRExperience,
   },
 },
 
@@ -101,6 +108,7 @@ export const i18nReady = i18n
   'setup',
   'regional',
   'shells',
+  'experience',
 ],
 
     defaultNS: 'common',

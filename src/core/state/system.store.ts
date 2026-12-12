@@ -1,3 +1,5 @@
+import { isOEMProfileId } from '../boot/boot.types'
+import type { BootSession } from '../boot/boot.types'
 import { createStorageTopology, storageProfileCatalog, executeStorageOperation, validateStorageTopology, validateInstallationStorage, prepareInstallationStorage } from '../storage'
 import type { StorageProfileId, StorageTopology, StorageOperation, StorageOperationResult, InstallationStorageValidation, InstallationStorageResult } from '../storage'
 import type { SetupStorageState, StorageSelection, StorageSessionError, StorageSessionRejection } from '../types/system.types'
@@ -108,6 +110,10 @@ function readyStorage(profileId: StorageProfileId): SetupStorageState {
 }
 
 interface SystemStore {
+  bootSession: BootSession | null
+  startInstallationBoot: (profileId: StorageProfileId) => boolean
+  beginInstalledBoot: () => boolean
+  completeInstallationBoot: (expected: BootSession) => boolean
   restartMode: UserPreferences['experienceMode'] | null
   completeSetup: (expectedStorage: SetupStorageState, mode: UserPreferences['experienceMode']) => boolean
 
@@ -467,16 +473,41 @@ export const useSystemStore = create<SystemStore>()(
           }
         }
         set({ installedLicenses, shellActivation, shells: { ...state.shells, [shell]: 'staged' },
-          restartMode: mode, phase: 'restart' })
+          restartMode: mode, phase: 'restart', bootSession: null })
         return true
       },
 
       /* SYSTEM LIFECYCLE */
 
-      phase: 'setup',
+      phase: 'experience-configuration',
       restartMode: null,
+      bootSession: null,
+      startInstallationBoot: (profileId) => {
+        const state = get()
+        if (state.phase !== 'experience-configuration' ||
+          !Object.prototype.hasOwnProperty.call(storageProfileCatalog, profileId)) return false
+        const { preferences } = state
+        set({ phase: 'boot', setupStorage: { status: 'idle', profileId },
+          bootSession: { context: 'installation-media', mode: preferences.experienceMode,
+            oem: preferences.oemProfile, dellLogoVariant: preferences.dellLogoVariant } })
+        return true
+      },
+      beginInstalledBoot: () => {
+        const state = get()
+        if (state.phase !== 'restart' || state.restartMode === null) return false
+        set({ phase: 'boot', bootSession: { context: 'installed-system',
+          mode: state.restartMode, oem: state.preferences.oemProfile, dellLogoVariant: state.preferences.dellLogoVariant }, restartMode: null })
+        return true
+      },
+      completeInstallationBoot: (expected) => {
+        const state = get()
+        if (state.phase !== 'boot' || state.bootSession !== expected ||
+          expected.context !== 'installation-media') return false
+        set({ phase: 'setup', bootSession: null })
+        return true
+      },
 
-      setPhase: (phase) => set({ phase }),
+      setPhase: (phase) => set(state => ({ phase, bootSession: phase === 'boot' ? state.bootSession : null })),
 
       /* USER PREFERENCES */
 
@@ -635,7 +666,8 @@ resetRegionalPreferences: () =>
       resetSystem: () =>
         set({
           restartMode: null,
-          phase: 'setup',
+          phase: 'experience-configuration',
+          bootSession: null,
           setupEdition: { ...defaultSetupEdition },
           setupInstallation: { ...defaultSetupInstallation }, setupError: { ...defaultSetupError }, setupStorage: { ...defaultSetupStorage },
           setupActivation: { ...defaultSetupActivation },
@@ -643,7 +675,6 @@ resetRegionalPreferences: () =>
           shellActivation: { ...defaultShellActivation },
           activeShell: null,
           shells: { ...defaultShells },
-          preferences: { ...defaultPreferences },
         }),
     }),
 
@@ -679,6 +710,8 @@ merge: (persistedState, currentState) => {
     preferences: {
       ...mergedPreferences,
       ...validatedRegionalPreferences,
+      dellLogoVariant: mergedPreferences.dellLogoVariant === 'blue' ? 'blue' : 'white',
+      oemProfile: isOEMProfileId(mergedPreferences.oemProfile) ? mergedPreferences.oemProfile : defaultPreferences.oemProfile,
     },
   }
 },

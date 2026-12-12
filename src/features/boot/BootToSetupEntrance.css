@@ -1,0 +1,71 @@
+.wcos-setup-entrance .wcos-setup-environment {
+  background: #000;
+}
+.wcos-setup-entrance .wcos-setup-environment-background {
+  opacity: 0;
+  will-change: opacity;
+}
+.wcos-setup-entrance .wcos-setup-window {
+  opacity: 0;
+  transform: scale(1.08);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+.wcos-setup-entrance .wcos-setup-window > :is(
+  .wcos-setup-window-titlebar,
+  .wcos-setup-window-branding,
+  .wcos-setup-window-functional
+) {
+  opacity: 0;
+  will-change: opacity;
+}
+.wcos-setup-entrance[data-stage='animating'][data-reduced-motion='false'] .wcos-setup-environment-background {
+  animation: wcos-setup-background-reveal 350ms cubic-bezier(0, 0, .2, 1) both;
+}
+.wcos-setup-entrance[data-stage='animating'][data-reduced-motion='false'] .wcos-setup-window {
+  animation-name:
+    wcos-setup-compress,
+    wcos-setup-window-show;
+
+  animation-duration: 1290ms, 1ms;
+  animation-delay: 350ms, 350ms;
+
+  animation-timing-function:
+    cubic-bezier(.333333, .266667, .666667, .733333),
+    step-end;
+
+  animation-fill-mode: both, both;
+}
+.wcos-setup-entrance[data-stage='animating'][data-reduced-motion='false'] .wcos-setup-window > :is(
+  .wcos-setup-window-titlebar,
+  .wcos-setup-window-branding,
+  .wcos-setup-window-functional
+) {
+  animation: wcos-setup-content-reveal
+  145ms cubic-bezier(.333333, .666667, .666667, 1)
+  1674ms both;
+}
+@keyframes wcos-setup-background-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes wcos-setup-compress {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+/* Keep the window hidden during the delay, then reveal it at compression start. */
+.wcos-setup-entrance[data-stage='animating'][data-reduced-motion='false'] .wcos-setup-window {
+  animation-name: wcos-setup-compress, wcos-setup-window-show;
+  animation-duration: 500ms, 1ms;
+  animation-delay: 350ms, 350ms;
+  animation-timing-function: cubic-bezier(.4, 0, .2, 1), step-end;
+  animation-fill-mode: both, both;
+}
+@keyframes wcos-setup-window-show {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes wcos-setup-content-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

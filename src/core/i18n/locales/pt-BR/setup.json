@@ -1,4 +1,7 @@
 {
+  "initialization": {
+    "message": "A instalação está sendo iniciada"
+  },
   "window": {
     "title": "Instalação do Windows"
   },

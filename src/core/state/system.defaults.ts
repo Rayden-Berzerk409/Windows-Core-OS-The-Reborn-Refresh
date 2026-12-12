@@ -35,6 +35,8 @@ export const defaultPreferences: UserPreferences = {
   textScale: 100,
 
   experienceMode: 'authentic',
+  oemProfile: 'dynabook',
+  dellLogoVariant: 'white',
 
   ...detectRegionalPreferences(),
 }

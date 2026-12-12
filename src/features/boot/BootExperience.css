@@ -1,0 +1,11 @@
+.wcos-boot-surface { position:fixed; inset:0; z-index:100; background:#000; color:#fff; overflow:hidden; }
+.wcos-boot-branding { position:absolute; left:50%; top:38.2%; transform:translate(-50%,-50%); width:min(70vw,var(--wcos-oem-width,24vh)); text-align:center; font:600 clamp(16px,3vh,40px)/1 "Segoe UI",sans-serif; }
+.wcos-boot-branding img { display:block; width:100%; max-height:30vh; object-fit:contain; }
+.wcos-boot-branding[data-oem="dynabook"],.wcos-boot-branding[data-oem="acer"] { font-style:italic; }
+.wcos-boot-ring { position:absolute; left:50%; top:76%; transform:translate(-50%,-50%); display:grid; place-items:center; width:48px; height:48px; }
+.wcos-boot-native-ring { font:normal 32px/1 WCOSLocalBoot; font-synthesis:none; }
+.wcos-boot-cmd { position:absolute; top:2%; left:2%; width:min(78vw,800px); height:min(72vh,480px); border:1px solid #999; background:#0c0c0c; color:#ccc; }
+.wcos-boot-cmd-title { background:#eee; color:#111; display:flex; justify-content:space-between; padding:4px 8px; font:12px "Segoe UI",sans-serif; }
+.wcos-boot-cmd pre { margin:8px; font:14px Consolas,monospace; white-space:pre-wrap; }
+.wcos-boot-sr,.wcos-boot-reset:not(:focus) { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.wcos-boot-reset:focus { position:absolute; bottom:16px; right:16px; background:#222; color:white; padding:8px; outline:2px solid white; }
