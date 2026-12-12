@@ -1,7 +1,8 @@
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { SetupInitializationExperience } from '../boot/SetupInitializationExperience'
 import { SetupFramework } from './framework'
 
 import SetupNavigationButton from
@@ -55,6 +56,16 @@ export default function SetupExperience() {
   function setPreviewScreen(screen: PreviewScreen) {
     setNavigation(previous => ({ ...previous, route: routeForScreen(screen) }))
   }
+
+  const [initialized, setInitialized] = useState(false)
+  const [initializing, setInitializing] = useState(false)
+  const quality = useSystemStore(state => state.preferences.graphicsQuality)
+  const completeInitialization = useCallback(() => {
+    if (useSystemStore.getState().phase !== 'setup') return
+    setInitialized(true)
+    setInitializing(false)
+    setNavigation(previous => ({ ...previous, route: routeForScreen('productKey') }))
+  }, [])
 
   const [productKey, setProductKey] =
     useState('')
@@ -214,7 +225,8 @@ export default function SetupExperience() {
   function handleNext() {
     switch (previewScreen) {
       case 'language':
-        setPreviewScreen('productKey')
+        if (initialized) setPreviewScreen('productKey')
+        else setInitializing(true)
         break
 
       case 'productKey':
@@ -287,6 +299,10 @@ export default function SetupExperience() {
 
   return (
     <SetupFramework
+      initialization={initializing ? (
+        <SetupInitializationExperience quality={quality} mode={experienceMode}
+          reducedMotion={reducedMotion} onComplete={completeInitialization} embedded />
+      ) : undefined}
       shell={getSetupShellIdentity(selectedShell)}
       screenKey={previewScreen}
       {...screenDetails[previewScreen]}

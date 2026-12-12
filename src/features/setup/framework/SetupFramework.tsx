@@ -11,6 +11,7 @@ import SetupNavigation from '../components/SetupNavigation/SetupNavigation'
 import { SetupControlsProvider } from '../components/SetupControls'
 
 export interface SetupFrameworkProps {
+  initialization?: ReactNode
   children: ReactNode
   shell: SetupShellIdentity
   screenKey: string
@@ -24,6 +25,7 @@ export interface SetupFrameworkProps {
 }
 
 export default function SetupFramework({
+  initialization,
   children,
   shell,
   screenKey,
@@ -40,6 +42,7 @@ export default function SetupFramework({
   return (
     <MotionProvider reducedMotion={reducedMotion}>
       <SetupEnvironment>
+        {initialization ?? (
         <SetupControlsProvider
           effectiveTheme={effectiveTheme}
           reducedMotion={reducedMotion}
@@ -78,6 +81,7 @@ export default function SetupFramework({
             </SetupContentPanel>
           </SetupWindow>
         </SetupControlsProvider>
+        )}
       </SetupEnvironment>
     </MotionProvider>
   )

@@ -1,0 +1,54 @@
+{
+  "title": "Configuração da experiência",
+  "subtitle": "Configure seu dispositivo virtual antes de começar.",
+  "hardware": "Hardware virtual",
+  "oem": "Identidade OEM",
+  "variant": "Variante do logotipo OEM",
+  "white": "Branco clássico",
+  "blue": "Azul corporativo",
+  "storage": "Armazenamento virtual",
+  "mode": "Modo de experiência",
+  "personalization": "Personalização e acessibilidade",
+  "theme": "Aparência",
+  "quality": "Qualidade gráfica",
+  "motion": "Preferência de movimento",
+  "advanced": "Opções avançadas",
+  "font": "Fonte de inicialização local opcional",
+  "preview": "Prévia do dispositivo virtual",
+  "simulated": "Todo o hardware e armazenamento é simulado.",
+  "restore": "Restaurar padrões",
+  "power": "Ligar",
+  "profiles": {
+    "legacy-120": "Clássico — HDD de 120,04 GB",
+    "modern-512": "Moderno — NVMe de 512 GiB",
+    "performance-dual": "Desempenho — Duas unidades",
+    "workstation-multi": "Estação de trabalho — Várias unidades"
+  },
+  "modes": {
+    "authentic": "Autêntica",
+    "express": "Expressa",
+    "authenticDescription": "Tempos originais de inicialização e instalação.",
+    "expressDescription": "Mesma experiência, menos tempo de espera."
+  },
+  "themes": {
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema"
+  },
+  "qualities": {
+    "full": "Completa",
+    "balanced": "Equilibrada",
+    "performance": "Desempenho"
+  },
+  "motions": {
+    "system": "Seguir sistema",
+    "full": "Movimento completo",
+    "reduced": "Movimento reduzido"
+  },
+  "fontStatus": {
+    "vector": "Renderizador vetorial independente ativo.",
+    "loaded": "Fonte local carregada — 30 FPS.",
+    "error": "Não foi possível carregar a fonte; renderizador anterior mantido.",
+    "loading": "Carregando fonte local…"
+  }
+}

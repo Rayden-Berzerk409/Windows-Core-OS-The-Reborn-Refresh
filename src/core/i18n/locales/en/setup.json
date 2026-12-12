@@ -1,4 +1,7 @@
 {
+  "initialization": {
+    "message": "Setup is starting"
+  },
   "window": {
     "title": "Windows Setup"
   },

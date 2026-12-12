@@ -1,4 +1,4 @@
-import type { OEMProfileId } from '../boot/boot.types'
+import type { OEMProfileId, DellLogoVariant } from '../boot/boot.types'
 import type { StorageProfileId, StorageTopology, InstallationStorageTarget } from '../storage'
 import type { SetupErrorId } from '../setup-errors'
 import type { InstallationType } from '../installation/installation.types'
@@ -94,6 +94,7 @@ export interface UserPreferences
   textScale: TextScale
   experienceMode: ExperienceMode
   oemProfile: OEMProfileId
+  dellLogoVariant: DellLogoVariant
 }
 
 /* WCOS LICENSING & ACTIVATION */

@@ -14,7 +14,7 @@ export function useBootLifecycle(session: BootSession) {
       const state = useSystemStore.getState()
       if (state.phase !== 'boot' || state.bootSession !== session) return
       const progress = getInstallationBootProgress(session.mode, now)
-      if (progress.completed) { state.completeInstallationBoot(session); return }
+      if (progress.stage === 'setup-transition') { state.completeInstallationBoot(session); return }
       timer = window.setTimeout(() => {
         const elapsed = performance.now() - start
         setElapsed(elapsed)

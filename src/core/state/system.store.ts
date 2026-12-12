@@ -489,14 +489,14 @@ export const useSystemStore = create<SystemStore>()(
         const { preferences } = state
         set({ phase: 'boot', setupStorage: { status: 'idle', profileId },
           bootSession: { context: 'installation-media', mode: preferences.experienceMode,
-            oem: preferences.oemProfile } })
+            oem: preferences.oemProfile, dellLogoVariant: preferences.dellLogoVariant } })
         return true
       },
       beginInstalledBoot: () => {
         const state = get()
         if (state.phase !== 'restart' || state.restartMode === null) return false
         set({ phase: 'boot', bootSession: { context: 'installed-system',
-          mode: state.restartMode, oem: state.preferences.oemProfile }, restartMode: null })
+          mode: state.restartMode, oem: state.preferences.oemProfile, dellLogoVariant: state.preferences.dellLogoVariant }, restartMode: null })
         return true
       },
       completeInstallationBoot: (expected) => {
@@ -710,6 +710,7 @@ merge: (persistedState, currentState) => {
     preferences: {
       ...mergedPreferences,
       ...validatedRegionalPreferences,
+      dellLogoVariant: mergedPreferences.dellLogoVariant === 'blue' ? 'blue' : 'white',
       oemProfile: isOEMProfileId(mergedPreferences.oemProfile) ? mergedPreferences.oemProfile : defaultPreferences.oemProfile,
     },
   }

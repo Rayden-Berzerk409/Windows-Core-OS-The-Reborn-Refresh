@@ -1,0 +1,54 @@
+{
+  "title": "Experience Configuration",
+  "subtitle": "Configure your virtual device before getting started.",
+  "hardware": "Virtual hardware",
+  "oem": "OEM identity",
+  "variant": "OEM logo variant",
+  "white": "Classic White",
+  "blue": "Corporate Blue",
+  "storage": "Virtual storage",
+  "mode": "Experience mode",
+  "personalization": "Personalization & accessibility",
+  "theme": "Appearance",
+  "quality": "Graphics quality",
+  "motion": "Motion preference",
+  "advanced": "Advanced options",
+  "font": "Optional local boot font",
+  "preview": "Virtual device preview",
+  "simulated": "All hardware and storage are simulated.",
+  "restore": "Restore defaults",
+  "power": "Power on",
+  "profiles": {
+    "legacy-120": "Legacy — 120.04 GB HDD",
+    "modern-512": "Modern — 512 GiB NVMe",
+    "performance-dual": "Performance — Dual Drive",
+    "workstation-multi": "Workstation — Multi Drive"
+  },
+  "modes": {
+    "authentic": "Authentic",
+    "express": "Express",
+    "authenticDescription": "Original startup and installation timings.",
+    "expressDescription": "Same experience, shorter waiting times."
+  },
+  "themes": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "qualities": {
+    "full": "Full",
+    "balanced": "Balanced",
+    "performance": "Performance"
+  },
+  "motions": {
+    "system": "Follow system",
+    "full": "Full motion",
+    "reduced": "Reduced motion"
+  },
+  "fontStatus": {
+    "vector": "Independent vector renderer enabled.",
+    "loaded": "Local font loaded — 30 FPS.",
+    "error": "Font could not be loaded; previous renderer retained.",
+    "loading": "Loading local font…"
+  }
+}
