@@ -30,15 +30,15 @@ export function OOBELayout({
 
         <div className="wcos-oobe-body">
 
-          <section className="wcos-oobe-content">
-            {children}
-          </section>
-
           {variant === 'split' && illustration && (
             <div className="wcos-oobe-visual">
               {illustration}
             </div>
           )}
+
+          <section className="wcos-oobe-content">
+            {children}
+          </section>
 
         </div>
 
