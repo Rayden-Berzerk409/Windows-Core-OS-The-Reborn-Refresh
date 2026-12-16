@@ -5,6 +5,7 @@ import SetupExperience from './features/setup/SetupExperience'
 import { BootToSetupEntrance } from './features/boot/BootToSetupEntrance'
 import { useSystemStore } from './core/state/system.store'
 import { RestartTransition } from './features/lifecycle/RestartTransition'
+import { OOBEExperience } from './features/oobe/OOBEExperience'
 
 export default function App() {
   const phase = useSystemStore(state => state.phase)
@@ -15,6 +16,6 @@ export default function App() {
     {phase === 'restart' && <RestartTransition />}
     {(phase === 'boot' || phase === 'device-preparation') && (session ? session.context === 'installation-media' ? <BootExperience session={session} /> : <PostInstallationExperience key={session.context} session={session} /> : <div style={{ position: 'fixed', inset: 0, background: '#000' }} />)}
     {phase === 'restart' && session?.context === 'first-experience' && <div style={{ position: 'fixed', inset: 0, background: '#000' }} />}
-    {phase === 'oobe' && <main className="wcos-boot-surface" style={{ display: 'grid', placeItems: 'center' }}><p>OOBE — Handover</p><button className="wcos-boot-reset" onClick={() => useSystemStore.getState().resetSystem()}>Reset virtual session</button></main>}
+    {phase === 'oobe' && <OOBEExperience />}
   </>
 }

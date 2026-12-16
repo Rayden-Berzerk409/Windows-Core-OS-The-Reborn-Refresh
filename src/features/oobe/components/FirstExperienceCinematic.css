@@ -1,0 +1,44 @@
+
+.wcos-first-experience-cinematic {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000000;
+}
+
+.wcos-first-experience-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: #000000;
+
+  transform: scale(1.75);
+transform-origin: center;
+}
+
+.wcos-cinematic-playback-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #ffffff;
+}
+
+.wcos-cinematic-playback-fallback button {
+  padding: 12px 24px;
+  border: 1px solid #0078d4;
+  border-radius: 6px;
+  background: #0078d4;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.wcos-cinematic-playback-fallback button:focus-visible {
+  outline: 2px solid #0078d4;
+  outline-offset: 4px;
+}
