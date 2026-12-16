@@ -1,0 +1,38 @@
+
+{
+  "actions": {
+    "yes": "Sim",
+    "back": "Voltar",
+    "next": "Avançar",
+    "skip": "Ignorar",
+    "add": "Adicionar layout",
+    "cancel": "Cancelar",
+    "reset": "Reiniciar sessão virtual"
+  },
+  "utilities": {
+    "accessibility": "Acessibilidade",
+    "volume": "Volume"
+  },
+  "region": {
+    "title": "Este é o país ou região correto?"
+  },
+  "keyboard": {
+    "title": "Este é o layout de teclado ou método de entrada correto?"
+  },
+  "additionalKeyboard": {
+    "title": "Deseja adicionar um segundo layout de teclado?",
+    "description": "Você pode adicionar outro layout para digitar em diferentes idiomas.",
+    "selectionTitle": "Selecione um layout de teclado adicional"
+  },
+  "regionalComplete": {
+    "title": "Configuração regional concluída",
+    "description": "Suas preferências regionais estão prontas.",
+    "region": "País ou região",
+    "keyboard": "Teclado principal",
+    "additional": "Teclados adicionais",
+    "none": "Nenhum"
+  },
+  "errors": {
+    "initialization": "Não foi possível inicializar a experiência de configuração."
+  }
+}

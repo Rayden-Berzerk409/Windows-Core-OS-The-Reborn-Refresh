@@ -1,0 +1,38 @@
+
+{
+  "actions": {
+    "yes": "Sí",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "skip": "Omitir",
+    "add": "Agregar distribución",
+    "cancel": "Cancelar",
+    "reset": "Reiniciar sesión virtual"
+  },
+  "utilities": {
+    "accessibility": "Accesibilidad",
+    "volume": "Volumen"
+  },
+  "region": {
+    "title": "¿Es este el país o región correctos?"
+  },
+  "keyboard": {
+    "title": "¿Es esta la distribución de teclado o método de entrada correctos?"
+  },
+  "additionalKeyboard": {
+    "title": "¿Quieres agregar una segunda distribución de teclado?",
+    "description": "Puedes agregar otra distribución para escribir en diferentes idiomas.",
+    "selectionTitle": "Selecciona una distribución de teclado adicional"
+  },
+  "regionalComplete": {
+    "title": "Configuración regional completada",
+    "description": "Las preferencias regionales están listas.",
+    "region": "País o región",
+    "keyboard": "Teclado principal",
+    "additional": "Teclados adicionales",
+    "none": "Ninguno"
+  },
+  "errors": {
+    "initialization": "No se pudo inicializar la experiencia de configuración."
+  }
+}

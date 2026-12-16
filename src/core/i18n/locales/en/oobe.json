@@ -1,0 +1,38 @@
+
+{
+  "actions": {
+    "yes": "Yes",
+    "back": "Back",
+    "next": "Next",
+    "skip": "Skip",
+    "add": "Add layout",
+    "cancel": "Cancel",
+    "reset": "Reset virtual session"
+  },
+  "utilities": {
+    "accessibility": "Accessibility",
+    "volume": "Volume"
+  },
+  "region": {
+    "title": "Is this the right country or region?"
+  },
+  "keyboard": {
+    "title": "Is this the right keyboard layout or input method?"
+  },
+  "additionalKeyboard": {
+    "title": "Want to add a second keyboard layout?",
+    "description": "You can add another layout to type in different languages.",
+    "selectionTitle": "Select an additional keyboard layout"
+  },
+  "regionalComplete": {
+    "title": "Regional configuration complete",
+    "description": "Your regional preferences are ready.",
+    "region": "Country or region",
+    "keyboard": "Primary keyboard",
+    "additional": "Additional keyboards",
+    "none": "None"
+  },
+  "errors": {
+    "initialization": "The setup experience could not be initialized."
+  }
+}

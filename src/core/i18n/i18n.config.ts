@@ -18,6 +18,9 @@ import ptBRShells from './locales/pt-BR/shells.json'
 import esExperience from './locales/es/experience.json'
 import enExperience from './locales/en/experience.json'
 import ptBRExperience from './locales/pt-BR/experience.json'
+import esOOBE from './locales/es/oobe.json'
+import enOOBE from './locales/en/oobe.json'
+import ptBROOBE from './locales/pt-BR/oobe.json'
 
 export const supportedLanguages = [
   'es',
@@ -78,6 +81,7 @@ export const i18nReady = i18n
     regional: esRegional,
     shells: esShells,
     experience: esExperience,
+    oobe: esOOBE,
   },
 
   en: {
@@ -86,6 +90,7 @@ export const i18nReady = i18n
     regional: enRegional,
     shells: enShells,
     experience: enExperience,
+    oobe: enOOBE,
   },
 
   'pt-BR': {
@@ -94,6 +99,7 @@ export const i18nReady = i18n
     regional: ptBRRegional,
     shells: ptBRShells,
     experience: ptBRExperience,
+    oobe: ptBROOBE,
   },
 },
 
@@ -109,6 +115,7 @@ export const i18nReady = i18n
   'regional',
   'shells',
   'experience',
+  'oobe',
 ],
 
     defaultNS: 'common',
