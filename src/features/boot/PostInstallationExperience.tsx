@@ -14,6 +14,8 @@ export function PostInstallationExperience({ session }: { session: BootSession }
   const { reducedMotion } = useSystemEnvironment()
   const { t } = useTranslation('setup')
   const first = session.context === 'installed-system'
+  const contextualRestart =
+  session.context === 'oobe-restart'
   useEffect(() => {
     const start = performance.now()
     let timer: number | undefined
@@ -23,7 +25,12 @@ export function PostInstallationExperience({ session }: { session: BootSession }
       if (cancelled || state.bootSession !== session || (state.phase !== 'boot' && state.phase !== 'device-preparation')) return
       const now = performance.now() - start
       let next: number | null
-      const boot = getPostBootProgress(session.mode, first, now)
+      const boot = getPostBootProgress(
+  session.mode,
+  first,
+  now,
+  contextualRestart,
+)
       if (!boot.completed) next = boot.nextBoundaryMs
       else if (first) {
         if (state.phase === 'boot' && !state.beginDevicePreparation(session)) return
@@ -33,7 +40,15 @@ export function PostInstallationExperience({ session }: { session: BootSession }
         next = boot.totalMs + progress.nextBoundaryMs!
       } else {
         const progress = getFirstExperienceProgress(session.mode, now - boot.totalMs)
-        if (progress.completed) { state.completeFirstExperienceBoot(session); return }
+        if (progress.completed) {
+  if (contextualRestart) {
+    state.completeOOBERestartBoot(session)
+  } else {
+    state.completeFirstExperienceBoot(session)
+  }
+
+  return
+}
         next = boot.totalMs + progress.nextBoundaryMs
       }
       setElapsed(now)
@@ -41,8 +56,13 @@ export function PostInstallationExperience({ session }: { session: BootSession }
     }
     timer = window.setTimeout(tick, (session.mode === 'authentic' ? 2000 : 500))
     return () => { cancelled = true; if (timer !== undefined) window.clearTimeout(timer) }
-  }, [session, first])
-  const boot = getPostBootProgress(session.mode, first, elapsed)
+  }, [session, first, contextualRestart])
+  const boot = getPostBootProgress(
+  session.mode,
+  first,
+  elapsed,
+  contextualRestart,
+)
   const prep = getPreparationProgress(session.mode, elapsed - boot.totalMs)
   const handover = !first && boot.completed
   const stage = boot.completed ? (first ? 'preparation' : 'handover') : boot.stage

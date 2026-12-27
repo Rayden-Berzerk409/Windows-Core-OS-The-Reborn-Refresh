@@ -1,3 +1,4 @@
+
 .wcos-restart-overlay {
   position: fixed;
   inset: 0;
@@ -5,8 +6,35 @@
   background: #000;
   animation: wcos-restart-fade 500ms ease both;
 }
+
 @keyframes wcos-restart-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
-.wcos-restart-overlay[data-reduced-motion="true"] { animation: none; }
+
+.wcos-restart-overlay[data-reduced-motion="true"] {
+  animation: none;
+}
+
+/* ========================================
+   WCOS Pre-Restart Handover
+   BypassNRO — V1.0.1
+   ======================================== */
+
+.wcos-restart-handover {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: #000;
+  color: #fff;
+}
+
+.wcos-restart-overlay[data-restart-reason="bypass-nro"] {
+  animation: none;
+  opacity: 1;
+}

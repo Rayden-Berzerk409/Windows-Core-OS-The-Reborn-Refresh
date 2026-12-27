@@ -6,11 +6,17 @@
 
 .wcos-oobe-layout {
   --oobe-accent: #0067c0;
-  --oobe-accent-hover: #005ba8;
-  --oobe-text: #202020;
-  --oobe-text-secondary: #606060;
+  --oobe-accent-hover: #003e92;
+  --oobe-link: #003e92;
+  --oobe-text: #1a1a1a;
+  --oobe-text-secondary: #5f5f5f;
   --oobe-surface: #ffffff;
   --oobe-border: #d5d5d5;
+  --oobe-field: rgba(255, 255, 255, 0.7);
+  --oobe-field-border: rgba(0, 0, 0, 0.06);
+
+  /* The OOBE is always light, even over a dark system theme. */
+  color-scheme: light;
 
   position: absolute;
   inset: 0;
@@ -20,16 +26,22 @@
   justify-content: center;
 
   box-sizing: border-box;
-  padding: 48px 32px 72px;
+  background-color: #080b20;
 
-  background: linear-gradient(
-    135deg,
-    #edf4fc,
-    #dce7f5
-  );
+background-image: var(
+  --oobe-wallpaper,
+  none
+);
+
+background-position: center;
+background-repeat: no-repeat;
+background-size: cover;
 
   color: var(--oobe-text);
-  font-family: "Segoe UI Variable", "Segoe UI", sans-serif;
+  /* The bare "Segoe UI Variable" family does not resolve in browsers. */
+  font-family: var(--wcos-font-text);
+  font-size: 14px;
+  line-height: 20px;
 }
 
 .wcos-oobe-layout *,
@@ -39,100 +51,185 @@
 }
 
 
-/* SHARED SURFACE */
+/* WINDOW
+   Sizes come from the Windows 11 OOBE theme. */
+
+.wcos-oobe-frame {
+  position: relative;
+
+  width: min(90%, 1048px);
+  height: min(100% - 104px, 664px);
+}
+
+@media (min-width: 1441px) {
+  .wcos-oobe-frame {
+    width: min(90%, 1200px);
+    height: min(100% - 104px, 760px);
+  }
+}
+
+@media (min-width: 2560px) {
+  .wcos-oobe-frame {
+    width: min(90%, 1600px);
+    height: min(100% - 104px, 1024px);
+  }
+}
 
 .wcos-oobe-surface {
+  position: relative;
+
   display: flex;
-  flex-direction: column;
 
-  width: min(100%, 1120px);
-  height: min(100%, 720px);
+  width: 100%;
+  height: 100%;
 
-  min-width: 0;
-  min-height: 0;
+  background:
+    radial-gradient(
+      90% 80% at 100% 0%,
+      rgba(249, 250, 250, 0.9),
+      transparent
+    ),
+    linear-gradient(
+      160deg,
+      #f7fafb 0%,
+      #eef6fc 45%,
+      #e9eff9 78%,
+      #ebeef4 100%
+    );
 
-  background: var(--oobe-surface);
-
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 12px;
+  border-radius: 8px;
 
   box-shadow:
-    0 16px 48px rgba(25, 55, 90, 0.08);
+    0 7.2px 21.6px rgba(0, 0, 0, 0.09),
+    0 38.4px 86.4px rgba(0, 0, 0, 0.11);
 
   overflow: hidden;
 }
 
-
-/* BODY & CONTENT */
-
-.wcos-oobe-body {
-  flex: 1;
-
-  display: grid;
-  grid-template-columns:
-    minmax(0, 1fr)
-    minmax(0, 1fr);
-
-  min-height: 0;
-}
-
-.wcos-oobe-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-
-  min-width: 0;
-  min-height: 0;
-
-  padding: 48px 48px 24px 24px;
-
-  overflow: auto;
-}
-
-.wcos-oobe-content h1 {
-  margin: 0 0 24px;
-
-  font-size: clamp(24px, 2.2vw, 32px);
-  line-height: 1.25;
-  font-weight: 600;
-}
-
-.wcos-oobe-content p {
-  margin: 0 0 16px;
-
-  font-size: 15px;
-  line-height: 1.5;
-
-  color: var(--oobe-text-secondary);
-}
-
+/* The illustration is centred on the whole window, not on the
+   space above the buttons. */
 .wcos-oobe-visual {
   display: flex;
+  flex: 0 0 50%;
   align-items: center;
   justify-content: center;
 
   min-width: 0;
   min-height: 0;
 
-  padding: 32px;
+  padding: 0 2%;
+}
+
+.wcos-oobe-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 0;
+}
+
+.wcos-oobe-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  min-width: 0;
+  min-height: 0;
+
+  /* The scroll bar stays inside the window margins. */
+  margin: 36px 24px 0 0;
+  padding: 16px 16px 16px 40px;
+
+  overflow: auto;
+  scrollbar-color: #b5b5b5 rgba(0, 0, 0, 0.05);
+}
+
+.wcos-oobe-content h1 {
+  flex-shrink: 0;
+  margin: 0 0 16px;
+
+  font-family: var(--wcos-font-display);
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.wcos-oobe-content p {
+  margin: 0 0 16px;
+
+  font-size: 14px;
+  line-height: 20px;
+
+  color: var(--oobe-text-secondary);
 }
 
 
 /* CENTERED LAYOUT */
 
 .wcos-oobe-layout[data-variant="centered"]
-.wcos-oobe-body {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.wcos-oobe-layout[data-variant="centered"]
 .wcos-oobe-content {
   align-items: center;
   justify-content: safe center;
 
+  margin: 0;
   padding: 48px;
 
   text-align: center;
+}
+
+
+/* SCREEN LOADING */
+
+.wcos-oobe-content,
+.wcos-oobe-footer {
+  animation: wcos-oobe-screen-enter 250ms ease-out;
+}
+
+.wcos-oobe-content,
+.wcos-oobe-footer,
+.wcos-oobe-back-button {
+  transition: opacity 180ms ease;
+}
+
+.wcos-oobe-layout[data-loading="true"] .wcos-oobe-content,
+.wcos-oobe-layout[data-loading="true"] .wcos-oobe-footer {
+  opacity: 0;
+}
+
+.wcos-oobe-loading {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 50% 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  animation: wcos-oobe-screen-enter 200ms 120ms ease-out backwards;
+}
+
+.wcos-oobe-layout[data-variant="centered"] .wcos-oobe-loading {
+  inset-inline: 0;
+}
+
+.wcos-oobe-layout[data-loading="true"][data-keeps-illustration="false"]
+.wcos-oobe-illustration {
+  animation: wcos-oobe-illustration-leave 250ms ease-in
+    calc(var(--oobe-loading-time) - 250ms) forwards;
+}
+
+@keyframes wcos-oobe-screen-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes wcos-oobe-illustration-leave {
+  to {
+    opacity: 0;
+  }
 }
 
 
@@ -143,8 +240,10 @@
   align-items: center;
   justify-content: center;
 
+  /* The size Windows 11 gives its 552 px artboard. */
   width: 100%;
-  max-width: 420px;
+  max-width: 552px;
+  max-height: 100%;
 
   aspect-ratio: 1;
 }
@@ -157,6 +256,18 @@
   height: 100%;
 
   object-fit: contain;
+}
+
+.wcos-oobe-illustration img {
+  animation: wcos-oobe-illustration-enter 700ms
+    cubic-bezier(0, 0, 0, 1) 200ms backwards;
+}
+
+@keyframes wcos-oobe-illustration-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
 }
 
 .wcos-oobe-illustration-fallback {
@@ -181,7 +292,7 @@
 .wcos-oobe-footer {
   flex-shrink: 0;
 
-  padding: 16px 48px 32px;
+  padding: 12px 40px 36px;
 }
 
 .wcos-oobe-action-bar {
@@ -205,6 +316,12 @@
   justify-content: flex-end;
 }
 
+@media (min-width: 480px) {
+  .wcos-oobe-action-end {
+    flex-wrap: nowrap;
+  }
+}
+
 
 /* BUTTON SYSTEM */
 
@@ -215,16 +332,17 @@
 
   gap: 8px;
 
-  min-width: 112px;
-  min-height: 36px;
+  max-width: 200px;
+  min-width: 128px;
+  min-height: 40px;
 
-  padding: 8px 20px;
+  padding: 8px 16px;
 
   border: 1px solid transparent;
   border-radius: 4px;
 
   font: inherit;
-  font-size: 14px;
+  font-size: 16px;
 
   cursor: pointer;
 
@@ -243,14 +361,14 @@
 }
 
 .wcos-oobe-button[data-appearance="secondary"] {
-  background: #ffffff;
-  color: var(--oobe-text);
+  min-width: auto;
 
-  border-color: var(--oobe-border);
+  background: transparent;
+  color: var(--oobe-link);
 }
 
 .wcos-oobe-button[data-appearance="secondary"]:hover:not(:disabled) {
-  background: #f5f5f5;
+  text-decoration: underline;
 }
 
 .wcos-oobe-button[data-appearance="subtle"] {
@@ -272,12 +390,16 @@
 }
 
 .wcos-oobe-button:disabled {
-  background: #e6e6e6;
-  color: #969696;
-
-  border-color: transparent;
-
   cursor: default;
+}
+
+.wcos-oobe-button[data-appearance="primary"]:disabled {
+  background: rgba(0, 0, 0, 0.1858);
+}
+
+.wcos-oobe-button[data-appearance="secondary"]:disabled,
+.wcos-oobe-button[data-appearance="subtle"]:disabled {
+  color: rgba(0, 0, 0, 0.36);
 }
 
 
@@ -286,8 +408,8 @@
 .wcos-oobe-utilities {
   position: absolute;
 
-  right: 24px;
-  bottom: 20px;
+  right: 0;
+  top: calc(100% + 4px);
 }
 
 .wcos-oobe-utility-bar {
@@ -309,13 +431,13 @@
   border-radius: 6px;
 
   background: transparent;
-  color: #303030;
+  color: #ffffff;
 
   cursor: pointer;
 }
 
 .wcos-oobe-utility-button:hover:not(:disabled) {
-  background: rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .wcos-oobe-utility-button:disabled {
@@ -354,8 +476,13 @@
     linear infinite;
 }
 
-.wcos-oobe-progress-ring circle {
+.wcos-oobe-progress-ring .wcos-oobe-progress-track {
+  stroke: rgba(0, 0, 0, 0.16);
+}
+
+.wcos-oobe-progress-ring circle:not(.wcos-oobe-progress-track) {
   stroke-dasharray: 28 126;
+  stroke-linecap: round;
 
   animation:
     wcos-oobe-ring-dash
@@ -390,42 +517,41 @@
 /* RESPONSIVE EXPERIENCE */
 
 @media (max-width: 800px) {
-  .wcos-oobe-layout {
-    padding: 16px 16px 64px;
-  }
-
-  .wcos-oobe-body {
-    grid-template-columns: minmax(0, 1fr);
+  .wcos-oobe-frame {
+    width: calc(100% - 32px);
+    height: calc(100% - 104px);
   }
 
   .wcos-oobe-visual {
     display: none;
   }
 
+  .wcos-oobe-loading {
+    inset-inline: 0;
+  }
+
   .wcos-oobe-content {
+    margin: 0;
     padding: 32px 24px 16px;
   }
 
   .wcos-oobe-footer {
-    padding: 16px 24px 24px;
+    padding: 12px 24px 24px;
   }
 }
 
 @media (max-height: 600px) {
-  .wcos-oobe-layout {
-    padding: 12px 16px 56px;
+  .wcos-oobe-frame {
+    height: calc(100% - 88px);
   }
 
   .wcos-oobe-content {
-    padding-top: 24px;
+    margin-top: 0;
+    padding-top: 32px;
   }
 
   .wcos-oobe-footer {
     padding-bottom: 16px;
-  }
-
-  .wcos-oobe-utilities {
-    bottom: 8px;
   }
 }
 
@@ -477,18 +603,13 @@
   display: flex;
   flex-direction: column;
 
-  flex-shrink: 0;
+  flex: 0 1 auto;
 
   width: 100%;
-  max-height: 320px;
+  min-height: 132px;
 
-  padding: 4px;
+  padding: 3px;
   gap: 2px;
-
-  border: 1px solid var(--oobe-border);
-  border-radius: 4px;
-
-  background: var(--oobe-surface);
 
   overflow-y: auto;
 }
@@ -500,14 +621,14 @@
   align-items: center;
 
   flex-shrink: 0;
-  min-height: 42px;
+  min-height: 44px;
 
-  padding: 8px 16px 8px 20px;
+  padding: 8px 16px;
 
   border-radius: 4px;
 
   color: var(--oobe-text);
-  font-size: 15px;
+  font-size: 14px;
 
   cursor: pointer;
 
@@ -515,11 +636,12 @@
 }
 
 .wcos-oobe-selection-item:hover {
-  background: #f3f3f3;
+  background: rgba(0, 0, 0, 0.102);
 }
 
 .wcos-oobe-selection-item[data-selected="true"] {
-  background: #e5effa;
+  background: var(--oobe-accent);
+  color: #ffffff;
 }
 
 .wcos-oobe-selection-item input {
@@ -531,28 +653,9 @@
   opacity: 0;
 }
 
-.wcos-oobe-selection-indicator {
-  position: absolute;
-
-  left: 3px;
-  top: 25%;
-
-  width: 3px;
-  height: 50%;
-
-  border-radius: 2px;
-
-  background: transparent;
-}
-
-.wcos-oobe-selection-item[data-selected="true"]
-.wcos-oobe-selection-indicator {
-  background: var(--oobe-accent);
-}
-
 .wcos-oobe-selection-item:has(input:focus-visible) {
-  outline: 2px solid var(--oobe-accent);
-  outline-offset: -2px;
+  outline: 2px solid #000000;
+  outline-offset: 1px;
 }
 
 .wcos-oobe-selection-label {
@@ -564,11 +667,6 @@
     background: Highlight;
     color: HighlightText;
     forced-color-adjust: none;
-  }
-
-  .wcos-oobe-selection-item[data-selected="true"]
-  .wcos-oobe-selection-indicator {
-    background: HighlightText;
   }
 
   .wcos-oobe-selection-item:has(input:focus-visible) {
@@ -603,4 +701,149 @@
 
   font-weight: 600;
   overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   OOBE Back Navigation — V1.2
+   ======================================== */
+
+.wcos-oobe-action-bar {
+  position: static;
+  justify-content: flex-end;
+}
+
+.wcos-oobe-action-end {
+  margin-inline-start: auto;
+}
+
+.wcos-oobe-back-button {
+  position: absolute;
+
+  top: 4px;
+  left: 4px;
+
+  z-index: 10;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  border: 1px solid transparent;
+  border-radius: 4px;
+
+  background: transparent;
+  color: var(--oobe-text);
+
+  cursor: pointer;
+
+  transition: background-color 100ms ease;
+}
+
+.wcos-oobe-back-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.wcos-oobe-back-button:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.wcos-oobe-back-button:active:not(:disabled) {
+  background: rgba(0, 0, 0, 0.09);
+}
+
+.wcos-oobe-back-button:focus-visible {
+  outline: 2px solid var(--oobe-accent);
+  outline-offset: 2px;
+}
+
+.wcos-oobe-back-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wcos-oobe-back-button {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .wcos-oobe-back-button {
+    color: ButtonText;
+  }
+
+  .wcos-oobe-back-button:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* ========================================
+   OOBE Wallpaper & Utility Contrast
+   ======================================== */
+
+.wcos-oobe-utility-button:active:not(:disabled) {
+  background: rgba(255, 255, 255, 0.20);
+}
+
+.wcos-oobe-utility-button:focus-visible {
+  outline-color: #ffffff;
+}
+
+@media (forced-colors: active) {
+  .wcos-oobe-layout {
+    background-image: none;
+    background-color: Canvas;
+  }
+
+  .wcos-oobe-utility-button {
+    color: ButtonText;
+  }
+
+  .wcos-oobe-utility-button:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* ========================================
+   OOBE Back Navigation — Responsive Safety
+   ======================================== */
+
+@media (max-width: 800px), (max-height: 600px) {
+  .wcos-oobe-surface:has(.wcos-oobe-back-button)
+  .wcos-oobe-content {
+    padding-top: 56px;
+  }
+}
+
+/* =========================================
+   OOBE Lottie Illustration Renderer V2
+   ========================================= */
+
+.wcos-oobe-lottie {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wcos-oobe-lottie > svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
 }

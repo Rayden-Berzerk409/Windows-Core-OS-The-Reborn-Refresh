@@ -1,0 +1,212 @@
+import { useEffect, useState } from 'react'
+
+import { useSystemEnvironment } from '../../core/services/useSystemEnvironment'
+import { useSystemStore } from '../../core/state/system.store'
+
+import { OOBEExperience } from '../../features/oobe/OOBEExperience'
+import {
+  initializeOOBESessionLifecycle,
+} from '../../features/oobe/core/oobe-session-lifecycle'
+import { useOOBEStore } from '../../features/oobe/core/oobe.store'
+import type { OOBEScreenId } from '../../features/oobe/core/oobe.types'
+
+import {
+  laboratoryScreens,
+  openLaboratoryScreen,
+  type LaboratoryRoute,
+} from './oobe-lab.session'
+
+import './oobe-lab.css'
+
+/* ========================================
+   WCOS OOBE Development Laboratory — V2
+   Development only, never part of the build
+   ======================================== */
+
+const screenNames: Record<OOBEScreenId, string> = {
+  region: 'País o región',
+  keyboard: 'Teclado',
+  'additional-keyboard': 'Segundo teclado',
+  network: 'Red',
+  updates: 'Actualizaciones',
+  'device-name': 'Nombre del dispositivo',
+  'usage-type': 'Tipo de uso',
+  'feature-updates': 'Actualizaciones (tras tipo de uso)',
+  'account-benefits': 'Beneficios de la cuenta',
+  'account-email': 'Cuenta: correo',
+  'account-password': 'Cuenta: contraseña',
+  'local-account': 'Cuenta local: nombre',
+  'local-password': 'Cuenta local: contraseña',
+  'pin-intro': 'PIN: introducción',
+  'pin-setup': 'PIN: configuración',
+  privacy: 'Privacidad',
+  'restore-welcome': 'Restauración: bienvenida',
+  'restore-device': 'Restauración: elegir equipo',
+  'restore-confirm': 'Restauración: equipo nuevo',
+  'personalization': 'Personalización',
+  'phone-link': 'Teléfono Android',
+  'onedrive': 'OneDrive',
+  'edge-data': 'Datos de Edge',
+  'microsoft-365': 'Microsoft 365',
+  'game-pass': 'Xbox Game Pass',
+  'final-updates': 'Actualizaciones finales',
+  checkpoint: 'Resumen provisional',
+}
+
+export function OOBELaboratory() {
+  useSystemEnvironment()
+
+  const [chosenRoute, setRoute] = useState<LaboratoryRoute>('online')
+  const [visit, setVisit] = useState(0)
+  const [collapsed, setCollapsed] = useState(false)
+
+  const phase = useSystemStore(state => state.phase)
+  const preferences = useSystemStore(state => state.preferences)
+  const { setPreference, setDisplayLanguage } = useSystemStore.getState()
+  const screen = useOOBEStore(state => state.currentScreen)
+
+  // After BypassNRO the visitor may still continue online.
+  const route: LaboratoryRoute =
+    laboratoryScreens(chosenRoute).includes(screen)
+      ? chosenRoute
+      : chosenRoute === 'online' ? 'offline' : 'online'
+  const screens = laboratoryScreens(route)
+  const position = screens.indexOf(screen)
+
+  function open(target: OOBEScreenId, nextRoute = route) {
+    openLaboratoryScreen(target, nextRoute)
+    setVisit(current => current + 1)
+  }
+
+  useEffect(() => initializeOOBESessionLifecycle(), [])
+
+  // Restarts are skipped: the laboratory continues where they lead.
+  useEffect(() => useSystemStore.subscribe((state, previous) => {
+    if (previous.phase !== 'oobe' || state.phase === 'oobe') return
+
+    const named = state.oobeResume?.point === 'after-device-name'
+    const nextRoute =
+      named ? 'online' : 'offline'
+
+    queueMicrotask(() => {
+      openLaboratoryScreen(
+        named ? 'usage-type' : 'region',
+        nextRoute,
+      )
+      setRoute(nextRoute)
+      setVisit(current => current + 1)
+    })
+  }), [])
+
+  return (
+    <>
+      {phase === 'oobe' && <OOBEExperience key={visit} />}
+
+      <aside className="wcos-lab" aria-label="Laboratorio del OOBE">
+        <button
+          type="button"
+          aria-expanded={!collapsed}
+          onClick={() => setCollapsed(current => !current)}
+        >
+          {collapsed ? 'Laboratorio ▸' : '◂'}
+        </button>
+
+        {!collapsed && (
+          <>
+            <button
+              type="button"
+              aria-label="Pantalla anterior"
+              disabled={position <= 0}
+              onClick={() => open(screens[position - 1])}
+            >
+              ←
+            </button>
+
+            <label>
+              Pantalla
+              <select
+                value={screen}
+                onChange={event =>
+                  open(event.target.value as OOBEScreenId)}
+              >
+                {screens.map((id, index) => (
+                  <option key={id} value={id}>
+                    {index + 1}. {screenNames[id]}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <button
+              type="button"
+              aria-label="Pantalla siguiente"
+              disabled={position === screens.length - 1}
+              onClick={() => open(screens[position + 1])}
+            >
+              →
+            </button>
+
+            <button type="button" onClick={() => open(screen)}>
+              Repetir
+            </button>
+
+            <label>
+              Ruta
+              <select
+                value={route}
+                onChange={event => {
+                  const next = event.target.value as LaboratoryRoute
+                  setRoute(next)
+                  open(
+                    laboratoryScreens(next).includes(screen)
+                      ? screen
+                      : next === 'offline'
+                        ? 'local-account'
+                        : 'usage-type',
+                    next,
+                  )
+                }}
+              >
+                <option value="online">En línea</option>
+                <option value="offline">Local</option>
+              </select>
+            </label>
+
+            <label>
+              Modo
+              <select
+                value={preferences.experienceMode}
+                onChange={event => setPreference(
+                  'experienceMode',
+                  event.target.value === 'express'
+                    ? 'express'
+                    : 'authentic',
+                )}
+              >
+                <option value="authentic">Auténtico</option>
+                <option value="express">Exprés</option>
+              </select>
+            </label>
+
+            <label>
+              Idioma
+              <select
+                value={preferences.displayLanguage}
+                onChange={event => setDisplayLanguage(
+                  event.target.value === 'en' ||
+                  event.target.value === 'pt-BR'
+                    ? event.target.value
+                    : 'es',
+                )}
+              >
+                <option value="es">Español</option>
+                <option value="en">English</option>
+                <option value="pt-BR">Português</option>
+              </select>
+            </label>
+          </>
+        )}
+      </aside>
+    </>
+  )
+}

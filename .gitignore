@@ -62,3 +62,13 @@ Thumbs.db
 /scripts/partition-dialog-certification.cjs
 /scripts/partition-screen-certification.cjs
 /scripts/storage-vfv-browser-harness.tsx
+
+# Virtual Network Engine certification
+/scripts/network-engine-certification.mjs
+
+# VICF functional certification
+/scripts/vicf-certification.mjs
+
+/scripts/network-lifecycle-certification.mjs
+/scripts/provisioning-policy-certification.mjs
+/scripts/command-interpreter-certification.mjs

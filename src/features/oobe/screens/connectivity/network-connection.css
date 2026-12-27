@@ -1,0 +1,664 @@
+
+/* ========================================
+   WCOS OOBE — Network Connection
+   ======================================== */
+
+.wcos-oobe-network-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.wcos-oobe-network-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--oobe-border);
+  border-radius: 4px;
+}
+
+.wcos-oobe-network-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.wcos-oobe-network-item:hover {
+  background: rgba(0, 0, 0, 0.035);
+}
+
+.wcos-oobe-network-item[data-selected="true"] {
+  background: rgba(0, 103, 192, 0.10);
+}
+
+.wcos-oobe-network-item:focus-within {
+  outline: 2px solid var(--oobe-accent);
+  outline-offset: -2px;
+}
+
+.wcos-oobe-network-indicator {
+  position: absolute;
+  left: 0;
+  top: 25%;
+  bottom: 25%;
+  width: 3px;
+  border-radius: 3px;
+  background: transparent;
+}
+
+.wcos-oobe-network-item[data-selected="true"]
+.wcos-oobe-network-indicator {
+  background: var(--oobe-accent);
+}
+
+.wcos-oobe-network-item[data-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.wcos-oobe-network-item[data-disabled="true"]:hover {
+  background: transparent;
+}
+
+.wcos-oobe-network-signal {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.wcos-oobe-network-lock {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.wcos-oobe-network-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.wcos-oobe-network-name {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.wcos-oobe-network-description {
+  font-size: 12px;
+  color: var(--oobe-secondary-text, #606060);
+}
+
+
+/* ========================================
+   VICF Network Credential Authentication
+   ======================================== */
+
+.wcos-oobe-network-authorization {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wcos-oobe-network-authorization label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: default;
+}
+
+.wcos-oobe-network-password-field {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  min-width: 0;
+  border: 1px solid var(--oobe-border);
+  border-bottom-color: #707070;
+  border-radius: 4px;
+  background: var(--oobe-surface, #ffffff);
+  box-sizing: border-box;
+}
+
+.wcos-oobe-network-password-field:focus-within {
+  border-bottom-color: var(--oobe-accent);
+  box-shadow:
+    inset 0 -1px 0 var(--oobe-accent);
+}
+
+.wcos-oobe-network-password-field[data-invalid="true"] {
+  border-color: #c42b1c;
+}
+
+.wcos-oobe-network-password-field input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--oobe-text);
+  font: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.wcos-oobe-network-password-field input::-ms-reveal {
+  display: none;
+}
+
+.wcos-oobe-network-password-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 30px;
+  flex-shrink: 0;
+  margin-inline-end: 3px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--oobe-text);
+  cursor: pointer;
+}
+
+.wcos-oobe-network-password-toggle:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.wcos-oobe-network-password-toggle:active {
+  background: rgba(0, 0, 0, 0.09);
+}
+
+.wcos-oobe-network-password-toggle:focus-visible {
+  outline: 2px solid var(--oobe-accent);
+  outline-offset: -2px;
+}
+
+.wcos-oobe-network-demo-key {
+  align-self: flex-start;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--oobe-accent);
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.wcos-oobe-network-demo-key:hover {
+  text-decoration: underline;
+}
+
+.wcos-oobe-network-demo-key:focus-visible {
+  outline: 2px solid var(--oobe-accent);
+  outline-offset: 3px;
+}
+
+.wcos-oobe-network-authorization p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (forced-colors: active) {
+  .wcos-oobe-network-password-field {
+    border-color: ButtonText;
+    background: Canvas;
+  }
+
+  .wcos-oobe-network-password-field:focus-within {
+    outline: 2px solid Highlight;
+    box-shadow: none;
+  }
+
+  .wcos-oobe-network-password-field[data-invalid="true"] {
+    border-style: dashed;
+  }
+
+  .wcos-oobe-network-password-field input {
+    color: CanvasText;
+  }
+
+  .wcos-oobe-network-password-toggle {
+    color: ButtonText;
+  }
+
+  .wcos-oobe-network-password-toggle:focus-visible,
+  .wcos-oobe-network-demo-key:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .wcos-oobe-network-demo-key {
+    color: LinkText;
+  }
+}
+
+
+.wcos-oobe-network-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.wcos-oobe-network-connected {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.wcos-oobe-network-refresh {
+  align-self: flex-start;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--oobe-accent);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.wcos-oobe-network-refresh:hover {
+  text-decoration: underline;
+}
+
+.wcos-oobe-network-refresh:focus-visible {
+  outline: 2px solid var(--oobe-accent);
+  outline-offset: 3px;
+}
+
+.wcos-oobe-network-content
+.wcos-oobe-network-error {
+  margin: 0;
+  color: #c42b1c;
+  font-size: 13px;
+}
+
+@media (forced-colors: active) {
+  .wcos-oobe-network-list {
+    border-color: ButtonText;
+  }
+
+  .wcos-oobe-network-item[data-selected="true"] {
+    outline: 1px solid Highlight;
+  }
+
+  .wcos-oobe-network-item[data-selected="true"]
+  .wcos-oobe-network-indicator {
+    background: Highlight;
+  }
+
+  .wcos-oobe-network-item:focus-within {
+    outline-color: Highlight;
+  }
+
+  .wcos-oobe-network-refresh {
+    color: LinkText;
+  }
+
+  .wcos-oobe-network-description,
+  .wcos-oobe-network-content
+  .wcos-oobe-network-error {
+    color: CanvasText;
+  }
+}
+
+
+/* ========================================
+   WCOS OOBE — Contextual Network Interaction
+   Version 3.1
+   ======================================== */
+
+/* NETWORK PAGE */
+
+.wcos-oobe-content:has(> .wcos-oobe-network-page) {
+  overflow: hidden;
+}
+
+.wcos-oobe-network-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  min-width: 0;
+  min-height: 0;
+}
+
+.wcos-oobe-network-heading {
+  flex-shrink: 0;
+}
+
+.wcos-oobe-network-heading h1 {
+  margin-bottom: 16px;
+}
+
+.wcos-oobe-network-heading p {
+  margin-bottom: 16px;
+}
+
+
+/* INDEPENDENT NETWORK SCROLL REGION */
+
+.wcos-oobe-network-content {
+  flex: 1;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+.wcos-oobe-network-list {
+  flex: 1 1 auto;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: 6px 4px;
+
+  border: 0;
+  border-top: 1px solid var(--oobe-border);
+  border-bottom: 1px solid var(--oobe-border);
+  border-radius: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: #969696 transparent;
+}
+
+.wcos-oobe-network-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.wcos-oobe-network-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.wcos-oobe-network-list::-webkit-scrollbar-thumb {
+  background: #969696;
+  border-radius: 8px;
+}
+
+
+/* EXPANDABLE NETWORK ITEM */
+
+.wcos-oobe-network-item {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  flex-shrink: 0;
+
+  min-height: 54px;
+  padding: 0;
+  gap: 0;
+
+  border-radius: 4px;
+
+  cursor: default;
+}
+
+.wcos-oobe-network-item:hover {
+  background: transparent;
+}
+
+.wcos-oobe-network-item[data-selected="true"],
+.wcos-oobe-network-item[data-selected="true"]:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.wcos-oobe-network-item:focus-within {
+  outline: none;
+}
+
+.wcos-oobe-network-indicator {
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 3px;
+}
+
+
+/* NETWORK HEADER */
+
+.wcos-oobe-network-header {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 54px;
+
+  padding: 12px 16px;
+  gap: 12px;
+
+  border: 0;
+  border-radius: 4px;
+
+  background: transparent;
+  color: var(--oobe-text);
+
+  font: inherit;
+  text-align: start;
+
+  cursor: pointer;
+}
+
+.wcos-oobe-network-header:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.035);
+}
+
+.wcos-oobe-network-header:focus-visible {
+  outline: 2px solid var(--oobe-accent);
+  outline-offset: -2px;
+}
+
+.wcos-oobe-network-header:disabled {
+  cursor: default;
+}
+
+.wcos-oobe-network-description {
+  color: var(--oobe-text-secondary);
+}
+
+
+/* CONTEXTUAL NETWORK CONTENT */
+
+.wcos-oobe-network-expanded {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  padding: 0 16px 16px 52px;
+  gap: 10px;
+}
+
+.wcos-oobe-network-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.wcos-oobe-network-actions .wcos-oobe-button {
+  min-width: 104px;
+  min-height: 32px;
+
+  padding: 6px 16px;
+
+  font-size: 13px;
+}
+
+
+/* CONNECTED NETWORK */
+
+.wcos-oobe-network-connected {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  gap: 8px;
+}
+
+.wcos-oobe-network-connected p {
+  margin: 0;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+
+/* AUTHENTICATION */
+
+.wcos-oobe-network-authorization {
+  width: 100%;
+}
+
+.wcos-oobe-network-authorization p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.wcos-oobe-network-refresh {
+  flex-shrink: 0;
+}
+
+
+/* COMPACT VIEWPORT SAFETY */
+
+@media (max-width: 800px) {
+  .wcos-oobe-network-expanded {
+    padding-inline-start: 44px;
+    padding-inline-end: 12px;
+  }
+
+  .wcos-oobe-network-header {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+}
+
+@media (max-height: 600px) {
+  .wcos-oobe-content:has(> .wcos-oobe-network-page) {
+    overflow-y: auto;
+  }
+
+  .wcos-oobe-network-page {
+    flex: 0 0 auto;
+  }
+
+  .wcos-oobe-network-content {
+    overflow: visible;
+  }
+
+  .wcos-oobe-network-list {
+    flex: 0 0 auto;
+    max-height: 240px;
+  }
+}
+
+
+/* HIGH CONTRAST */
+
+@media (forced-colors: active) {
+  .wcos-oobe-network-list {
+    border-color: ButtonText;
+    scrollbar-color: auto;
+  }
+
+  .wcos-oobe-network-item[data-selected="true"],
+  .wcos-oobe-network-item[data-selected="true"]:hover {
+    background: Canvas;
+    outline: 1px solid Highlight;
+  }
+
+  .wcos-oobe-network-header {
+    color: ButtonText;
+  }
+
+  .wcos-oobe-network-header:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .wcos-oobe-network-indicator {
+    forced-color-adjust: none;
+  }
+
+  .wcos-oobe-network-item[data-selected="true"]
+  .wcos-oobe-network-indicator {
+    background: Highlight;
+  }
+}
+
+
+/* ========================================
+   WCOS OOBE — Contextual Network Interaction
+   Version 3.2
+   Connection Lifecycle Presentation
+   ======================================== */
+
+.wcos-oobe-network-lifecycle {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 10px;
+  padding-block-start: 4px;
+}
+
+.wcos-oobe-network-lifecycle-label {
+  display: block;
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  color: var(--oobe-text-secondary);
+
+  overflow-wrap: anywhere;
+}
+
+.wcos-oobe-network-lifecycle
+.wcos-oobe-progress-bar {
+  width: 100%;
+}
+
+.wcos-oobe-network-lifecycle
+.wcos-oobe-network-actions {
+  margin-top: 4px;
+}
+
+/* HIGH CONTRAST */
+
+@media (forced-colors: active) {
+  .wcos-oobe-network-lifecycle-label {
+    color: CanvasText;
+  }
+}
+

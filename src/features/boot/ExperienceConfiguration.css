@@ -17,6 +17,9 @@
 .wcos-hub .wcos-hub-radio { display:flex; align-items:flex-start; gap:12px; border:1px solid var(--hub-border); border-radius:6px; padding:12px; cursor:pointer; }
 .wcos-hub-radio input { accent-color:var(--hub-accent); margin-top:4px; }
 .wcos-hub-radio small { display:block; }
+.wcos-hub-account { display:flex; align-items:center; gap:16px; }
+.wcos-hub-account > img { width:72px; height:72px; flex:none; border-radius:50%; object-fit:cover; }
+.wcos-hub-account-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
 .wcos-hub summary { cursor:pointer; font-weight:600; }
 .wcos-hub-preview { position:sticky; top:0; }
 .wcos-hub-screen { position:relative; aspect-ratio:16/9; background:#000; color:#fff; border-radius:6px; overflow:hidden; container-type:size; }

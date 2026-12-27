@@ -95,6 +95,8 @@ export interface UserPreferences
   experienceMode: ExperienceMode
   oemProfile: OEMProfileId
   dellLogoVariant: DellLogoVariant
+  /* Data URL kept in this browser; null shows the default picture. */
+  accountPicture: string | null
 }
 
 /* WCOS LICENSING & ACTIVATION */

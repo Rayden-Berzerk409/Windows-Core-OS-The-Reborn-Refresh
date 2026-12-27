@@ -1,0 +1,247 @@
+/* ========================================
+   WCOS OOBE — Services after the account
+   Sizes measured on Windows 11 captures
+   ======================================== */
+
+.wcos-oobe-content > * {
+  flex-shrink: 0;
+}
+
+.wcos-oobe-disclosure {
+  display: block;
+  margin-top: 8px;
+}
+
+/* FEATURE LIST */
+
+.wcos-oobe-features {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 20px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.wcos-oobe-features li {
+  display: flex;
+  gap: 18px;
+}
+
+.wcos-oobe-features li > span {
+  flex-shrink: 0;
+  height: 24px;
+}
+
+.wcos-oobe-features strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 19px;
+}
+
+.wcos-oobe-content .wcos-oobe-features p {
+  margin: 0;
+  line-height: 19px;
+}
+
+/* RESTORE */
+
+.wcos-oobe-account-picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46.4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  /* The gradient stops are relative to the closest side. */
+  background-image:
+    radial-gradient(circle closest-side, #ffffff 0 78%, transparent 78.8%),
+    linear-gradient(150deg, #2b6bd6, #5b35db);
+}
+
+.wcos-oobe-illustration .wcos-oobe-account-picture > * {
+  width: 63%;
+  height: 63%;
+  border-radius: 50%;
+}
+
+.wcos-oobe-content .wcos-oobe-list-heading {
+  margin: 4px 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.wcos-oobe-content .wcos-oobe-confirm-heading {
+  margin: 20px 0 16px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.wcos-oobe-bullets {
+  margin: 0;
+  padding-inline-start: 22px;
+  color: var(--oobe-text-secondary);
+  list-style: disc;
+}
+
+.wcos-oobe-backup-card {
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  background: var(--oobe-field);
+}
+
+.wcos-oobe-backup-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wcos-oobe-backup-card li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 49px;
+  padding-inline: 18px;
+  border-top: 1px solid #ececec;
+}
+
+.wcos-oobe-backup-card li svg {
+  width: 18px;
+  height: 18px;
+}
+
+.wcos-oobe-backup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+}
+
+.wcos-oobe-backup img {
+  flex-shrink: 0;
+  width: 80px;
+  height: 54px;
+  border: 2px solid #000000;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.wcos-oobe-backup strong,
+.wcos-oobe-backup small {
+  display: block;
+}
+
+.wcos-oobe-backup strong {
+  font-family: var(--wcos-font-display);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.wcos-oobe-backup small {
+  margin: 0;
+  color: var(--oobe-text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.wcos-oobe-backup[data-selected="true"] small {
+  color: inherit;
+}
+
+/* PERSONALIZATION */
+
+.wcos-oobe-interests {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wcos-oobe-interest {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border: 1px solid #ececec;
+  border-radius: 4px;
+  background: var(--oobe-field);
+  cursor: pointer;
+}
+
+.wcos-oobe-interest:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.wcos-oobe-interest:has(input:focus-visible) {
+  outline: 2px solid var(--oobe-accent);
+  outline-offset: 1px;
+}
+
+.wcos-oobe-interest svg {
+  flex-shrink: 0;
+}
+
+.wcos-oobe-interest > span {
+  flex: 1;
+}
+
+.wcos-oobe-interest strong,
+.wcos-oobe-interest small {
+  display: block;
+}
+
+.wcos-oobe-interest strong {
+  font-weight: 600;
+}
+
+.wcos-oobe-interest small {
+  color: var(--oobe-text-secondary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.wcos-oobe-interest input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  outline: none;
+  accent-color: var(--oobe-accent);
+}
+
+/* PHONE */
+
+.wcos-oobe-qr {
+  width: 132px;
+  height: 132px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  fill: #000000;
+}
+
+.wcos-oobe-phone-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0;
+  font-weight: 600;
+}
+
+.wcos-oobe-phone-status > svg {
+  flex-shrink: 0;
+  color: #0f7b0f;
+}
+
+/* GAME PASS */
+
+.wcos-oobe-game-pass {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #107c10;
+  font-family: var(--wcos-font-display);
+  font-size: 20px;
+  font-weight: 600;
+}

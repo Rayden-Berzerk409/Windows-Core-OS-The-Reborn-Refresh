@@ -1,55 +1,79 @@
-
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import type { ReactNode } from 'react'
 
+
 import {
-  useSystemAccessibility,
+useSystemAccessibility,
 } from '../../../design-system/accessibility/useSystemAccessibility'
 
+import {
+OOBELottieIllustration,
+} from './OOBELottieIllustration'
+
 export interface OOBEIllustrationAsset {
-  type: 'image' | 'video'
-  src: string
-  staticSrc?: string
-  animated?: boolean
+type: 'image' | 'video' | 'lottie'
+src: string
+staticSrc?: string
+animated?: boolean
 }
 
 interface OOBEIllustrationHostProps {
-  asset?: OOBEIllustrationAsset
-  fallback?: ReactNode
+asset?: OOBEIllustrationAsset
+picture?: string
+fallback?: ReactNode
 }
 
 export function OOBEIllustrationHost({
-  asset,
-  fallback,
+asset,
+picture,
+fallback,
 }: OOBEIllustrationHostProps) {
-  const { prefersReducedMotion } =
-    useSystemAccessibility()
+const { prefersReducedMotion } =
+useSystemAccessibility()
 
-  const [failedSource, setFailedSource] =
-    useState<string | null>(null)
+const [failedSource, setFailedSource] =
+useState<string | null>(null)
 
-  const source = asset
-    ? prefersReducedMotion &&
-      (asset.type === 'video' || asset.animated)
-      ? asset.staticSrc
-      : asset.src
-    : undefined
+const showLottie =
+asset?.type === 'lottie'
 
-  const showVideo =
-    asset?.type === 'video' &&
-    !prefersReducedMotion
+const source = asset
+? prefersReducedMotion &&
+!showLottie &&
+(asset.type === 'video' || asset.animated)
+? asset.staticSrc
+: asset.src
+: undefined
 
-  return (
-    <div
+const showVideo =
+asset?.type === 'video' &&
+!prefersReducedMotion
+
+const handleError = useCallback(() => {
+if (source) {
+setFailedSource(source)
+}
+}, [source])
+
+return (
+<div
       className="wcos-oobe-illustration"
       aria-hidden="true"
     >
-      {!source || failedSource === source ? (
-        <div className="wcos-oobe-illustration-fallback">
-          {fallback}
-        </div>
-      ) : showVideo ? (
-        <video
+{!source || failedSource === source ? (
+<div className="wcos-oobe-illustration-fallback">
+{fallback}
+</div>
+) : showLottie ? (
+<OOBELottieIllustration
+          key={source}
+          src={source}
+          picture={picture}
+          reducedMotion={prefersReducedMotion}
+          onError={handleError}
+        />
+) : showVideo ? (
+<video
           key={source}
           src={source}
           autoPlay
@@ -57,17 +81,17 @@ export function OOBEIllustrationHost({
           loop
           playsInline
           preload="auto"
-          onError={() => setFailedSource(source)}
+          onError={handleError}
         />
-      ) : (
-        <img
+) : (
+<img
           key={source}
           src={source}
           alt=""
           draggable={false}
-          onError={() => setFailedSource(source)}
+          onError={handleError}
         />
-      )}
-    </div>
-  )
+)}
+</div>
+)
 }

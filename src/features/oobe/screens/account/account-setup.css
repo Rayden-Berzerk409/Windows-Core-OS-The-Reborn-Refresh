@@ -1,0 +1,295 @@
+/* ========================================
+   WCOS OOBE — Account, PIN & Privacy
+   ======================================== */
+
+.wcos-oobe-content .wcos-oobe-subheading {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.wcos-oobe-content .wcos-oobe-notice {
+  font-size: 13px;
+}
+
+/* FIELDS */
+
+.wcos-oobe-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 400px;
+}
+
+.wcos-oobe-fields p {
+  margin: 0;
+}
+
+/* Local account pages leave more room below the description. */
+.wcos-oobe-local-fields {
+  margin-top: 32px;
+}
+
+.wcos-oobe-local-fields .wcos-oobe-field {
+  font-size: 15px;
+}
+
+.wcos-oobe-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.wcos-oobe-field-box {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+
+  border: 1px solid var(--oobe-field-border);
+  border-bottom: 2px solid #707070;
+  border-radius: 3px;
+  background: var(--oobe-field);
+}
+
+.wcos-oobe-field-box:focus-within {
+  border-bottom-color: var(--oobe-accent);
+}
+
+.wcos-oobe-field-box[data-invalid="true"] {
+  border-bottom-color: #c42b1c;
+}
+
+.wcos-oobe-field-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--oobe-text);
+  font: inherit;
+}
+
+.wcos-oobe-field-suffix {
+  padding-inline-end: 12px;
+  color: var(--oobe-text-secondary);
+}
+
+.wcos-oobe-content .wcos-oobe-field-error {
+  color: #c42b1c;
+  font-size: 13px;
+}
+
+.wcos-oobe-content .wcos-oobe-inline {
+  color: var(--oobe-text);
+  font-size: 14px;
+}
+
+.wcos-oobe-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--oobe-accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.wcos-oobe-link:hover {
+  text-decoration: underline;
+}
+
+.wcos-oobe-link:focus-visible {
+  outline: 2px solid var(--oobe-accent);
+  outline-offset: 2px;
+}
+
+.wcos-oobe-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.wcos-oobe-checkbox input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--oobe-accent);
+}
+
+.wcos-oobe-account-wait {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* USAGE TYPE */
+
+.wcos-oobe-choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wcos-oobe-choice {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+
+  border: 1px solid #e9e9e9;
+  border-radius: 4px;
+  background: var(--oobe-field);
+  cursor: pointer;
+}
+
+.wcos-oobe-choice:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.wcos-oobe-choice[data-selected="true"] {
+  border-color: var(--oobe-accent);
+  background: var(--oobe-accent);
+  color: #ffffff;
+}
+
+.wcos-oobe-choice:has(input:focus-visible) {
+  outline: 2px solid var(--oobe-accent);
+  outline-offset: 2px;
+}
+
+.wcos-oobe-choice input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.wcos-oobe-choice svg {
+  flex-shrink: 0;
+}
+
+.wcos-oobe-choice strong,
+.wcos-oobe-choice small {
+  display: block;
+}
+
+.wcos-oobe-choice strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.wcos-oobe-choice small {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* PRIVACY */
+
+.wcos-oobe-privacy-list {
+  flex: 1;
+  min-height: 160px;
+  padding-inline-end: 12px;
+  overflow-y: auto;
+}
+
+.wcos-oobe-privacy-list:focus-visible {
+  outline: 2px solid var(--oobe-accent);
+  outline-offset: 2px;
+}
+
+.wcos-oobe-privacy-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-block: 12px;
+
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--oobe-text-secondary);
+  cursor: pointer;
+}
+
+.wcos-oobe-privacy-item + .wcos-oobe-privacy-item {
+  border-top: 1px solid #ececec;
+}
+
+.wcos-oobe-privacy-item strong {
+  color: var(--oobe-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.wcos-oobe-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--oobe-text);
+}
+
+.wcos-oobe-switch input {
+  appearance: none;
+  position: relative;
+  width: 40px;
+  height: 20px;
+  margin: 0;
+
+  border: 1px solid #707070;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.wcos-oobe-switch input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+
+  border-radius: 50%;
+  background: #707070;
+  transition: transform 120ms ease;
+}
+
+.wcos-oobe-switch input:checked {
+  border-color: var(--oobe-accent);
+  background: var(--oobe-accent);
+}
+
+.wcos-oobe-switch input:checked::after {
+  background: #ffffff;
+  transform: translateX(20px);
+}
+
+.wcos-oobe-switch input:focus-visible {
+  outline: 2px solid var(--oobe-accent);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .wcos-oobe-choice[data-selected="true"] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .wcos-oobe-switch input::after {
+    background: ButtonText;
+  }
+
+  .wcos-oobe-switch input:checked::after {
+    background: Highlight;
+  }
+
+  .wcos-oobe-field-box:focus-within {
+    outline: 2px solid Highlight;
+  }
+}

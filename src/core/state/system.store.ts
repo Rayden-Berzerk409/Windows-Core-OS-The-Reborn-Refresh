@@ -1,5 +1,8 @@
 import { isOEMProfileId } from '../boot/boot.types'
 import type { BootSession } from '../boot/boot.types'
+import { defaultPrivacySettings, isAccountPicture } from '../account'
+import type { PrivacySettingId, PrivacySettings, UserAccount } from '../account'
+import { generateDeviceName, isValidDeviceName } from '../device'
 import { createStorageTopology, storageProfileCatalog, executeStorageOperation, validateStorageTopology, validateInstallationStorage, prepareInstallationStorage } from '../storage'
 import type { StorageProfileId, StorageTopology, StorageOperation, StorageOperationResult, InstallationStorageValidation, InstallationStorageResult } from '../storage'
 import type { SetupStorageState, StorageSelection, StorageSessionError, StorageSessionRejection } from '../types/system.types'
@@ -56,6 +59,15 @@ import { isInstallationType, validateInstallationType } from '../installation'
 import type { InstallationType, InstallationTypeValidationResult } from '../installation'
 
 import { resolveInstallationSetupErrorId } from '../setup-errors'
+import {
+  createOOBEProvisioningPolicy,
+  resolveOnlineProvisioningPolicy,
+  resolveOfflineProvisioningPolicy,
+} from '../provisioning'
+
+import type {
+  OOBEProvisioningPolicy,
+} from '../provisioning'
 
 function allowedSetupShells(activation: SetupActivationState) {
   return getAvailableInstallationShells(
@@ -109,7 +121,33 @@ function readyStorage(profileId: StorageProfileId): SetupStorageState {
   return { status: 'ready', profileId, topology, selection: firstSelection(topology), confirmedDestination: null }
 }
 
+/* Where the OOBE continues after one of its own restarts. */
+export type OOBEResume =
+  | { readonly point: 'start' }
+  | {
+      readonly point: 'after-device-name'
+      readonly additionalKeyboardLayouts: readonly KeyboardLayout[]
+    }
+
+type DeviceNamingConfiguration = Pick<
+  UserPreferences,
+  | 'regionalFormat'
+  | 'keyboardLayout'
+  | 'timeZone'
+  | 'regionalFormatCustomized'
+  | 'keyboardLayoutCustomized'
+> & { additionalKeyboardLayouts: readonly KeyboardLayout[] }
+
 interface SystemStore {
+  userAccount: UserAccount | null
+  privacySettings: PrivacySettings
+  signInUserAccount: (account: UserAccount) => boolean
+  setUserAccountPin: (pin: string) => boolean
+  setPrivacySetting: (setting: PrivacySettingId, enabled: boolean) => boolean
+  deviceName: string | null
+  oobeResume: OOBEResume | null
+  nameDeviceAndRestart: (name: string, configuration: DeviceNamingConfiguration) => boolean
+  assignDefaultDeviceName: () => boolean
   bootSession: BootSession | null
   startInstallationBoot: (profileId: StorageProfileId) => boolean
   beginInstalledBoot: () => boolean
@@ -117,6 +155,8 @@ interface SystemStore {
   beginShellProvisioning: (expected: BootSession) => boolean
   completeDevicePreparation: (expected: BootSession) => boolean
   completeFirstExperienceBoot: (expected: BootSession) => boolean
+  requestOOBERestart: () => boolean
+completeOOBERestartBoot: (expected: BootSession) => boolean
   completeInstallationBoot: (expected: BootSession) => boolean
   restartMode: UserPreferences['experienceMode'] | null
   completeSetup: (expectedStorage: SetupStorageState, mode: UserPreferences['experienceMode']) => boolean
@@ -162,9 +202,16 @@ interface SystemStore {
   registerLicense: (licenseId: string) => void
   activateShellLicense: (shell: ShellId) => void
 
-  /* SYSTEM STATE */
+/* SYSTEM STATE */
 
-  phase: SystemPhase
+oobeProvisioningPolicy: OOBEProvisioningPolicy
+activateOOBEOnlineProvisioning: () => boolean
+
+activateOOBEExpressOfflineProvisioning: () => boolean
+
+activateOOBEBypassNRO: () => boolean
+
+phase: SystemPhase
 
   setPhase: (phase: SystemPhase) => void
 
@@ -216,7 +263,24 @@ resetRegionalPreferences: () => void
 
   resetSystem: () => void
 }
+/* ========================================
+   WCOS OOBE Provisioning Authorization
+   ======================================== */
 
+function isOOBEProvisioningAuthorized(
+  state: SystemStore,
+): boolean {
+  const shell =
+    state.setupEdition.installationTarget
+
+  return (
+    state.phase === 'oobe' &&
+    state.bootSession === null &&
+    state.restartMode === null &&
+    shell !== null &&
+    state.shells[shell] === 'ready'
+  )
+}
 export const useSystemStore = create<SystemStore>()(
   persist(
     (set, get) => ({
@@ -483,9 +547,208 @@ export const useSystemStore = create<SystemStore>()(
 
       /* SYSTEM LIFECYCLE */
 
-      phase: 'experience-configuration',
-      restartMode: null,
-      bootSession: null,
+oobeProvisioningPolicy:
+  createOOBEProvisioningPolicy(),
+
+/* ========================================
+   WCOS Provisioning Policy Activation
+   Engine V1.0
+   ======================================== */
+
+activateOOBEOnlineProvisioning: () => {
+  const state = get()
+
+  if (
+    !isOOBEProvisioningAuthorized(state) ||
+    state.oobeProvisioningPolicy.bypassNROEnabled
+  ) {
+    return false
+  }
+
+  if (
+    state.oobeProvisioningPolicy.mode === 'online'
+  ) {
+    return true
+  }
+
+  set({
+    oobeProvisioningPolicy:
+      resolveOnlineProvisioningPolicy(
+        state.oobeProvisioningPolicy,
+      ),
+  })
+
+  return true
+},
+
+activateOOBEExpressOfflineProvisioning: () => {
+  const state = get()
+
+  if (
+    !isOOBEProvisioningAuthorized(state) ||
+    state.oobeProvisioningPolicy.bypassNROEnabled
+  ) {
+    return false
+  }
+
+  if (
+    state.oobeProvisioningPolicy
+      .offlineActivationSource === 'express'
+  ) {
+    return true
+  }
+
+  set({
+    oobeProvisioningPolicy:
+      resolveOfflineProvisioningPolicy(
+        state.oobeProvisioningPolicy,
+        'express',
+      ),
+  })
+
+  return true
+},
+
+activateOOBEBypassNRO: () => {
+  const state = get()
+
+  if (!isOOBEProvisioningAuthorized(state)) {
+    return false
+  }
+
+  const { preferences } = state
+
+  const session: BootSession = {
+  context: 'oobe-restart',
+  mode: preferences.experienceMode,
+  oem: preferences.oemProfile,
+  dellLogoVariant:
+    preferences.dellLogoVariant,
+  restartReason: 'bypass-nro',
+}
+
+  const policy =
+    resolveOfflineProvisioningPolicy(
+      state.oobeProvisioningPolicy,
+      'bypass-nro',
+    )
+
+  set({
+    oobeProvisioningPolicy: policy,
+    oobeResume: { point: 'start' },
+    phase: 'restart',
+    restartMode: session.mode,
+    bootSession: session,
+  })
+
+  return true
+},
+
+/* USER ACCOUNT */
+
+userAccount: null,
+privacySettings: defaultPrivacySettings,
+
+signInUserAccount: (account) => {
+  const state = get()
+  const { mode, bypassNROEnabled } = state.oobeProvisioningPolicy
+
+  // BypassNRO allows local accounts without forbidding online ones.
+  const allowed =
+    account.kind === 'local'
+      ? mode === 'offline'
+      : mode === 'online' || bypassNROEnabled
+
+  if (!isOOBEProvisioningAuthorized(state) || !allowed) {
+    return false
+  }
+
+  set({ userAccount: account })
+  return true
+},
+
+setUserAccountPin: (pin) => {
+  const state = get()
+  const account = state.userAccount
+
+  if (
+    !isOOBEProvisioningAuthorized(state) ||
+    account === null ||
+    account.kind === 'local'
+  ) {
+    return false
+  }
+
+  set({ userAccount: { ...account, pin } })
+  return true
+},
+
+setPrivacySetting: (setting, enabled) => {
+  const state = get()
+  if (!isOOBEProvisioningAuthorized(state)) return false
+
+  set({
+    privacySettings: { ...state.privacySettings, [setting]: enabled },
+  })
+  return true
+},
+
+/* DEVICE IDENTITY */
+
+deviceName: null,
+oobeResume: null,
+
+nameDeviceAndRestart: (name, configuration) => {
+  const state = get()
+
+  if (
+    !isOOBEProvisioningAuthorized(state) ||
+    !isValidDeviceName(name)
+  ) {
+    return false
+  }
+
+  const preferences = {
+    ...state.preferences,
+    regionalFormat: configuration.regionalFormat,
+    keyboardLayout: configuration.keyboardLayout,
+    timeZone: configuration.timeZone,
+    regionalFormatCustomized: configuration.regionalFormatCustomized,
+    keyboardLayoutCustomized: configuration.keyboardLayoutCustomized,
+  }
+
+  set({
+    deviceName: name,
+    preferences,
+    oobeResume: {
+      point: 'after-device-name',
+      additionalKeyboardLayouts: [
+        ...configuration.additionalKeyboardLayouts,
+      ],
+    },
+    phase: 'restart',
+    restartMode: preferences.experienceMode,
+    bootSession: {
+      context: 'oobe-restart',
+      mode: preferences.experienceMode,
+      oem: preferences.oemProfile,
+      dellLogoVariant: preferences.dellLogoVariant,
+      restartReason: 'device-name',
+    },
+  })
+
+  return true
+},
+
+assignDefaultDeviceName: () => {
+  if (!isOOBEProvisioningAuthorized(get())) return false
+  set({ deviceName: generateDeviceName() })
+  return true
+},
+
+phase: 'experience-configuration',
+restartMode: null,
+bootSession: null,
       startInstallationBoot: (profileId) => {
         const state = get()
         if (state.phase !== 'experience-configuration' ||
@@ -531,6 +794,63 @@ export const useSystemStore = create<SystemStore>()(
         set({ phase: 'oobe', bootSession: null })
         return true
       },
+      /* ========================================
+   WCOS Contextual System Restart Engine
+   Foundation — V1.0
+   ======================================== */
+
+
+requestOOBERestart: () => {
+  const state = get()
+
+  if (!isOOBEProvisioningAuthorized(state)) {
+    return false
+  }
+
+  const { preferences } = state
+
+  const session: BootSession = {
+    context: 'oobe-restart',
+    mode: preferences.experienceMode,
+    oem: preferences.oemProfile,
+    dellLogoVariant:
+      preferences.dellLogoVariant,
+  }
+
+  set({
+    phase: 'restart',
+    restartMode: session.mode,
+    bootSession: session,
+  })
+
+  return true
+},
+
+completeOOBERestartBoot: (expected) => {
+  const state = get()
+
+  const shell =
+    state.setupEdition.installationTarget
+
+  if (
+    state.phase !== 'boot' ||
+    state.bootSession !== expected ||
+    expected.context !== 'oobe-restart' ||
+    state.restartMode !== null ||
+    !shell ||
+    state.shells[shell] !== 'ready'
+  ) {
+    return false
+  }
+
+  set({
+    phase: 'oobe',
+    bootSession: null,
+    restartMode: null,
+  })
+
+  return true
+},
       completeInstallationBoot: (expected) => {
         const state = get()
         if (state.phase !== 'boot' || state.bootSession !== expected ||
@@ -697,6 +1017,12 @@ resetRegionalPreferences: () =>
 
       resetSystem: () =>
         set({
+          oobeProvisioningPolicy:
+      createOOBEProvisioningPolicy(),
+          userAccount: null,
+          privacySettings: defaultPrivacySettings,
+          deviceName: null,
+          oobeResume: null,
           restartMode: null,
           phase: 'experience-configuration',
           bootSession: null,
@@ -743,6 +1069,7 @@ merge: (persistedState, currentState) => {
       ...mergedPreferences,
       ...validatedRegionalPreferences,
       dellLogoVariant: mergedPreferences.dellLogoVariant === 'blue' ? 'blue' : 'white',
+      accountPicture: isAccountPicture(mergedPreferences.accountPicture) ? mergedPreferences.accountPicture : null,
       oemProfile: isOEMProfileId(mergedPreferences.oemProfile) ? mergedPreferences.oemProfile : defaultPreferences.oemProfile,
     },
   }

@@ -23,20 +23,18 @@ export function OOBEActionBar({
   return (
     <div className="wcos-oobe-action-bar">
 
-      <div className="wcos-oobe-action-start">
-        {back && (
-          <button
-            type="button"
-            className="wcos-oobe-button"
-            data-appearance="subtle"
-            disabled={back.disabled}
-            onClick={back.onClick}
-          >
-            <ArrowLeft24Regular aria-hidden="true" />
-            {back.label}
-          </button>
-        )}
-      </div>
+      {back && (
+        <button
+          type="button"
+          className="wcos-oobe-back-button"
+          aria-label={back.label}
+          title={back.label}
+          disabled={back.disabled}
+          onClick={back.onClick}
+        >
+          <ArrowLeft24Regular aria-hidden="true" />
+        </button>
+      )}
 
       <div className="wcos-oobe-action-end">
         {secondary && (

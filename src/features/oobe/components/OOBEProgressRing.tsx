@@ -30,6 +30,15 @@ export function OOBEProgressRing({
         aria-hidden="true"
       >
         <circle
+          className="wcos-oobe-progress-track"
+          cx="24"
+          cy="24"
+          r="20"
+          fill="none"
+          strokeWidth="3.5"
+        />
+
+        <circle
           cx="24"
           cy="24"
           r="20"

@@ -41,8 +41,6 @@ export function OOBESelectionList<T extends string>({
             onChange={() => onChange(option.value)}
           />
 
-          <span className="wcos-oobe-selection-indicator" />
-
           <span className="wcos-oobe-selection-label">
             {option.label}
           </span>

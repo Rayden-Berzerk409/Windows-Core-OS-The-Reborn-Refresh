@@ -1,0 +1,134 @@
+
+/* ========================================
+   WCOS OOBE Presentation Foundation
+   Progress Bar — V1.0
+   ======================================== */
+
+.wcos-oobe-progress-bar {
+  --oobe-progress-thickness: 4px;
+  --oobe-progress-duration: 1.6s;
+  --oobe-progress-value: 0%;
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
+
+  color: var(--oobe-accent, #0067c0);
+}
+
+/* PROGRESS TRACK */
+
+.wcos-oobe-progress-bar-track {
+  position: relative;
+
+  width: 100%;
+  height: var(--oobe-progress-thickness);
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: rgba(128, 128, 128, 0.22);
+}
+
+/* PROGRESS INDICATOR */
+
+.wcos-oobe-progress-bar-indicator {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  border-radius: inherit;
+
+  background: currentColor;
+}
+
+/* DETERMINATE PROGRESS */
+
+.wcos-oobe-progress-bar[data-mode="determinate"]
+.wcos-oobe-progress-bar-indicator {
+  width: var(--oobe-progress-value);
+
+  transition: width 180ms ease-out;
+}
+
+/* INDETERMINATE PROGRESS */
+
+.wcos-oobe-progress-bar[data-mode="indeterminate"]
+.wcos-oobe-progress-bar-indicator {
+  width: 36%;
+
+  animation:
+    wcos-oobe-progress-bar-slide
+    var(--oobe-progress-duration)
+    cubic-bezier(0.4, 0, 0.2, 1)
+    infinite;
+}
+
+/* ANIMATION */
+
+@keyframes wcos-oobe-progress-bar-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(278%);
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .wcos-oobe-progress-bar-indicator {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .wcos-oobe-progress-bar[data-mode="indeterminate"]
+  .wcos-oobe-progress-bar-indicator {
+    left: 32%;
+    transform: none;
+  }
+}
+
+/* WCOS REDUCED MOTION PREFERENCE */
+
+:root[data-motion="reduced"]
+.wcos-oobe-progress-bar-indicator {
+  animation: none !important;
+  transition: none !important;
+}
+
+:root[data-motion="reduced"]
+.wcos-oobe-progress-bar[data-mode="indeterminate"]
+.wcos-oobe-progress-bar-indicator {
+  left: 32%;
+  transform: none;
+}
+
+/* HIGH CONTRAST */
+
+@media (forced-colors: active) {
+  .wcos-oobe-progress-bar {
+    color: Highlight;
+  }
+
+  .wcos-oobe-progress-bar-track {
+    forced-color-adjust: none;
+
+    background: Canvas;
+
+    outline: 1px solid CanvasText;
+    outline-offset: 0;
+  }
+
+  .wcos-oobe-progress-bar-indicator {
+    forced-color-adjust: none;
+
+    background: Highlight;
+  }
+}

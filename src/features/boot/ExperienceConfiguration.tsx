@@ -1,10 +1,12 @@
-import { useState, type CSSProperties } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSystemStore } from '../../core/state/system.store'
 import { useSystemEnvironment } from '../../core/services/useSystemEnvironment'
 import { oemCatalog, oemWidths } from '../../core/boot/oem.catalog'
 import { oemProfileIds, type OEMProfileId } from '../../core/boot/boot.types'
 import type { StorageProfileId } from '../../core/storage'
+import { accountPictureTypes, readAccountPicture } from '../../core/account'
+import defaultAccountPicture from '../../assets/oobe/default-account-picture.svg'
 import { setupAssets } from '../../assets/setup.assets'
 import { BootBranding } from './components/BootBranding'
 import { loadLocalBootFont, isLocalBootFontReady } from './components/boot-font.service'
@@ -26,7 +28,20 @@ export function ExperienceConfiguration() {
   const [storage, setStorage] = useState<StorageProfileId>('legacy-120')
   const [fontStatus, setFontStatus] = useState<'vector' | 'loaded' | 'error'>(() => isLocalBootFontReady() ? 'loaded' : 'vector')
   const [loadingFont, setLoadingFont] = useState(false)
+  const pictureInput = useRef<HTMLInputElement>(null)
+  const [pictureFailed, setPictureFailed] = useState(false)
+  async function choosePicture(file: File) {
+    try {
+      setPreference('accountPicture', await readAccountPicture(file))
+      setPictureFailed(false)
+    } catch { setPictureFailed(true) }
+  }
+  function removePicture() {
+    setPreference('accountPicture', null)
+    setPictureFailed(false)
+  }
   function restoreDefaults() {
+    removePicture()
     setPreference('oemProfile', 'dynabook')
     setPreference('dellLogoVariant', 'white')
     setPreference('experienceMode', 'authentic')
@@ -45,6 +60,24 @@ export function ExperienceConfiguration() {
             <label>{t('oem')}<select value={preferences.oemProfile} onChange={e => setPreference('oemProfile', e.target.value as OEMProfileId)}>{oemProfileIds.map(id => <option key={id} value={id}>{oemCatalog[id]}</option>)}</select></label>
             {preferences.oemProfile === 'dell' && <label>{t('variant')}<select value={preferences.dellLogoVariant} onChange={e => setPreference('dellLogoVariant', e.target.value === 'blue' ? 'blue' : 'white')}><option value="white">{t('white')}</option><option value="blue">{t('blue')}</option></select></label>}
             <label>{t('storage')}<select value={storage} onChange={e => setStorage(e.target.value as StorageProfileId)}>{profiles.map(id => <option key={id} value={id}>{t(`profiles.${id}`)}</option>)}</select></label>
+          </section>
+          <section><h2>{t('account')}</h2>
+            <div className="wcos-hub-account">
+              <img src={preferences.accountPicture ?? defaultAccountPicture} alt="" />
+              <div>
+                <p>{t('pictureDescription')}</p>
+                <div className="wcos-hub-account-actions">
+                  <button type="button" onClick={() => pictureInput.current?.click()}>{t(preferences.accountPicture ? 'pictureChange' : 'pictureChoose')}</button>
+                  {preferences.accountPicture && <button type="button" onClick={removePicture}>{t('pictureRemove')}</button>}
+                </div>
+                <input ref={pictureInput} type="file" hidden accept={accountPictureTypes} aria-label={t('pictureChoose')} onChange={e => {
+                  const file = e.target.files?.[0]
+                  e.target.value = ''
+                  if (file) void choosePicture(file)
+                }} />
+                {pictureFailed && <p role="alert">{t('pictureError')}</p>}
+              </div>
+            </div>
           </section>
           <section><h2>{t('mode')}</h2><fieldset aria-label={t('mode')}>{modes.map(mode => <label className="wcos-hub-radio" key={mode}><input type="radio" name="experience-mode" checked={preferences.experienceMode === mode} onChange={() => setPreference('experienceMode', mode)} /><span><strong>{t(`modes.${mode}`)}</strong><small>{t(`modes.${mode}Description`)}</small></span></label>)}</fieldset></section>
           <section><h2>{t('personalization')}</h2>

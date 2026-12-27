@@ -10,12 +10,18 @@ import type {
   KeyboardLayout,
 } from '../../../core/regional'
 
+import { defaultIdentity } from '../../../core/account'
+
 import type {
+  OOBEAccountDraft,
   OOBEConfiguration,
+  OOBEServiceChoices,
   OOBESession,
 } from './oobe.types'
 
 import {
+  isFinalOOBEScreen,
+  isTransientOOBEScreen,
   resolveNextOOBEScreen,
 } from './oobe-navigation'
 
@@ -29,6 +35,9 @@ interface OOBEStore extends OOBESession {
   selectKeyboard: (layout: KeyboardLayout) => void
   addKeyboard: (layout: KeyboardLayout) => void
   removeKeyboard: (layout: KeyboardLayout) => void
+  setOffline: (offline: boolean) => void
+  setAccountDraft: (draft: Partial<OOBEAccountDraft>) => void
+  setServices: (choices: Partial<OOBEServiceChoices>) => void
   next: () => boolean
   back: () => boolean
   resetSession: () => void
@@ -53,9 +62,22 @@ function createConfiguration(): OOBEConfiguration {
 function createInitialSession(): OOBESession {
   return {
     status: 'idle',
+    offline: false,
     currentScreen: 'region',
     history: [],
     configuration: createConfiguration(),
+    account: {
+      kind: 'microsoft',
+      identity: defaultIdentity,
+      localName: '',
+    },
+    services: {
+      backup: 0,
+      interests: [],
+      phoneLinked: false,
+      oneDriveBackup: false,
+      edgeImport: false,
+    },
   }
 }
 
@@ -81,9 +103,22 @@ export const useOOBEStore = create<OOBEStore>()(
         return true
       }
 
+      const session = createInitialSession()
+      const resume = system.oobeResume
+
       set({
-        ...createInitialSession(),
+        ...session,
         status: 'active',
+        ...(resume?.point === 'after-device-name' && {
+          // Only the online route names the device.
+          currentScreen: 'usage-type',
+          configuration: {
+            ...session.configuration,
+            additionalKeyboardLayouts: [
+              ...resume.additionalKeyboardLayouts,
+            ],
+          },
+        }),
       })
 
       return true
@@ -169,6 +204,20 @@ export const useOOBEStore = create<OOBEStore>()(
         }
       }),
 
+    setOffline: (offline) => set({ offline }),
+
+    /* ACCOUNT DRAFT */
+
+    setAccountDraft: (draft) =>
+      set((state) => ({
+        account: { ...state.account, ...draft },
+      })),
+
+    setServices: (choices) =>
+      set((state) => ({
+        services: { ...state.services, ...choices },
+      })),
+
     /* NAVIGATION */
 
     next: () => {
@@ -180,6 +229,11 @@ export const useOOBEStore = create<OOBEStore>()(
 
       const nextScreen = resolveNextOOBEScreen(
         state.currentScreen,
+        {
+          offline: state.offline,
+          work: state.account.kind === 'work',
+          newDevice: state.services.backup === null,
+        },
       )
 
       if (!nextScreen) {
@@ -188,10 +242,14 @@ export const useOOBEStore = create<OOBEStore>()(
 
       set({
         currentScreen: nextScreen,
-        history: [
-          ...state.history,
+        history: isFinalOOBEScreen(
           state.currentScreen,
-        ],
+          state.offline,
+        )
+          ? []
+          : isTransientOOBEScreen(state.currentScreen)
+          ? state.history
+          : [...state.history, state.currentScreen],
       })
 
       return true

@@ -1,5 +1,18 @@
 
-import type { ReactNode } from 'react'
+import type {
+  CSSProperties,
+  ReactNode,
+} from 'react'
+
+import { useTranslation } from 'react-i18next'
+
+import { useSystemStore } from '../../../core/state/system.store'
+
+import { setupAssets } from '../../../assets/setup.assets'
+
+import { useOOBETransition } from '../core/oobe-transition'
+
+import { OOBEProgressRing } from './OOBEProgressRing'
 
 import '../styles/oobe.foundation.css'
 
@@ -20,41 +33,70 @@ export function OOBELayout({
   variant = 'split',
   busy = false,
 }: OOBELayoutProps) {
+  const { t } = useTranslation('oobe')
+
+  const { loading, duration, keepsIllustration } =
+    useOOBETransition()
+
+  const quality = useSystemStore(
+    (state) => state.preferences.graphicsQuality,
+  )
+
+  const wallpaper =
+    setupAssets.wallpapers[quality]
+
+  const layoutStyle = {
+    '--oobe-wallpaper': `url("${wallpaper}")`,
+    '--oobe-loading-time': `${duration}ms`,
+  } as CSSProperties
+
   return (
     <div
       className="wcos-oobe-layout"
       data-variant={variant}
-      aria-busy={busy}
+      data-rendering-profile={quality}
+      data-loading={loading}
+      data-keeps-illustration={keepsIllustration}
+      aria-busy={busy || loading}
+      style={layoutStyle}
     >
-      <div className="wcos-oobe-surface">
+      <div className="wcos-oobe-frame">
 
-        <div className="wcos-oobe-body">
+        <div className="wcos-oobe-surface">
 
-          {variant === 'split' && illustration && (
+          {variant === 'split' && (
             <div className="wcos-oobe-visual">
               {illustration}
             </div>
           )}
 
-          <section className="wcos-oobe-content">
-            {children}
-          </section>
+          <div className="wcos-oobe-panel" inert={loading}>
+            <section className="wcos-oobe-content">
+              {children}
+            </section>
+
+            {actions && (
+              <footer className="wcos-oobe-footer">
+                {actions}
+              </footer>
+            )}
+          </div>
+
+          {loading && (
+            <div className="wcos-oobe-loading" role="status">
+              <OOBEProgressRing label={t('account.wait')} />
+            </div>
+          )}
 
         </div>
 
-        {actions && (
-          <footer className="wcos-oobe-footer">
-            {actions}
-          </footer>
+        {utilities && (
+          <div className="wcos-oobe-utilities">
+            {utilities}
+          </div>
         )}
 
       </div>
-
-      {utilities && (
-        <div className="wcos-oobe-utilities">
-          {utilities}
-        </div>
-      )}
     </div>
   )
 }

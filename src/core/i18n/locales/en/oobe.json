@@ -24,14 +24,382 @@
     "description": "You can add another layout to type in different languages.",
     "selectionTitle": "Select an additional keyboard layout"
   },
-  "regionalComplete": {
-    "title": "Regional configuration complete",
-    "description": "Your regional preferences are ready.",
+  "checkpoint": {
+    "title": "All set so far",
+    "description": "The animated welcome arrives in the next stage.",
     "region": "Country or region",
     "keyboard": "Primary keyboard",
     "additional": "Additional keyboards",
-    "none": "None"
+    "none": "None",
+    "connection": "Connection",
+    "online": "Online",
+    "offline": "Offline",
+    "deviceName": "Device name",
+    "account": "Account",
+    "localAccount": "Local account",
+    "restored": "Restored from",
+    "newDevice": "New PC"
   },
+  "usageType": {
+    "title": "How would you like to set up this device?",
+    "microsoft": {
+      "title": "Set up for personal use",
+      "description": "Use a personal Microsoft account to set up this device and have full control over it."
+    },
+    "work": {
+      "title": "Set up for work or school",
+      "description": "Get access to your organization's resources like email, network, apps, and services. Your organization will have full control over this device."
+    }
+  },
+  "account": {
+    "title": {
+      "microsoft": "Let's add your Microsoft account",
+      "work": "Let's set things up for your work or school"
+    },
+    "signIn": "Sign in",
+    "email": "Fictional email",
+    "noAccount": "No account?",
+    "createOne": "Create one!",
+    "notice": "This is a simulation unrelated to Microsoft. The account is fictional: you will never be asked for a real email or password.",
+    "passwordTitle": "Enter password",
+    "password": "Simulated password",
+    "passwordNotice": "The password types itself. You don't need to enter one.",
+    "wait": "Please wait...",
+    "create": {
+      "title": "Create your fictional identity",
+      "description": "Choose the name and address you'll see across the system. They are erased when the simulation restarts.",
+      "name": "Display name",
+      "alias": "Address",
+      "aliasError": "Use only letters, numbers, periods, hyphens, and underscores."
+    }
+  },
+  "localAccount": {
+    "title": "Who's going to use this device?",
+    "description": "You'll use this name to sign in to your device.",
+    "name": "Enter your name",
+    "placeholder": "Name",
+    "errors": {
+      "empty": "Enter a name to continue.",
+      "too-long": "The name can't be longer than 20 characters.",
+      "invalid-characters": "The name contains characters that aren't allowed.",
+      "same-as-device": "The name must be different from the device name."
+    }
+  },
+  "localPassword": {
+    "create": {
+      "title": "Create a super memorable password",
+      "description": "Make sure to pick something you'll absolutely remember.",
+      "label": "Enter password",
+      "placeholder": "Password"
+    },
+    "confirm": {
+      "title": "Confirm your password",
+      "description": "Enter it one more time.",
+      "label": "Confirm password",
+      "placeholder": "Password"
+    },
+    "mismatch": "The passwords don't match.",
+    "notice": "This is a simulation: make one up and don't use a real password. It never leaves this tab.",
+    "optional": "You can leave it blank."
+  },
+  "pin": {
+    "intro": {
+      "title": "Create a PIN",
+      "description": "It only takes a few seconds and gives you a fast, secure way to sign in. Your Windows Hello PIN only works on this device; it can't be used on the web.",
+      "action": "Create PIN"
+    },
+    "setup": {
+      "title": "Set up a PIN",
+      "description": "A Windows Hello PIN is a fast, secure way to sign in to your device, apps, and services.",
+      "new": "New PIN",
+      "repeat": "Confirm PIN",
+      "letters": "Include letters and symbols",
+      "confirm": "OK",
+      "notice": "Make up a PIN just for this simulation. Don't use a real one."
+    },
+    "errors": {
+      "too-short": "The PIN must be at least 4 characters long.",
+      "too-long": "The PIN is too long.",
+      "digits-only": "The PIN can only contain numbers unless you include letters and symbols.",
+      "too-simple": "Don't use a common number pattern, such as 1111 or 1234.",
+      "mismatch": "The PINs don't match."
+    }
+  },
+  "privacy": {
+    "title": "Choose privacy settings for your device",
+    "description": "You're in control of your privacy. Choose your settings, then select Next to save them. You can change them at any time.",
+    "learnMore": "Learn more",
+    "notice": "These options only change the simulation. None of your data is collected or sent.",
+    "on": "Yes",
+    "off": "No",
+    "settings": {
+      "location": {
+        "title": "Location",
+        "description": "Get location-based experiences like weather and directions."
+      },
+      "find-device": {
+        "title": "Find my device",
+        "description": "Use your device's location data to help you find it if you lose it."
+      },
+      "diagnostics": {
+        "title": "Diagnostic data",
+        "description": "Send optional data about device usage and health, in addition to required data."
+      },
+      "inking-typing": {
+        "title": "Inking & typing",
+        "description": "Send writing data to improve language recognition and suggestions."
+      },
+      "tailored-experiences": {
+        "title": "Tailored experiences",
+        "description": "Let diagnostic data be used to offer you personalized tips and recommendations."
+      },
+      "advertising-id": {
+        "title": "Advertising ID",
+        "description": "Let apps use your advertising ID to show more personalized ads."
+      }
+    }
+  },
+  "benefits": {
+    "title": "Unlock your Microsoft experience",
+    "description": "Sign in with your Microsoft account and create the experience you prefer. Personalize your preferences, sync content and security settings across devices, and discover products and services that are relevant to you.",
+    "action": "Sign in",
+    "items": {
+      "mail": {
+        "title": "World-class email and calendar, now free",
+        "description": "Add multiple accounts, see calendars in one view, take your emails to the next level and get smart features in your inbox with Outlook for Windows."
+      },
+      "setup": {
+        "title": "Speed up your device setup",
+        "description": "Restore your existing Windows preferences to make setting up your Windows device quick and easy."
+      },
+      "security": {
+        "title": "Help keep your PC secure",
+        "description": "Automatically turn on device encryption to help protect your files from unauthorized access if your device is lost or stolen."
+      },
+      "privacy": {
+        "title": "Control privacy and subscription preferences across devices",
+        "description": "View, manage and update your privacy and data settings and subscription preferences in one place."
+      },
+      "personal": {
+        "title": "Personalize your Windows experience",
+        "description": "Tailor your Microsoft Start feed with widgets and personalized content, and quickly reach your recent files and favorite games."
+      },
+      "office": {
+        "title": "Access Microsoft 365 for free",
+        "description": "Use free versions of your favorite Microsoft 365 productivity apps (Word, Excel, PowerPoint and more) and get 5 GB of cloud storage."
+      }
+    }
+  },
+  "services": {
+    "learnMore": "Learn more",
+    "privacyStatement": "Privacy statement",
+    "continue": "Continue",
+    "accept": "Accept",
+    "skip": "Skip",
+    "noCharge": "This is a simulation: nothing is charged and no payment method is requested."
+  },
+  "restore": {
+    "welcome": "Welcome back, {{name}}!",
+    "description": "Use your new PC with the setup you already know. All you have to do is restore the backups saved on your previous PC.",
+    "notice": "The devices and backups are fictional. Nothing of yours is read or saved.",
+    "learnMore": "On the next screen you can choose another backup or set up this PC as new.",
+    "experience": "Experience the power of restoring from your PC backup",
+    "lastBackup": "Last backup: {{date}}",
+    "contents": {
+      "folders": "Folders",
+      "apps": "Apps",
+      "settings": "Settings",
+      "credentials": "Credentials"
+    },
+    "chooseTitle": "Select the device you want to restore from",
+    "choose": "Choose the PC you want to restore",
+    "newDevice": "Set up as a new PC",
+    "fromBackup": "Restore from backup",
+    "confirmTitle": "Are you sure? You won't be able to restore this PC from backups later",
+    "confirmHeading": "Restoring your information makes your new PC feel familiar again",
+    "reasons": {
+      "files": "Have easy access to your files",
+      "apps": "Restore your favorite apps",
+      "settings": "Use your new PC with your familiar existing settings",
+      "passwords": "Your Windows and Edge passwords, remembered"
+    }
+  },
+  "personalization": {
+    "title": "Let's customize your experience",
+    "description": "Select all the ways you plan to use your device to get personalized ads, tips and recommendations within Microsoft experiences. You can always change these in Settings.",
+    "notice": "Your choice only changes this simulation. It is not sent to anyone or used to show you ads.",
+    "items": {
+      "entertainment": {
+        "title": "Entertainment",
+        "description": "Watch videos, browse the web, connect on social media"
+      },
+      "gaming": {
+        "title": "Gaming",
+        "description": "Play and discover games, stay up to date on new releases"
+      },
+      "school": {
+        "title": "School",
+        "description": "Take notes, write essays, collaborate on projects"
+      },
+      "creativity": {
+        "title": "Creativity",
+        "description": "Bring your ideas to life with photos and videos"
+      },
+      "business": {
+        "title": "Business",
+        "description": "Track expenses, manage your company, chat with your customers"
+      },
+      "family": {
+        "title": "Family",
+        "description": "Connect with family members, edit safety settings and give everyone their own profile on this device"
+      }
+    }
+  },
+  "phoneLink": {
+    "title": "Use your Android™ phone from your PC",
+    "description": "Enjoy your favorite apps, reply to messages, make calls, view photos and more! By continuing, you'll link your phone to your Microsoft account. This gives you easier access to your phone while using other Microsoft products and services.",
+    "notice": "The code is a sample: it doesn't open a page or link a real phone.",
+    "scan": "Scan the following QR code to get started.",
+    "codeLabel": "Sample QR code",
+    "expires": "This code will expire in 15 minutes",
+    "manual": "Continue manually without a QR code",
+    "linking": "Linking a simulated phone...",
+    "linked": "Your simulated phone is linked.",
+    "trademark": "Android is a trademark of Google LLC."
+  },
+  "oneDrive": {
+    "title": "Back up your files with OneDrive",
+    "description": "Use your device with peace of mind. Your Desktop, Documents and Pictures folders on this device will be backed up to your OneDrive, so they'll be protected and available on all your devices, anywhere.",
+    "onlyThisPc": "Only save files to this PC",
+    "notice": "This OneDrive is simulated. None of your files are uploaded or read."
+  },
+  "edgeData": {
+    "title": "Always have access to your recent browsing data",
+    "description": "When you browse the web with Microsoft Edge, we'll bring over browsing data such as favorites, browsing history, cookies and more to Microsoft Edge from your other browser. You'll also find other features that help you save time, money and battery while you browse. You can change your choices at any time in Microsoft Edge settings.",
+    "notNow": "Not now",
+    "notice": "The simulation has no access to your browser: no real data is imported."
+  },
+  "microsoft365": {
+    "title": "Access granted: you've got a free trial of Microsoft 365",
+    "items": {
+      "apps": {
+        "title": "Premium Office apps",
+        "description": "Get a creative boost with intelligent assistance features in Word, Excel and PowerPoint."
+      },
+      "share": {
+        "title": "Share your subscription",
+        "description": "Share one convenient subscription with up to 5 people."
+      },
+      "anywhere": {
+        "title": "Accessible anywhere",
+        "description": "Keep your things safe with 1 TB of OneDrive cloud storage per person."
+      }
+    },
+    "terms": "Credit card required. After your 1-month free trial, you will be charged {{price}} plus applicable tax per year to continue your Microsoft 365 Family subscription. Cancel at any time to avoid future charges by visiting your Microsoft account.",
+    "productKey": "I have a product key",
+    "productKeyNotice": "No key is needed here: select Continue to go on with the simulation.",
+    "decline": "No, thanks"
+  },
+  "gamePass": {
+    "title": "Play over 100 high-quality PC games with PC Game Pass",
+    "items": {
+      "pc": {
+        "title": "Made for PC",
+        "description": "Get access to over 100 high-quality PC games."
+      },
+      "dayOne": {
+        "title": "Play on day one",
+        "description": "New games are added all the time. Play Xbox Game Studios titles the same day they launch."
+      },
+      "eaPlay": {
+        "title": "EA Play is included too",
+        "description": "A library of top Electronic Arts titles on PC, exclusive rewards and member-only content."
+      }
+    },
+    "terms": "The subscription continues to be charged at the regular price and under the selected terms unless canceled in your Microsoft account.",
+    "skip": "Skip for now",
+    "join": "Join for {{price}}"
+  },
+  "updates": {
+    "checking": "Checking for updates.",
+    "checkingAvailable": "Checking whether updates are available."
+  },
+  "deviceName": {
+    "title": "Let's name your device",
+    "description": "Make it yours with a unique name that's easy to recognize when connecting to it from other devices. Your device will restart after you name it.",
+    "label": "Name your device",
+    "skip": "Skip for now",
+    "rules": {
+      "numbers": "Can't contain only numbers",
+      "length": "No more than 15 characters",
+      "characters": "No spaces or special characters other than hyphens (-) and underscores (_)"
+    },
+    "errors": {
+      "too-long": "The name can't be longer than 15 characters.",
+      "invalid-characters": "The name contains spaces or characters that aren't allowed.",
+      "only-numbers": "The name can't contain only numbers."
+    }
+  },
+
+"network": {
+  "title": "Let's connect you to a network",
+  "description": "Select a network to continue setting up your device.",
+  "availableNetworks": "Available networks",
+  "scanning": "Searching for available networks...",
+  "checkingRequirements": "Checking network requirements...",
+"connecting": "Verifying and connecting...",
+  "connected": "Connected",
+  "unavailable": "Not connected",
+  "secured": "Secured",
+  "open": "Open",
+  "signalLevel": "Signal {{level}} of 4",
+  "connect": "Connect",
+  "disconnect": "Disconnect",
+  "refresh": "Refresh network list",
+  "noInternet": "I don't have internet",
+  "demoAuthorization": "Authorize demonstration connection",
+  "demoNotice": "This is a virtual network. You do not need to enter a real password.",
+  "internetAvailable": "Virtual internet connection available",
+  "localConnection": "Connected without internet access",
+  "errors": {
+    "network-not-found": "The selected network could not be found.",
+    "network-unavailable": "The selected network is unavailable.",
+    "authentication-required": "Authorization is required to connect to this network.",
+    "authentication-failed": "The connection could not be authorized."
+  },
+
+"authentication": {
+  "passwordLabel": "Enter the network security key",
+  "placeholder": "Network security key",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "useDemoCredential": "Use demonstration key",
+  "notice": "This is a fictional network. Use only WCOS demonstration credentials. Do not enter real passwords or personal information."
+}
+},
+
+
+"commandPrompt": {
+  "title": "Administrator: Command Prompt",
+  "minimize": "Minimize",
+  "maximize": "Maximize",
+  "restore": "Restore",
+  "close": "Close",
+  "inputLabel": "Virtual command",
+  "responses": {
+    "recognized": "[WCOS] Virtual command recognized.",
+    "intent": "[WCOS] Intent: {{intent}}",
+    "unrecognized": "'{{command}}' is not recognized as a supported virtual command.",
+    "execution": {
+      "execution-disabled": "[WCOS] Command execution is disabled.",
+      "inactive-oobe-session": "[WCOS] No active OOBE session exists.",
+      "unsupported-intent": "[WCOS] The command intent is not supported.",
+      "activation-rejected": "[WCOS] The system rejected the execution request."
+    }
+  }
+},
+
+
   "errors": {
     "initialization": "The setup experience could not be initialized."
   }

@@ -1,0 +1,435 @@
+
+/* ========================================
+   WCOS OOBE Command Prompt Host V1.0
+   Classic Window Foundation
+   ======================================== */
+
+.wcos-oobe-cmd-host {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+
+  width: min(720px, calc(100% - 24px));
+  height: min(400px, calc(100% - 24px));
+
+  min-width: 0;
+  min-height: 0;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  border: 1px solid #777777;
+  border-radius: 0;
+
+  background: #0c0c0c;
+
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.24),
+    0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+/* ========================================
+   Window Title Bar
+   ======================================== */
+
+.wcos-oobe-cmd-title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-shrink: 0;
+
+  height: 30px;
+
+  background: #f5f5f5;
+  color: #202020;
+
+  font-family: "Segoe UI", sans-serif;
+  font-size: 12px;
+
+  user-select: none;
+}
+
+.wcos-oobe-cmd-title-content {
+  display: flex;
+  align-items: center;
+
+  flex: 1;
+
+  min-width: 0;
+
+  gap: 7px;
+  padding-inline-start: 7px;
+}
+
+.wcos-oobe-cmd-icon {
+  width: 16px;
+  height: 16px;
+
+  flex-shrink: 0;
+}
+
+.wcos-oobe-cmd-title {
+  overflow: hidden;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ========================================
+   Window Controls
+   ======================================== */
+
+.wcos-oobe-cmd-window-controls {
+  display: flex;
+  align-items: stretch;
+
+  flex-shrink: 0;
+
+  height: 100%;
+}
+
+.wcos-oobe-cmd-window-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 100%;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+  color: #202020;
+
+  cursor: default;
+}
+
+.wcos-oobe-cmd-window-button svg {
+  width: 12px;
+  height: 12px;
+}
+
+.wcos-oobe-cmd-window-button:disabled {
+  opacity: 0.45;
+}
+
+.wcos-oobe-cmd-window-button:not(:disabled):hover {
+  background: #e5e5e5;
+}
+
+.wcos-oobe-cmd-window-button[data-action="close"]:hover {
+  background: #e81123;
+  color: #ffffff;
+}
+
+.wcos-oobe-cmd-window-button[data-action="close"]:active {
+  background: #c50f1f;
+  color: #ffffff;
+}
+
+.wcos-oobe-cmd-window-button:focus-visible {
+  outline: 2px solid #0067c0;
+  outline-offset: -3px;
+}
+
+/* ========================================
+   Console Surface
+   ======================================== */
+
+.wcos-oobe-cmd-console {
+  flex: 1;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: auto;
+
+  padding: 4px 6px;
+
+  background: #0c0c0c;
+  color: #cccccc;
+
+  font-family:
+    Consolas,
+    "Lucida Console",
+    monospace;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  scrollbar-width: thin;
+  scrollbar-color: #555555 #0c0c0c;
+}
+
+.wcos-oobe-cmd-banner {
+  margin-bottom: 18px;
+}
+
+
+/* ========================================
+   Compact Viewports
+   ======================================== */
+
+@media (max-width: 480px) {
+  .wcos-oobe-cmd-window-button {
+    width: 34px;
+  }
+
+  .wcos-oobe-cmd-console {
+    font-size: 12px;
+  }
+}
+
+/* ========================================
+   Accessibility
+   ======================================== */
+
+@media (forced-colors: active) {
+  .wcos-oobe-cmd-host {
+    border-color: WindowText;
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  .wcos-oobe-cmd-title-bar {
+    background: Canvas;
+    color: CanvasText;
+    border-bottom: 1px solid CanvasText;
+  }
+
+  .wcos-oobe-cmd-console {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .wcos-oobe-cmd-window-button {
+    color: ButtonText;
+  }
+
+  .wcos-oobe-cmd-window-button:not(:disabled):hover,
+  .wcos-oobe-cmd-window-button[data-action="close"]:active {
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .wcos-oobe-cmd-window-button:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+
+/* ========================================
+   Window Interaction Engine V1.0
+   ======================================== */
+
+.wcos-oobe-cmd-content {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+.wcos-oobe-cmd-content[hidden] {
+  display: none;
+}
+
+/* ========================================
+   Title Bar Interaction
+   ======================================== */
+
+.wcos-oobe-cmd-title-content {
+  align-self: stretch;
+
+  touch-action: none;
+  cursor: default;
+}
+
+.wcos-oobe-cmd-host[data-dragging="true"] {
+  user-select: none;
+}
+
+.wcos-oobe-cmd-host[data-dragging="true"]
+.wcos-oobe-cmd-title-content {
+  cursor: move;
+}
+
+/* ========================================
+   Maximized Window State
+   ======================================== */
+
+.wcos-oobe-cmd-host[data-window-mode="maximized"] {
+  inset: 0;
+
+  transform: none;
+
+  width: 100%;
+  height: 100%;
+
+  border: 0;
+
+  box-shadow: none;
+}
+
+/* ========================================
+   Minimized Window State
+   ======================================== */
+
+.wcos-oobe-cmd-host[data-window-mode="minimized"] {
+  top: auto;
+  right: auto;
+
+  bottom: 12px;
+  left: 12px;
+
+  transform: none;
+
+  width: min(340px, calc(100% - 24px));
+  height: 32px;
+
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+/* ========================================
+   Forced Colors Compatibility
+   ======================================== */
+
+@media (forced-colors: active) {
+  .wcos-oobe-cmd-host[data-window-mode="minimized"],
+  .wcos-oobe-cmd-host[data-window-mode="maximized"] {
+    border: 1px solid WindowText;
+    box-shadow: none;
+  }
+}
+
+/* ========================================
+   Console Input & Output Engine V1.0
+   ======================================== */
+
+.wcos-oobe-cmd-output {
+  min-width: 0;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  user-select: text;
+}
+
+.wcos-oobe-cmd-output-line {
+  min-height: 1.3em;
+}
+
+.wcos-oobe-cmd-prompt-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  gap: 0;
+}
+
+.wcos-oobe-cmd-prompt-line label {
+  flex-shrink: 0;
+
+  color: inherit;
+  font: inherit;
+
+  cursor: text;
+}
+
+.wcos-oobe-cmd-input {
+  flex: 1;
+
+  width: 0;
+  min-width: 2ch;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  outline: none;
+
+  background: transparent;
+  color: inherit;
+
+  font: inherit;
+  line-height: inherit;
+
+  caret-color: currentColor;
+
+  appearance: none;
+
+  user-select: text;
+}
+
+
+.wcos-oobe-cmd-input:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: -1px;
+}
+
+
+.wcos-oobe-cmd-input:disabled {
+  opacity: 1;
+}
+
+.wcos-oobe-cmd-input::selection,
+.wcos-oobe-cmd-output::selection,
+.wcos-oobe-cmd-output *::selection {
+  background: #cccccc;
+  color: #0c0c0c;
+}
+
+/* ========================================
+   Console Accessibility
+   ======================================== */
+
+@media (forced-colors: active) {
+  .wcos-oobe-cmd-input {
+    background: Canvas;
+    color: CanvasText;
+
+    caret-color: CanvasText;
+  }
+
+  .wcos-oobe-cmd-input:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+
+  .wcos-oobe-cmd-input::selection,
+  .wcos-oobe-cmd-output::selection,
+  .wcos-oobe-cmd-output *::selection {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+

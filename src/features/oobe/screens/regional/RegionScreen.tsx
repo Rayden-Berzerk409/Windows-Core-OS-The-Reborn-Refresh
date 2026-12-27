@@ -17,6 +17,7 @@ import { OOBESelectionList } from '../../components/OOBESelectionList'
 import { OOBEIllustrationHost } from '../../components/OOBEIllustrationHost'
 import { OOBEActionBar } from '../../components/OOBEActionBar'
 import { OOBEUtilityBar } from '../../components/OOBEUtilityBar'
+import { oobeAssets } from '../../../../assets/oobe/oobe.assets'
 
 export function RegionScreen() {
   const { t, i18n } = useTranslation('oobe')
@@ -55,8 +56,9 @@ export function RegionScreen() {
     <OOBELayout
       illustration={
         <OOBEIllustrationHost
-          fallback={<Globe24Regular />}
-        />
+  asset={oobeAssets.illustrations.region}
+  fallback={<Globe24Regular />}
+/>
       }
       actions={
         <OOBEActionBar

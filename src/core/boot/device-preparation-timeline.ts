@@ -18,16 +18,69 @@ export function getPreparationProgress(mode: BootSession['mode'], elapsedMs: num
   return { index: 19, totalMs, nextBoundaryMs: null, completed: true, message: 'restarting', percent: null }
 }
 export const postBootStages = ['oem-power-on', 'boot-manager-loading', 'ring-only', 'blackout', 'oem-reveal', 'initial-wait'] as const
-export function getPostBootProgress(mode: BootSession['mode'], first: boolean, elapsedMs: number) {
+export function getPostBootProgress(
+  mode: BootSession['mode'],
+  first: boolean,
+  elapsedMs: number,
+  contextualRestart = false,
+) {
   const times = mode === 'authentic'
-    ? [2000, 5000, 4000, 200, firstLogoDurationMs, first ? 21360 : 15400]
-    : [500, 1500, 1000, 200, firstLogoDurationMs, 2000]
+    ? [
+        2000,
+        5000,
+        4000,
+        200,
+        firstLogoDurationMs,
+        first ? 21360 : 15400,
+      ]
+    : [
+        500,
+        1500,
+        1000,
+        200,
+        firstLogoDurationMs,
+        2000,
+      ]
+
+  if (contextualRestart && !first) {
+  // Omit the initial provisioning wait.
+  times.pop()
+
+  // Omit the first-experience OEM reveal.
+  times.pop()
+
+  // Preserve a clean black surface before
+  // the OOBE handover.
+  times[times.length - 1] =
+    mode === 'authentic' ? 3000 : 2000
+}
+
+  const totalMs = times.reduce(
+    (sum, duration) => sum + duration,
+    0,
+  )
+
   let end = 0
+
   for (const [index, duration] of times.entries()) {
     end += duration
-    if (elapsedMs < end) return { stage: postBootStages[index], nextBoundaryMs: end, completed: false, totalMs: times.reduce((a,b) => a+b, 0) }
+
+    if (elapsedMs < end) {
+      return {
+        stage: postBootStages[index],
+        nextBoundaryMs: end,
+        completed: false,
+        totalMs,
+      }
+    }
   }
-  return { stage: 'initial-wait' as const, nextBoundaryMs: null, completed: true, totalMs: end }
+
+  return {
+    stage: postBootStages[times.length - 1],
+    nextBoundaryMs: null,
+    completed: true,
+    totalMs,
+  }
 }
 export function getFirstExperienceProgress(mode: BootSession['mode'], elapsedMs: number) {
   const duration = mode === 'authentic' ? 5000 : 1500

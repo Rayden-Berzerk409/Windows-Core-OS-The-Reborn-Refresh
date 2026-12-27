@@ -24,14 +24,382 @@
     "description": "Você pode adicionar outro layout para digitar em diferentes idiomas.",
     "selectionTitle": "Selecione um layout de teclado adicional"
   },
-  "regionalComplete": {
-    "title": "Configuração regional concluída",
-    "description": "Suas preferências regionais estão prontas.",
+  "checkpoint": {
+    "title": "Tudo pronto até aqui",
+    "description": "As boas-vindas animadas chegarão na próxima etapa.",
     "region": "País ou região",
     "keyboard": "Teclado principal",
     "additional": "Teclados adicionais",
-    "none": "Nenhum"
+    "none": "Nenhum",
+    "connection": "Conexão",
+    "online": "Online",
+    "offline": "Offline",
+    "deviceName": "Nome do dispositivo",
+    "account": "Conta",
+    "localAccount": "Conta local",
+    "restored": "Restauração",
+    "newDevice": "Computador novo"
   },
+  "usageType": {
+    "title": "Como você gostaria de configurar este dispositivo?",
+    "microsoft": {
+      "title": "Configurar para uso pessoal",
+      "description": "Use uma conta pessoal da Microsoft para configurar este dispositivo e ter controle total sobre ele."
+    },
+    "work": {
+      "title": "Configurar para o trabalho ou a escola",
+      "description": "Acesse os recursos da sua organização, como email, rede, aplicativos e serviços. Sua organização terá controle total sobre este dispositivo."
+    }
+  },
+  "account": {
+    "title": {
+      "microsoft": "Vamos adicionar sua conta da Microsoft",
+      "work": "Vamos configurar sua conta corporativa ou de estudante"
+    },
+    "signIn": "Entrar",
+    "email": "Email fictício",
+    "noAccount": "Não tem uma conta?",
+    "createOne": "Crie uma!",
+    "notice": "Esta é uma simulação sem relação com a Microsoft. A conta é fictícia: você nunca precisará informar um email ou uma senha reais.",
+    "passwordTitle": "Insira a senha",
+    "password": "Senha simulada",
+    "passwordNotice": "A senha é digitada sozinha. Você não precisa inserir nenhuma.",
+    "wait": "Aguarde...",
+    "create": {
+      "title": "Crie sua identidade fictícia",
+      "description": "Escolha o nome e o endereço que você verá no sistema. Eles são apagados quando a simulação é reiniciada.",
+      "name": "Nome de exibição",
+      "alias": "Endereço",
+      "aliasError": "Use apenas letras, números, pontos, hifens e sublinhados."
+    }
+  },
+  "localAccount": {
+    "title": "Quem vai usar este dispositivo?",
+    "description": "Você usará este nome para entrar no seu dispositivo.",
+    "name": "Digite seu nome",
+    "placeholder": "Nome",
+    "errors": {
+      "empty": "Digite um nome para continuar.",
+      "too-long": "O nome não pode ter mais de 20 caracteres.",
+      "invalid-characters": "O nome contém caracteres não permitidos.",
+      "same-as-device": "O nome deve ser diferente do nome do dispositivo."
+    }
+  },
+  "localPassword": {
+    "create": {
+      "title": "Crie uma senha muito fácil de lembrar",
+      "description": "Escolha algo de que você possa se lembrar com facilidade.",
+      "label": "Digite a senha",
+      "placeholder": "Senha"
+    },
+    "confirm": {
+      "title": "Confirme sua senha",
+      "description": "Digite-a mais uma vez.",
+      "label": "Confirmar senha",
+      "placeholder": "Senha"
+    },
+    "mismatch": "As senhas não coincidem.",
+    "notice": "Isto é uma simulação: invente uma senha e não use nenhuma real. Ela não sai desta guia.",
+    "optional": "Você pode deixá-la em branco."
+  },
+  "pin": {
+    "intro": {
+      "title": "Crie um PIN",
+      "description": "Leva apenas alguns segundos e oferece uma entrada rápida e segura. Seu PIN do Windows Hello só funciona neste dispositivo; ele não serve para a Web.",
+      "action": "Criar PIN"
+    },
+    "setup": {
+      "title": "Configure um PIN",
+      "description": "Um PIN do Windows Hello é uma maneira rápida e segura de entrar no dispositivo, nos aplicativos e nos serviços.",
+      "new": "Novo PIN",
+      "repeat": "Confirmar PIN",
+      "letters": "Incluir letras e símbolos",
+      "confirm": "OK",
+      "notice": "Invente um PIN só para esta simulação. Não use um real."
+    },
+    "errors": {
+      "too-short": "O PIN deve ter pelo menos 4 caracteres.",
+      "too-long": "O PIN é longo demais.",
+      "digits-only": "O PIN só pode conter números, a menos que você inclua letras e símbolos.",
+      "too-simple": "Não use um padrão numérico comum, como 1111 ou 1234.",
+      "mismatch": "Os PINs não coincidem."
+    }
+  },
+  "privacy": {
+    "title": "Escolha as configurações de privacidade do dispositivo",
+    "description": "Você está no controle da sua privacidade. Escolha as configurações e selecione Avançar para salvá-las. É possível alterá-las a qualquer momento.",
+    "learnMore": "Saiba mais",
+    "notice": "Estas opções só alteram a simulação. Nenhum dado seu é coletado ou enviado.",
+    "on": "Sim",
+    "off": "Não",
+    "settings": {
+      "location": {
+        "title": "Localização",
+        "description": "Tenha experiências baseadas na sua localização, como clima e rotas."
+      },
+      "find-device": {
+        "title": "Localizar meu dispositivo",
+        "description": "Use os dados de localização do dispositivo para ajudar a encontrá-lo se você o perder."
+      },
+      "diagnostics": {
+        "title": "Dados de diagnóstico",
+        "description": "Envie dados opcionais sobre o uso e a integridade do dispositivo, além dos obrigatórios."
+      },
+      "inking-typing": {
+        "title": "Escrita à tinta e digitação",
+        "description": "Envie dados de escrita para melhorar o reconhecimento de idioma e as sugestões."
+      },
+      "tailored-experiences": {
+        "title": "Experiências personalizadas",
+        "description": "Permita o uso dos dados de diagnóstico para oferecer dicas e recomendações personalizadas."
+      },
+      "advertising-id": {
+        "title": "ID de publicidade",
+        "description": "Permita que os aplicativos usem seu ID de publicidade para mostrar anúncios mais personalizados."
+      }
+    }
+  },
+  "benefits": {
+    "title": "Desbloqueie sua experiência Microsoft",
+    "description": "Entre com sua conta Microsoft e crie a experiência que você prefere. Personalize suas preferências, sincronize as configurações de conteúdo e segurança em todos os dispositivos e descubra produtos e serviços relevantes para você.",
+    "action": "Entrar",
+    "items": {
+      "mail": {
+        "title": "Email e calendário de primeira classe, agora gratuitos",
+        "description": "Adicione várias contas, veja calendários em uma única exibição, leve seus emails ao próximo nível e tenha recursos inteligentes na caixa de entrada com o Outlook para Windows."
+      },
+      "setup": {
+        "title": "Acelere a configuração do dispositivo",
+        "description": "Restaure suas preferências existentes do Windows para que a configuração do dispositivo seja rápida e fácil."
+      },
+      "security": {
+        "title": "Ajude a manter o computador seguro",
+        "description": "Ative automaticamente a criptografia do dispositivo para ajudar a proteger os arquivos contra acesso não autorizado em caso de perda ou roubo."
+      },
+      "privacy": {
+        "title": "Controle as preferências de privacidade e assinatura em todos os dispositivos",
+        "description": "Veja, gerencie e atualize as configurações de privacidade e dados e as preferências de assinatura em um só lugar."
+      },
+      "personal": {
+        "title": "Personalize sua experiência com o Windows",
+        "description": "Personalize seu feed do Microsoft Start com widgets e conteúdo personalizado e acesse rapidamente seus arquivos recentes e jogos favoritos."
+      },
+      "office": {
+        "title": "Acesse o Microsoft 365 gratuitamente",
+        "description": "Use versões gratuitas dos seus aplicativos de produtividade favoritos do Microsoft 365 (Word, Excel, PowerPoint e muito mais) e receba 5 GB de armazenamento na nuvem."
+      }
+    }
+  },
+  "services": {
+    "learnMore": "Saiba mais",
+    "privacyStatement": "Política de privacidade",
+    "continue": "Continuar",
+    "accept": "Aceitar",
+    "skip": "Ignorar",
+    "noCharge": "Isto é uma simulação: nada é cobrado e nenhuma forma de pagamento é solicitada."
+  },
+  "restore": {
+    "welcome": "Olá novamente, {{name}}!",
+    "description": "Use o novo computador com a configuração que você já conhece. Tudo o que você precisa fazer é restaurar os backups salvos no computador anterior.",
+    "notice": "Os computadores e os backups são fictícios. Nada seu é lido nem salvo.",
+    "learnMore": "Na próxima tela, você poderá escolher outro backup ou configurar este computador como novo.",
+    "experience": "Experimente a eficiência da restauração a partir do backup do computador",
+    "lastBackup": "Último backup: {{date}}",
+    "contents": {
+      "folders": "Pastas",
+      "apps": "Aplicativos",
+      "settings": "Configurações",
+      "credentials": "Credenciais"
+    },
+    "chooseTitle": "Selecione o dispositivo do qual deseja restaurar",
+    "choose": "Escolha o computador que deseja restaurar",
+    "newDevice": "Configurar como um novo computador",
+    "fromBackup": "Restaurar do backup",
+    "confirmTitle": "Tem certeza? Você não poderá restaurar este computador a partir de backups mais tarde",
+    "confirmHeading": "Restaurar suas informações faz com que o novo computador volte a ser familiar",
+    "reasons": {
+      "files": "Ter acesso fácil aos arquivos",
+      "apps": "Restaurar seus aplicativos favoritos",
+      "settings": "Usar o novo computador com as configurações que você já conhece",
+      "passwords": "Suas senhas do Windows e do Edge, lembradas"
+    }
+  },
+  "personalization": {
+    "title": "Vamos personalizar sua experiência",
+    "description": "Selecione todas as formas como você planeja usar o dispositivo para receber anúncios, dicas personalizadas e recomendações nas experiências da Microsoft. Você sempre pode alterá-las em Configurações.",
+    "notice": "Sua escolha só altera esta simulação. Ela não é enviada a ninguém nem usada para mostrar anúncios.",
+    "items": {
+      "entertainment": {
+        "title": "Entretenimento",
+        "description": "Assista a vídeos, navegue na web, conecte-se às redes sociais"
+      },
+      "gaming": {
+        "title": "Jogos",
+        "description": "Jogue e descubra jogos, fique por dentro dos novos lançamentos"
+      },
+      "school": {
+        "title": "Escola",
+        "description": "Faça anotações, escreva redações, colabore em projetos"
+      },
+      "creativity": {
+        "title": "Criatividade",
+        "description": "Dê vida às suas ideias com fotos e vídeos"
+      },
+      "business": {
+        "title": "Trabalho",
+        "description": "Acompanhe despesas, gerencie sua empresa, converse com seus clientes"
+      },
+      "family": {
+        "title": "Família",
+        "description": "Conecte-se com sua família, edite as configurações de segurança e dê a cada um o próprio perfil neste dispositivo"
+      }
+    }
+  },
+  "phoneLink": {
+    "title": "Use seu telefone Android™ no seu PC",
+    "description": "Aproveite seus aplicativos favoritos, responda a mensagens, faça chamadas, veja fotos e muito mais! Ao continuar, você vinculará seu telefone à sua conta Microsoft. Isso facilita o acesso ao telefone enquanto você usa outros produtos e serviços da Microsoft.",
+    "notice": "O código é uma amostra: não abre nenhuma página nem vincula um telefone real.",
+    "scan": "Digitalize o código QR a seguir para começar.",
+    "codeLabel": "Código QR de amostra",
+    "expires": "Este código expirará em 15 minutos",
+    "manual": "Continuar manualmente sem um código QR",
+    "linking": "Vinculando um telefone simulado...",
+    "linked": "Seu telefone simulado está vinculado.",
+    "trademark": "Android é uma marca comercial da Google LLC."
+  },
+  "oneDrive": {
+    "title": "Faça backup dos seus arquivos com o OneDrive",
+    "description": "Use seu dispositivo com tranquilidade. O backup das pastas Área de Trabalho, Documentos e Imagens deste dispositivo será feito no seu OneDrive, para que fiquem protegidas e disponíveis em todos os dispositivos, em qualquer lugar.",
+    "onlyThisPc": "Salvar arquivos somente neste PC",
+    "notice": "Este OneDrive é simulado. Nenhum arquivo seu é enviado nem lido."
+  },
+  "edgeData": {
+    "title": "Tenha sempre acesso aos dados de navegação recentes",
+    "description": "Quando você navegar na Web com o Microsoft Edge, transferiremos dados de navegação como favoritos, histórico, cookies e muito mais do seu outro navegador para o Microsoft Edge. Você também encontrará outros recursos que ajudam a economizar tempo, dinheiro e bateria enquanto navega. Você pode alterar suas opções a qualquer momento nas configurações do Microsoft Edge.",
+    "notNow": "Agora não",
+    "notice": "A simulação não tem acesso ao seu navegador: nenhum dado real é importado."
+  },
+  "microsoft365": {
+    "title": "Acesso concedido: você ganhou uma avaliação gratuita do Microsoft 365",
+    "items": {
+      "apps": {
+        "title": "Aplicativos premium do Office",
+        "description": "Ganhe um impulso criativo com os recursos de assistência inteligente no Word, Excel e PowerPoint."
+      },
+      "share": {
+        "title": "Compartilhe sua assinatura",
+        "description": "Compartilhe uma assinatura conveniente com até 5 pessoas."
+      },
+      "anywhere": {
+        "title": "Acessível em qualquer lugar",
+        "description": "Mantenha suas coisas seguras com 1 TB de armazenamento na nuvem do OneDrive por pessoa."
+      }
+    },
+    "terms": "É necessário um cartão de crédito. Após a avaliação gratuita de 1 mês, serão cobrados {{price}} mais impostos por ano para continuar sua assinatura do Microsoft 365 Family. Cancele a qualquer momento para evitar cobranças futuras acessando sua conta Microsoft.",
+    "productKey": "Tenho uma chave do produto",
+    "productKeyNotice": "Nenhuma chave é necessária aqui: selecione Continuar para seguir com a simulação.",
+    "decline": "Não, obrigado"
+  },
+  "gamePass": {
+    "title": "Jogue mais de 100 jogos de alta qualidade para PC com o PC Game Pass",
+    "items": {
+      "pc": {
+        "title": "Feito para PC",
+        "description": "Tenha acesso a mais de 100 jogos de alta qualidade para PC."
+      },
+      "dayOne": {
+        "title": "Jogue desde o primeiro dia",
+        "description": "Novos jogos são adicionados o tempo todo. Jogue os títulos do Xbox Game Studios no mesmo dia do lançamento."
+      },
+      "eaPlay": {
+        "title": "O EA Play também está incluído",
+        "description": "Uma biblioteca com os melhores títulos da Electronic Arts para PC, recompensas exclusivas e conteúdo só para membros."
+      }
+    },
+    "terms": "A assinatura continuará sendo cobrada pelo preço normal e nos termos selecionados, a menos que seja cancelada na sua conta Microsoft.",
+    "skip": "Ignorar por enquanto",
+    "join": "Assine por {{price}}"
+  },
+  "updates": {
+    "checking": "Verificando atualizações.",
+    "checkingAvailable": "Verificando se há atualizações."
+  },
+  "deviceName": {
+    "title": "Vamos dar um nome ao seu PC",
+    "description": "Personalize-o com um nome exclusivo que seja fácil de reconhecer ao se conectar a ele de outros dispositivos. O PC será reiniciado depois que você der um nome a ele.",
+    "label": "Dê um nome ao dispositivo",
+    "skip": "Ignorar por enquanto",
+    "rules": {
+      "numbers": "Não pode conter apenas números",
+      "length": "Não pode ter mais de 15 caracteres",
+      "characters": "Não pode conter espaços nem caracteres especiais, exceto hifens (-) e sublinhados (_)"
+    },
+    "errors": {
+      "too-long": "O nome não pode ter mais de 15 caracteres.",
+      "invalid-characters": "O nome contém espaços ou caracteres não permitidos.",
+      "only-numbers": "O nome não pode conter apenas números."
+    }
+  },
+
+"network": {
+  "title": "Vamos conectar você a uma rede",
+  "description": "Selecione uma rede para continuar configurando seu dispositivo.",
+  "availableNetworks": "Redes disponíveis",
+  "scanning": "Procurando redes disponíveis...",
+  "checkingRequirements": "Verificando os requisitos de rede...",
+"connecting": "Verificando e conectando...",
+  "connected": "Conectado",
+  "unavailable": "Não conectado",
+  "secured": "Protegida",
+  "open": "Aberta",
+  "signalLevel": "Sinal {{level}} de 4",
+  "connect": "Conectar",
+  "disconnect": "Desconectar",
+  "refresh": "Atualizar lista de redes",
+  "noInternet": "Não tenho Internet",
+  "demoAuthorization": "Autorizar conexão de demonstração",
+  "demoNotice": "Esta é uma rede virtual. Você não precisa inserir uma senha real.",
+  "internetAvailable": "Conexão virtual com a Internet disponível",
+  "localConnection": "Conectado sem acesso à Internet",
+  "errors": {
+    "network-not-found": "A rede selecionada não foi encontrada.",
+    "network-unavailable": "A rede selecionada não está disponível.",
+    "authentication-required": "É necessária autorização para conectar-se a esta rede.",
+    "authentication-failed": "Não foi possível autorizar a conexão."
+  },
+
+"authentication": {
+  "passwordLabel": "Digite a chave de segurança de rede",
+  "placeholder": "Chave de segurança",
+  "showPassword": "Mostrar senha",
+  "hidePassword": "Ocultar senha",
+  "useDemoCredential": "Usar chave de demonstração",
+  "notice": "Esta é uma rede fictícia. Utilize apenas as credenciais de demonstração do WCOS. Não insira senhas reais nem informações pessoais."
+}
+},
+
+
+"commandPrompt": {
+  "title": "Administrador: Prompt de Comando",
+  "minimize": "Minimizar",
+  "maximize": "Maximizar",
+  "restore": "Restaurar",
+  "close": "Fechar",
+  "inputLabel": "Comando virtual",
+  "responses": {
+    "recognized": "[WCOS] Comando virtual reconhecido.",
+    "intent": "[WCOS] Intenção: {{intent}}",
+    "unrecognized": "'{{command}}' não é reconhecido como um comando virtual compatível.",
+    "execution": {
+      "execution-disabled": "[WCOS] A execução de comandos está desabilitada.",
+      "inactive-oobe-session": "[WCOS] Não há uma sessão OOBE ativa.",
+      "unsupported-intent": "[WCOS] A intenção do comando não é compatível.",
+      "activation-rejected": "[WCOS] O sistema rejeitou a solicitação de execução."
+    }
+  }
+},
+
+
   "errors": {
     "initialization": "Não foi possível inicializar a experiência de configuração."
   }

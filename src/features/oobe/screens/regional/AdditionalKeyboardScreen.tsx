@@ -18,6 +18,7 @@ import { OOBESelectionList } from '../../components/OOBESelectionList'
 import { OOBEIllustrationHost } from '../../components/OOBEIllustrationHost'
 import { OOBEActionBar } from '../../components/OOBEActionBar'
 import { OOBEUtilityBar } from '../../components/OOBEUtilityBar'
+import { oobeAssets } from '../../../../assets/oobe/oobe.assets'
 
 export function AdditionalKeyboardScreen() {
   const { t } = useTranslation('oobe')
@@ -70,8 +71,9 @@ export function AdditionalKeyboardScreen() {
     <OOBELayout
       illustration={
         <OOBEIllustrationHost
-          fallback={<Keyboard24Regular />}
-        />
+  asset={oobeAssets.illustrations.additionalKeyboard}
+  fallback={<Keyboard24Regular />}
+/>
       }
       actions={
         selecting ? (
