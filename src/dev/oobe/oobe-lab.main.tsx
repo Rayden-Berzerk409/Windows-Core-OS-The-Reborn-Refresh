@@ -13,6 +13,7 @@ import {
   OOBELaboratory,
 } from './OOBELaboratory'
 
+import { loadPrivateBootFont } from '../../features/boot/components/boot-font.service'
 import { openLaboratoryScreen } from './oobe-lab.session'
 
 /* ========================================
@@ -21,6 +22,7 @@ import { openLaboratoryScreen } from './oobe-lab.session'
    ======================================== */
 
 if (import.meta.env.DEV) {
+  await loadPrivateBootFont()
   initializeRegionalServices()
   openLaboratoryScreen('region', 'online')
 

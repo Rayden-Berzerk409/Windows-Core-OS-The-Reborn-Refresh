@@ -93,11 +93,34 @@ function privateOOBEReferenceAssets(): Plugin {
   }
 }
 
+/* Windows 11 loading ring: private, development only. */
+function privateBootFont(): Plugin {
+  return {
+    name: 'wcos-private-boot-font',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/__wcos-reference/boot/segoe_slboot.ttf', async (_req, res) => {
+        try {
+          const font = await readFile(fileURLToPath(new URL(
+            '../wcos-private-reference-assets/boot/segoe_slboot.ttf', import.meta.url,
+          )))
+          res.setHeader('Content-Type', 'font/ttf')
+          res.end(font)
+        } catch {
+          res.statusCode = 404
+          res.end()
+        }
+      })
+    },
+  }
+}
+
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
     privateOOBEReferenceAssets(),
+    privateBootFont(),
   ],
 
   server: {

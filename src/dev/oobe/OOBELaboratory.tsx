@@ -4,6 +4,9 @@ import { useSystemEnvironment } from '../../core/services/useSystemEnvironment'
 import { useSystemStore } from '../../core/state/system.store'
 
 import { loadLocalBootFont } from '../../features/boot/components/boot-font.service'
+import { handoverCompletedOOBE } from '../../features/oobe/core/oobe-handover'
+import { ShellExperience } from '../../features/shell/ShellExperience'
+import { isShellPhase } from '../../core/shell-session/shell-session.policy'
 import { OOBEExperience } from '../../features/oobe/OOBEExperience'
 import {
   initializeOOBESessionLifecycle,
@@ -83,7 +86,7 @@ export function OOBELaboratory() {
 
   // Restarts are skipped: the laboratory continues where they lead.
   useEffect(() => useSystemStore.subscribe((state, previous) => {
-    if (previous.phase !== 'oobe' || state.phase === 'oobe') return
+    if (previous.phase !== 'oobe' || state.phase !== 'restart') return
 
     const named = state.oobeResume?.point === 'after-device-name'
     const nextRoute =
@@ -102,6 +105,7 @@ export function OOBELaboratory() {
   return (
     <>
       {phase === 'oobe' && <OOBEExperience key={visit} />}
+      {isShellPhase(phase) && <ShellExperience key={visit} />}
 
       <aside className="wcos-lab" aria-label="Laboratorio del OOBE">
         <button
@@ -145,6 +149,13 @@ export function OOBELaboratory() {
               onClick={() => open(screens[position + 1])}
             >
               →
+            </button>
+
+            <button type="button" onClick={() => {
+              open('checkpoint', route)
+              handoverCompletedOOBE()
+            }}>
+              Ir al shell
             </button>
 
             <button type="button" onClick={() => open(screen)}>

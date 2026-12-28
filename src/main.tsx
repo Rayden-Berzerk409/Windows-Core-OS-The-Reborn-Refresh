@@ -3,10 +3,12 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import './core/i18n'
+import { loadPrivateBootFont } from './features/boot/components/boot-font.service'
 import {
   initializeRegionalServices,
 } from './core/services/initializeRegionalServices'
 initializeRegionalServices()
+if (import.meta.env.DEV) await loadPrivateBootFont()
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

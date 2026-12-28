@@ -1,3 +1,5 @@
+import type { InstalledShellSession, ShellHandover } from '../shell-session/shell-session.types'
+import { matchDemoCredential } from '../shell-session/shell-session.policy'
 import { isOEMProfileId } from '../boot/boot.types'
 import type { BootSession } from '../boot/boot.types'
 import { defaultPrivacySettings, isAccountPicture } from '../account'
@@ -247,6 +249,15 @@ setTimeZone: (
 resetRegionalPreferences: () => void
 
   /* SHELL STATE */
+
+  installedShellSession: InstalledShellSession | null
+  beginShellSession: (snapshot: ShellHandover) => boolean
+  finishShellStartup: () => boolean
+  showShellSignIn: () => boolean
+  authenticateShell: (credential: string) => boolean
+  finishShellWelcome: () => boolean
+  lockShell: () => boolean
+  powerShell: (action: 'restart' | 'shutdown' | 'start') => boolean
 
   activeShell: ShellId | null
 
@@ -968,6 +979,88 @@ resetRegionalPreferences: () =>
 
       /* SHELL STATE */
 
+      installedShellSession: null,
+
+      beginShellSession: (snapshot) => {
+        const state = get()
+        const shell = state.setupEdition.installationTarget
+        if (!shell || !isOOBEProvisioningAuthorized(state) ||
+            !state.userAccount || !state.deviceName ||
+            state.installedShellSession !== null) return false
+
+        const installedShellSession: InstalledShellSession = {
+          shell,
+          regional: { ...snapshot.regional },
+          additionalKeyboardLayouts: [...snapshot.additionalKeyboardLayouts],
+          offline: snapshot.offline,
+          services: {
+            ...snapshot.services,
+            interests: [...snapshot.services.interests],
+          },
+          connection: snapshot.connection ? { ...snapshot.connection } : null,
+        }
+        const shells = { ...state.shells }
+        if (state.activeShell) shells[state.activeShell] = 'ready'
+        shells[shell] = 'active'
+        set({
+          installedShellSession,
+          preferences: { ...state.preferences, ...snapshot.regional },
+          activeShell: shell,
+          shells,
+          oobeResume: null,
+          phase: 'shell-startup',
+        })
+        return true
+      },
+
+      finishShellStartup: () => {
+        const state = get()
+        if (state.phase !== 'shell-startup' || !state.installedShellSession) return false
+        set({ phase: 'lockscreen' })
+        return true
+      },
+
+      showShellSignIn: () => {
+        const state = get()
+        if (state.phase !== 'lockscreen' || !state.installedShellSession) return false
+        set({ phase: 'signin' })
+        return true
+      },
+
+      authenticateShell: (credential) => {
+        const state = get()
+        if (state.phase !== 'signin' || !state.installedShellSession ||
+            !state.userAccount || !matchDemoCredential(state.userAccount, credential)) return false
+        set({ phase: 'shell-welcome' })
+        return true
+      },
+
+      finishShellWelcome: () => {
+        const state = get()
+        if (state.phase !== 'shell-welcome' || !state.installedShellSession) return false
+        set({ phase: 'desktop' })
+        return true
+      },
+
+      lockShell: () => {
+        const state = get()
+        if (!state.installedShellSession ||
+            (state.phase !== 'signin' && state.phase !== 'desktop')) return false
+        set({ phase: 'lockscreen' })
+        return true
+      },
+
+      powerShell: (action) => {
+        const state = get()
+        if (!state.installedShellSession) return false
+        if (action === 'start') {
+          if (state.phase !== 'shutdown') return false
+        } else if (state.phase !== 'desktop' && state.phase !== 'signin' &&
+                   state.phase !== 'lockscreen') return false
+        set({ phase: action === 'shutdown' ? 'shutdown' : 'shell-startup' })
+        return true
+      },
+
       activeShell: null,
 
       shells: { ...defaultShells },
@@ -1031,6 +1124,7 @@ resetRegionalPreferences: () =>
           setupActivation: { ...defaultSetupActivation },
           installedLicenses: [],
           shellActivation: { ...defaultShellActivation },
+          installedShellSession: null,
           activeShell: null,
           shells: { ...defaultShells },
         }),

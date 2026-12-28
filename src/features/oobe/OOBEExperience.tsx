@@ -7,6 +7,7 @@ import {
 import { useTranslation } from 'react-i18next'
 
 import { useSystemStore } from '../../core/state/system.store'
+import { handoverCompletedOOBE } from './core/oobe-handover'
 
 import { useOOBEStore } from './core/oobe.store'
 import type { OOBEScreenId } from './core/oobe.types'
@@ -147,7 +148,7 @@ export function OOBEExperience() {
   const completed = atCheckpoint && sessionStatus === 'completed'
 
   const completePostOOBE = useCallback(() => {
-    useOOBEStore.getState().completeSession()
+    if (!handoverCompletedOOBE()) setStage('error')
   }, [])
 
   const activateCommandPrompt =

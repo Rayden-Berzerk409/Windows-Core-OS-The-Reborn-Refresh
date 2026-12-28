@@ -1,0 +1,399 @@
+{
+  "welcome": "Welcome to Windows",
+  "unavailable": "This shell is still in development.",
+  "access": {
+    "unlock": "Unlock",
+    "signIn": "Sign in",
+    "pin": "PIN",
+    "password": "Password",
+    "reveal": "Reveal",
+    "accept": "OK",
+    "wrong": {
+      "pin": "The PIN is incorrect. Try again.",
+      "password": "The password is incorrect. Try again."
+    },
+    "forgot": {
+      "pin": "I forgot my PIN",
+      "password": "I forgot my password"
+    },
+    "reminder": {
+      "pin": "This is a virtual PC: the PIN you created is {{secret}}",
+      "password": "This is a virtual PC: the password you created is {{secret}}"
+    },
+    "network": "Network",
+    "accessibility": "Accessibility",
+    "power": "Power"
+  },
+  "power": {
+    "shutdown": {
+      "label": "Shut down",
+      "title": "Shut down the PC",
+      "question": "Are you really sure you want to shut down the PC?",
+      "progress": "Shutting down"
+    },
+    "restart": {
+      "label": "Restart",
+      "title": "Restart the PC",
+      "question": "Are you really sure you want to restart the PC?",
+      "progress": "Restarting"
+    },
+    "sleep": {
+      "label": "Sleep",
+      "title": "Put the PC to sleep",
+      "question": "Are you really sure you want to put the PC to sleep?",
+      "progress": "Going to sleep"
+    },
+    "no": "No!",
+    "yes": "Yes, go ahead.",
+    "on": "Turn on the PC"
+  },
+  "network": {
+    "wifi": "Wi-Fi",
+    "manage": "Manage Wi-Fi connections",
+    "connected": "Connected",
+    "disconnected": "Not connected",
+    "connecting": "Connecting",
+    "open": "Open",
+    "secured": "Secured",
+    "search": "Search for networks",
+    "searching": "Searching for networks"
+  },
+  "taskbar": {
+    "label": "Taskbar",
+    "start": "Start",
+    "overview": "Task view",
+    "status": "Quick settings",
+    "noWindows": "No open windows",
+    "system": "System"
+  },
+  "desktop": {
+    "refresh": "Refresh",
+    "display": "Display settings",
+    "personalize": "Personalize",
+    "soon": "This app will arrive in a future version of The Reborn."
+  },
+  "window": {
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "restore": "Restore down",
+    "close": "Close",
+    "back": "Back",
+    "forward": "Forward"
+  },
+  "start": {
+    "search": "Search the web and your stuff",
+    "apps": "My apps and websites",
+    "all": "Show all",
+    "less": "Show less",
+    "results": "Results",
+    "web": "Search the web for “{{query}}”",
+    "recent": "Recent",
+    "welcome": "Welcome to Windows Core OS - The Reborn",
+    "notebook": "{{name}}'s notebook",
+    "ago": "{{seconds}}s ago"
+  },
+  "apps": {
+    "edge": "Microsoft Edge",
+    "mail": "Mail",
+    "calendar": "Calendar",
+    "photos": "Photos",
+    "store": "Microsoft Store",
+    "explorer": "File Explorer",
+    "camera": "Camera",
+    "calculator": "Calculator",
+    "clock": "Alarms & Clock",
+    "movies": "Movies & TV",
+    "notes": "Sticky Notes",
+    "note": "Sticky note",
+    "weather": "Weather",
+    "maps": "Maps",
+    "snip": "Snipping Tool",
+    "settings": "Settings",
+    "get-started": "Get Started",
+    "whatsapp": "WhatsApp",
+    "spotify": "Spotify",
+    "linkedin": "LinkedIn",
+    "tiktok": "TikTok",
+    "duolingo": "Duolingo",
+    "netflix": "Netflix",
+    "run": "Run",
+    "run-error": "Run",
+    "winver": "About Windows"
+  },
+  "quick": {
+    "bluetooth": "Bluetooth",
+    "bluetoothOn": "Bluetooth on",
+    "bluetoothOff": "Not connected",
+    "airplane": "Airplane mode",
+    "batterySaver": "Battery saver",
+    "focus": "Focus assist",
+    "accessibility": "Accessibility settings",
+    "cast": "Cast",
+    "keyboard": "Keyboard layout",
+    "hotspot": "Mobile hotspot",
+    "nearby": "Nearby sharing",
+    "nightLight": "Night light",
+    "project": "Project",
+    "rotation": "Rotation lock",
+    "brightness": "Brightness",
+    "volume": "Volume",
+    "mute": "Mute"
+  },
+  "keyboards": {
+    "latam": "Spanish (Latin America)",
+    "es": "Spanish (Spain)",
+    "us": "English (United States)",
+    "us-intl": "United States-International",
+    "uk": "English (United Kingdom)",
+    "br-abnt2": "Portuguese (Brazil, ABNT2)"
+  },
+  "files": {
+    "pc": "This PC",
+    "desktop": "Desktop",
+    "downloads": "Downloads",
+    "documents": "Documents",
+    "pictures": "Pictures",
+    "music": "Music",
+    "videos": "Videos",
+    "drive": "Windows (C:)",
+    "recycle": "Recycle Bin",
+    "readme": "Readme.txt",
+    "wallpaper": "Windows 10X wallpaper.webp"
+  },
+  "explorer": {
+    "home": "Home",
+    "quick": "Quick access",
+    "recent": "Recent",
+    "drives": "Devices and drives",
+    "folders": "Folders",
+    "free": "{{free}} GB free of {{total}} GB",
+    "new": "New folder",
+    "newFolder": "New folder",
+    "cut": "Cut",
+    "copy": "Copy",
+    "paste": "Paste",
+    "rename": "Rename",
+    "delete": "Delete",
+    "sort": "Sort",
+    "details": "Details",
+    "icons": "Icons",
+    "up": "Up",
+    "search": "Search {{folder}}",
+    "empty": "This folder is empty.",
+    "noResults": "No results found.",
+    "count_one": "{{count}} item",
+    "count_other": "{{count}} items",
+    "kinds": {
+      "folder": "File folder",
+      "text": "Text document",
+      "image": "Image",
+      "welcome": "Word document"
+    },
+    "readme": "Everything you save here lives only in this virtual PC and disappears when you reinstall it or reload the page. Nothing leaves your browser."
+  },
+  "edge": {
+    "newTab": "New tab",
+    "closeTab": "Close tab",
+    "home": "Home",
+    "search": "Search or enter web address",
+    "address": "Address bar",
+    "favorite": "Add to favorites",
+    "results": "Results for “{{query}}”",
+    "wikipedia": "{{query}} on Wikipedia",
+    "wikipediaBody": "Opens right here, inside the virtual browser.",
+    "bing": "{{query}} on Bing",
+    "bingBody": "Opens in a new tab of your real browser.",
+    "external": "Open in a real tab",
+    "externalBody": "This site cannot be shown inside another page, so it opens outside the virtual PC.",
+    "offline": "You're not connected",
+    "offlineBody": "The virtual PC has no internet connection. Connect to a Wi-Fi network to browse.",
+    "offlineAction": "Network settings"
+  },
+  "notes": {
+    "new": "New note",
+    "search": "Search",
+    "empty": "You don't have any notes yet",
+    "placeholder": "Take a note...",
+    "menu": "Menu",
+    "list": "Notes list",
+    "delete": "Delete note",
+    "colors": {
+      "yellow": "Yellow",
+      "green": "Green",
+      "pink": "Pink",
+      "purple": "Purple",
+      "blue": "Blue",
+      "gray": "Gray",
+      "charcoal": "Charcoal"
+    },
+    "formats": {
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "strikeThrough": "Strikethrough",
+      "insertUnorderedList": "Bullets"
+    }
+  },
+  "settings": {
+    "search": "Find a setting",
+    "pages": {
+      "system": "System",
+      "bluetooth": "Bluetooth & devices",
+      "network": "Network & internet",
+      "personalization": "Personalization",
+      "apps": "Apps",
+      "accounts": "Accounts",
+      "time": "Time & language",
+      "accessibility": "Accessibility",
+      "privacy": "Privacy & security",
+      "update": "Windows Update",
+      "display": "Display",
+      "sound": "Sound",
+      "notifications": "Notifications",
+      "about": "About"
+    },
+    "hints": {
+      "display": "Brightness, night light",
+      "sound": "Volume level",
+      "notifications": "Focus assist",
+      "about": "Virtual PC specifications"
+    },
+    "battery": "Battery",
+    "batteryBody": "100%, plugged in",
+    "brightnessBody": "Adjust the brightness of the virtual display",
+    "nightLightBody": "Use warmer colors",
+    "volumeBody": "Volume of the system sounds",
+    "focusBody": "Silences notifications",
+    "virtual": "Virtual PC",
+    "specs": "Windows specifications",
+    "edition": "Edition",
+    "version": "Version",
+    "discoverable": "Discoverable as “{{name}}”",
+    "transparency": "Transparency effects",
+    "transparencyBody": "Translucent menus and notices",
+    "accent": "Accent color",
+    "themes": {
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "appReady": "Available",
+    "appSoon": "Coming soon",
+    "localAccount": "Local account",
+    "picture": "Choose a file",
+    "pictureBody": "The picture stays in your browser",
+    "pictureError": "That picture could not be used",
+    "pictureReset": "Use the default picture",
+    "browse": "Browse files",
+    "timeZone": "Time zone",
+    "language": "Windows display language",
+    "region": "Regional format",
+    "motion": "Animation effects",
+    "motionBody": "Motion of windows, panels and screens",
+    "privacy": {
+      "location": "Location",
+      "find-device": "Find my device",
+      "diagnostics": "Diagnostic data",
+      "inking-typing": "Inking & typing",
+      "tailored-experiences": "Tailored experiences",
+      "advertising-id": "Advertising ID"
+    },
+    "update": {
+      "ready": "You're up to date",
+      "checking": "Checking for updates...",
+      "check": "Check for updates",
+      "today": "Last checked: today",
+      "now": "Last checked: just now"
+    },
+    "build": "OS build",
+    "versionValue": "{{shell}}, codenamed {{codename}}",
+    "buildValue": "{{build}}, December 2026",
+    "core": "Core",
+    "cshell": "Common OS base",
+    "cshellValue": "Composable Shell (CShell) version {{build}}",
+    "mshell": "Shell switching",
+    "mshellValue": "Morphable Shell (MShell) version {{build}} revision {{mshellRevision}}",
+    "owner": "Registered to"
+  },
+  "getStarted": {
+    "more": "Learn more",
+    "installing": "Installing…",
+    "installed": "Installed",
+    "home": "Home",
+    "next": "Next",
+    "loading": "Loading",
+    "welcome": {
+      "title": "Hi, {{name}}",
+      "anonymous": "Hi",
+      "body": "Let's set up a few things so you can get started.",
+      "action": "Get started"
+    },
+    "apps": {
+      "title": "Add popular apps to your device",
+      "body": "Start with the most popular picks. Visit the Microsoft Store to discover and download more games, entertainment and experiences.",
+      "action": "Open Microsoft Store",
+      "items": {
+        "whatsapp": {
+          "name": "WhatsApp",
+          "body": "Simple, reliable, private messaging and calling."
+        },
+        "spotify": {
+          "name": "Spotify - Music and Podcasts",
+          "body": "Play your favorite songs, podcasts and albums on Windows."
+        },
+        "linkedin": {
+          "name": "LinkedIn",
+          "body": "Grow your career with the world's largest professional network."
+        },
+        "tiktok": {
+          "name": "TikTok",
+          "body": "Discover, create and share authentic short videos."
+        },
+        "duolingo": {
+          "name": "Duolingo - Language Lessons",
+          "body": "Learn a new language with short, easy-to-follow lessons."
+        },
+        "netflix": {
+          "name": "Netflix",
+          "body": "Enjoy the series and movies everyone is talking about."
+        }
+      }
+    },
+    "sites": {
+      "title": "Pin sites for quick access",
+      "body": "Select the sites you want to pin to make it easier to reach the websites you visit most.",
+      "choose": "Select websites to pin to the taskbar"
+    },
+    "appearance": {
+      "title": "Change your look",
+      "body": "Personalize your PC with light or dark mode and update the accent colors to match your style.",
+      "action": "Open your personalization settings"
+    },
+    "update": {
+      "title": "Update your PC",
+      "body": "Some of the features included with your PC need to update before they are ready to use. Update now to get the latest features. You can keep using your PC while it updates.",
+      "action": "Check for updates"
+    },
+    "done": {
+      "title": "You're all set",
+      "body": "Before you go, remember that you can always visit http://aka.ms/windows-tips to learn more.",
+      "action": "Open the tips website"
+    }
+  },
+  "run": {
+    "body": "Type the name of a program, folder, document, or Internet resource, and Windows will open it for you.",
+    "open": "Open:",
+    "ok": "OK",
+    "cancel": "Cancel",
+    "browse": "Browse…",
+    "unknown": "Windows cannot find '{{command}}'. Make sure you typed the name correctly, and then try again."
+  },
+  "winver": {
+    "version": "Version {{shell}}, codenamed {{codename}} (OS Build {{build}}, December 2026)",
+    "core": "Based on the {{product}} core",
+    "cshell": "Common OS base Composable Shell (CShell) version {{build}}",
+    "mshell": "Morphable Shell (MShell) version {{build}} revision {{mshellRevision}}",
+    "about": "Windows Core OS - The Reborn is an interactive concept project. It is not a Microsoft product and is not endorsed by the company.",
+    "trademark": "Windows, its interface and its icons are trademarks and property of Microsoft Corporation.",
+    "owner": "This virtual PC is registered to:"
+  }
+}

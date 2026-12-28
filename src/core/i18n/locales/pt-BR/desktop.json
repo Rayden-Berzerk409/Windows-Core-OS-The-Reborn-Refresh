@@ -1,0 +1,399 @@
+{
+  "welcome": "Bem-vindo ao Windows",
+  "unavailable": "Este shell ainda está em desenvolvimento.",
+  "access": {
+    "unlock": "Desbloquear",
+    "signIn": "Entrar",
+    "pin": "PIN",
+    "password": "Senha",
+    "reveal": "Mostrar",
+    "accept": "OK",
+    "wrong": {
+      "pin": "O PIN está incorreto. Tente novamente.",
+      "password": "A senha está incorreta. Tente novamente."
+    },
+    "forgot": {
+      "pin": "Esqueci meu PIN",
+      "password": "Esqueci minha senha"
+    },
+    "reminder": {
+      "pin": "Este computador é virtual: o PIN que você criou é {{secret}}",
+      "password": "Este computador é virtual: a senha que você criou é {{secret}}"
+    },
+    "network": "Rede",
+    "accessibility": "Acessibilidade",
+    "power": "Energia"
+  },
+  "power": {
+    "shutdown": {
+      "label": "Desligar",
+      "title": "Desligar o PC",
+      "question": "Tem certeza de que deseja desligar o PC?",
+      "progress": "Desligando"
+    },
+    "restart": {
+      "label": "Reiniciar",
+      "title": "Reiniciar o PC",
+      "question": "Tem certeza de que deseja reiniciar o PC?",
+      "progress": "Reiniciando"
+    },
+    "sleep": {
+      "label": "Suspender",
+      "title": "Suspender o PC",
+      "question": "Tem certeza de que deseja suspender o PC?",
+      "progress": "Suspendendo"
+    },
+    "no": "Não!",
+    "yes": "Sim, continuar.",
+    "on": "Ligar o computador"
+  },
+  "network": {
+    "wifi": "Wi-Fi",
+    "manage": "Gerenciar conexões Wi-Fi",
+    "connected": "Conectado",
+    "disconnected": "Sem conexão",
+    "connecting": "Conectando",
+    "open": "Aberta",
+    "secured": "Protegida",
+    "search": "Procurar redes",
+    "searching": "Procurando redes"
+  },
+  "taskbar": {
+    "label": "Barra de tarefas",
+    "start": "Iniciar",
+    "overview": "Visão de tarefas",
+    "status": "Configurações rápidas",
+    "noWindows": "Nenhuma janela aberta",
+    "system": "Sistema"
+  },
+  "desktop": {
+    "refresh": "Atualizar",
+    "display": "Configurações de exibição",
+    "personalize": "Personalizar",
+    "soon": "Este aplicativo chegará em uma próxima versão do The Reborn."
+  },
+  "window": {
+    "minimize": "Minimizar",
+    "maximize": "Maximizar",
+    "restore": "Restaurar",
+    "close": "Fechar",
+    "back": "Voltar",
+    "forward": "Avançar"
+  },
+  "start": {
+    "search": "Pesquise na Web e nas suas coisas",
+    "apps": "Meus aplicativos e sites",
+    "all": "Mostrar tudo",
+    "less": "Mostrar menos",
+    "results": "Resultados",
+    "web": "Pesquisar “{{query}}” na Web",
+    "recent": "Recentes",
+    "welcome": "Bem-vindo ao Windows Core OS - The Reborn",
+    "notebook": "Bloco de anotações de {{name}}",
+    "ago": "Há {{seconds}}s"
+  },
+  "apps": {
+    "edge": "Microsoft Edge",
+    "mail": "Email",
+    "calendar": "Calendário",
+    "photos": "Fotos",
+    "store": "Microsoft Store",
+    "explorer": "Explorador de Arquivos",
+    "camera": "Câmera",
+    "calculator": "Calculadora",
+    "clock": "Alarmes e Relógio",
+    "movies": "Filmes e TV",
+    "notes": "Notas Autoadesivas",
+    "note": "Nota autoadesiva",
+    "weather": "Clima",
+    "maps": "Mapas",
+    "snip": "Captura",
+    "settings": "Configurações",
+    "get-started": "Introdução",
+    "whatsapp": "WhatsApp",
+    "spotify": "Spotify",
+    "linkedin": "LinkedIn",
+    "tiktok": "TikTok",
+    "duolingo": "Duolingo",
+    "netflix": "Netflix",
+    "run": "Executar",
+    "run-error": "Executar",
+    "winver": "Sobre o Windows"
+  },
+  "quick": {
+    "bluetooth": "Bluetooth",
+    "bluetoothOn": "Bluetooth ativado",
+    "bluetoothOff": "Não conectado",
+    "airplane": "Modo avião",
+    "batterySaver": "Economia de bateria",
+    "focus": "Assistente de foco",
+    "accessibility": "Ajustes de acessibilidade",
+    "cast": "Transmitir",
+    "keyboard": "Layout do teclado",
+    "hotspot": "Hotspot móvel",
+    "nearby": "Compartilhar por proximidade",
+    "nightLight": "Luz noturna",
+    "project": "Projetar",
+    "rotation": "Bloqueio de rotação",
+    "brightness": "Brilho",
+    "volume": "Volume",
+    "mute": "Silenciar"
+  },
+  "keyboards": {
+    "latam": "Espanhol (América Latina)",
+    "es": "Espanhol (Espanha)",
+    "us": "Inglês (Estados Unidos)",
+    "us-intl": "Estados Unidos - Internacional",
+    "uk": "Inglês (Reino Unido)",
+    "br-abnt2": "Português (Brasil, ABNT2)"
+  },
+  "files": {
+    "pc": "Este Computador",
+    "desktop": "Área de Trabalho",
+    "downloads": "Downloads",
+    "documents": "Documentos",
+    "pictures": "Imagens",
+    "music": "Músicas",
+    "videos": "Vídeos",
+    "drive": "Windows (C:)",
+    "recycle": "Lixeira",
+    "readme": "Leiame.txt",
+    "wallpaper": "Papel de parede do Windows 10X.webp"
+  },
+  "explorer": {
+    "home": "Início",
+    "quick": "Acesso rápido",
+    "recent": "Recentes",
+    "drives": "Dispositivos e unidades",
+    "folders": "Pastas",
+    "free": "{{free}} GB livres de {{total}} GB",
+    "new": "Nova pasta",
+    "newFolder": "Nova pasta",
+    "cut": "Recortar",
+    "copy": "Copiar",
+    "paste": "Colar",
+    "rename": "Renomear",
+    "delete": "Excluir",
+    "sort": "Classificar",
+    "details": "Detalhes",
+    "icons": "Ícones",
+    "up": "Acima",
+    "search": "Pesquisar em {{folder}}",
+    "empty": "Esta pasta está vazia.",
+    "noResults": "Nenhum resultado encontrado.",
+    "count_one": "{{count}} item",
+    "count_other": "{{count}} itens",
+    "kinds": {
+      "folder": "Pasta de arquivos",
+      "text": "Documento de texto",
+      "image": "Imagem",
+      "welcome": "Documento do Word"
+    },
+    "readme": "Tudo o que você salvar aqui existe apenas neste computador virtual e desaparece ao reinstalá-lo ou recarregar a página. Nada sai do seu navegador."
+  },
+  "edge": {
+    "newTab": "Nova guia",
+    "closeTab": "Fechar guia",
+    "home": "Página inicial",
+    "search": "Pesquisar ou digitar endereço da Web",
+    "address": "Barra de endereços",
+    "favorite": "Adicionar aos favoritos",
+    "results": "Resultados para “{{query}}”",
+    "wikipedia": "{{query}} na Wikipédia",
+    "wikipediaBody": "Abre aqui mesmo, dentro do navegador virtual.",
+    "bing": "{{query}} no Bing",
+    "bingBody": "Abre em uma nova guia do seu navegador real.",
+    "external": "Abrir em uma guia real",
+    "externalBody": "Este site não pode ser exibido dentro de outra página, por isso abre fora do computador virtual.",
+    "offline": "Você não está conectado",
+    "offlineBody": "O computador virtual não tem conexão com a Internet. Conecte-se a uma rede Wi-Fi para navegar.",
+    "offlineAction": "Configurações de rede"
+  },
+  "notes": {
+    "new": "Nova nota",
+    "search": "Pesquisar",
+    "empty": "Você ainda não tem notas",
+    "placeholder": "Fazer uma anotação...",
+    "menu": "Menu",
+    "list": "Lista de notas",
+    "delete": "Excluir nota",
+    "colors": {
+      "yellow": "Amarelo",
+      "green": "Verde",
+      "pink": "Rosa",
+      "purple": "Roxo",
+      "blue": "Azul",
+      "gray": "Cinza",
+      "charcoal": "Carvão"
+    },
+    "formats": {
+      "bold": "Negrito",
+      "italic": "Itálico",
+      "underline": "Sublinhado",
+      "strikeThrough": "Tachado",
+      "insertUnorderedList": "Marcadores"
+    }
+  },
+  "settings": {
+    "search": "Localizar uma configuração",
+    "pages": {
+      "system": "Sistema",
+      "bluetooth": "Bluetooth e dispositivos",
+      "network": "Rede e Internet",
+      "personalization": "Personalização",
+      "apps": "Aplicativos",
+      "accounts": "Contas",
+      "time": "Hora e idioma",
+      "accessibility": "Acessibilidade",
+      "privacy": "Privacidade e segurança",
+      "update": "Windows Update",
+      "display": "Tela",
+      "sound": "Som",
+      "notifications": "Notificações",
+      "about": "Sobre"
+    },
+    "hints": {
+      "display": "Brilho, luz noturna",
+      "sound": "Nível de volume",
+      "notifications": "Assistente de foco",
+      "about": "Especificações do computador virtual"
+    },
+    "battery": "Bateria",
+    "batteryBody": "100%, conectado à energia",
+    "brightnessBody": "Ajuste o brilho da tela virtual",
+    "nightLightBody": "Use cores mais quentes",
+    "volumeBody": "Volume dos sons do sistema",
+    "focusBody": "Silencia as notificações",
+    "virtual": "Computador virtual",
+    "specs": "Especificações do Windows",
+    "edition": "Edição",
+    "version": "Versão",
+    "discoverable": "Visível como “{{name}}”",
+    "transparency": "Efeitos de transparência",
+    "transparencyBody": "Menus e avisos translúcidos",
+    "accent": "Cor de ênfase",
+    "themes": {
+      "light": "Claro",
+      "dark": "Escuro"
+    },
+    "appReady": "Disponível",
+    "appSoon": "Em breve",
+    "localAccount": "Conta local",
+    "picture": "Escolher um arquivo",
+    "pictureBody": "A imagem permanece no seu navegador",
+    "pictureError": "Não foi possível usar essa imagem",
+    "pictureReset": "Usar a imagem padrão",
+    "browse": "Procurar arquivos",
+    "timeZone": "Fuso horário",
+    "language": "Idioma de exibição do Windows",
+    "region": "Formato regional",
+    "motion": "Efeitos de animação",
+    "motionBody": "Movimento de janelas, painéis e telas",
+    "privacy": {
+      "location": "Localização",
+      "find-device": "Localizar meu dispositivo",
+      "diagnostics": "Dados de diagnóstico",
+      "inking-typing": "Escrita à tinta e digitação",
+      "tailored-experiences": "Experiências personalizadas",
+      "advertising-id": "ID de anúncio"
+    },
+    "update": {
+      "ready": "Tudo atualizado",
+      "checking": "Procurando atualizações...",
+      "check": "Procurar atualizações",
+      "today": "Última verificação: hoje",
+      "now": "Última verificação: agora mesmo"
+    },
+    "build": "Compilação do SO",
+    "versionValue": "{{shell}}, codinome {{codename}}",
+    "buildValue": "{{build}} de dezembro de 2026",
+    "core": "Núcleo",
+    "cshell": "Base comum do SO",
+    "cshellValue": "Composable Shell (CShell) versão {{build}}",
+    "mshell": "Troca de shell",
+    "mshellValue": "Morphable Shell (MShell) versão {{build}} revisão {{mshellRevision}}",
+    "owner": "Registrado em nome de"
+  },
+  "getStarted": {
+    "more": "Saiba mais",
+    "installing": "Instalando…",
+    "installed": "Instalado",
+    "home": "Início",
+    "next": "Avançar",
+    "loading": "Carregando",
+    "welcome": {
+      "title": "Olá, {{name}}",
+      "anonymous": "Olá",
+      "body": "Vamos configurar algumas coisas para que você possa começar.",
+      "action": "Introdução"
+    },
+    "apps": {
+      "title": "Adicione aplicativos populares ao dispositivo",
+      "body": "Comece com as seleções mais populares. Visite a Microsoft Store para descobrir e baixar mais jogos, entretenimento e experiências.",
+      "action": "Abrir a Microsoft Store",
+      "items": {
+        "whatsapp": {
+          "name": "WhatsApp",
+          "body": "Mensagens e chamadas simples, confiáveis e privadas."
+        },
+        "spotify": {
+          "name": "Spotify - Música e podcasts",
+          "body": "Reproduza suas músicas, podcasts e álbuns favoritos no Windows."
+        },
+        "linkedin": {
+          "name": "LinkedIn",
+          "body": "Desenvolva sua carreira com a maior rede profissional do mundo."
+        },
+        "tiktok": {
+          "name": "TikTok",
+          "body": "Descubra, crie e compartilhe vídeos curtos autênticos."
+        },
+        "duolingo": {
+          "name": "Duolingo - Aprenda idiomas",
+          "body": "Aprenda um novo idioma com lições curtas e fáceis de seguir."
+        },
+        "netflix": {
+          "name": "Netflix",
+          "body": "Aproveite as séries e os filmes de que todo mundo está falando."
+        }
+      }
+    },
+    "sites": {
+      "title": "Fixar sites para acesso rápido",
+      "body": "Selecione os sites que deseja fixar para facilitar o acesso aos que você mais visita.",
+      "choose": "Selecione sites para fixar na barra de tarefas"
+    },
+    "appearance": {
+      "title": "Mude sua aparência",
+      "body": "Personalize seu computador com o modo claro ou escuro e atualize as cores de ênfase para combinar com seu estilo.",
+      "action": "Abrir as configurações de personalização"
+    },
+    "update": {
+      "title": "Atualizar o computador",
+      "body": "Alguns dos recursos incluídos no seu computador precisam ser atualizados antes de estarem prontos para uso. Atualize agora para obter os recursos mais recentes. Você pode continuar usando o computador durante a atualização.",
+      "action": "Verificar se há atualizações"
+    },
+    "done": {
+      "title": "Tudo pronto",
+      "body": "Antes de ir, lembre-se de que você sempre pode visitar http://aka.ms/windows-tips para saber mais.",
+      "action": "Abrir o site de dicas"
+    }
+  },
+  "run": {
+    "body": "Digite o nome de um programa, pasta, documento ou recurso da Internet e o Windows o abrirá para você.",
+    "open": "Abrir:",
+    "ok": "OK",
+    "cancel": "Cancelar",
+    "browse": "Procurar…",
+    "unknown": "O Windows não pode encontrar \"{{command}}\". Verifique se o nome foi digitado corretamente e tente novamente."
+  },
+  "winver": {
+    "version": "Versão {{shell}}, codinome {{codename}} (compilação do SO {{build}} de dezembro de 2026)",
+    "core": "Baseado no núcleo do {{product}}",
+    "cshell": "Base comum do SO Composable Shell (CShell) versão {{build}}",
+    "mshell": "Morphable Shell (MShell) versão {{build}} revisão {{mshellRevision}}",
+    "about": "O Windows Core OS - The Reborn é um projeto de conceito interativo. Não é um produto da Microsoft nem é endossado pela empresa.",
+    "trademark": "O Windows, sua interface e seus ícones são marcas e propriedade da Microsoft Corporation.",
+    "owner": "Este computador virtual está registrado em nome de:"
+  }
+}

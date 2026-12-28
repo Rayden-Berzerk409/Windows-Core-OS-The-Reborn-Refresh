@@ -21,6 +21,9 @@ import ptBRExperience from './locales/pt-BR/experience.json'
 import esOOBE from './locales/es/oobe.json'
 import enOOBE from './locales/en/oobe.json'
 import ptBROOBE from './locales/pt-BR/oobe.json'
+import esDesktop from './locales/es/desktop.json'
+import enDesktop from './locales/en/desktop.json'
+import ptBRDesktop from './locales/pt-BR/desktop.json'
 
 export const supportedLanguages = [
   'es',
@@ -82,6 +85,7 @@ export const i18nReady = i18n
     shells: esShells,
     experience: esExperience,
     oobe: esOOBE,
+    desktop: esDesktop,
   },
 
   en: {
@@ -91,6 +95,7 @@ export const i18nReady = i18n
     shells: enShells,
     experience: enExperience,
     oobe: enOOBE,
+    desktop: enDesktop,
   },
 
   'pt-BR': {
@@ -100,6 +105,7 @@ export const i18nReady = i18n
     shells: ptBRShells,
     experience: ptBRExperience,
     oobe: ptBROOBE,
+    desktop: ptBRDesktop,
   },
 },
 
@@ -116,6 +122,7 @@ export const i18nReady = i18n
   'shells',
   'experience',
   'oobe',
+  'desktop',
 ],
 
     defaultNS: 'common',

@@ -7,6 +7,8 @@ import { useSystemStore } from './core/state/system.store'
 import { RestartTransition } from './features/lifecycle/RestartTransition'
 import { OOBEExperience } from './features/oobe/OOBEExperience'
 import { useEffect } from 'react'
+import { ShellExperience } from './features/shell/ShellExperience'
+import { isShellPhase } from './core/shell-session/shell-session.policy'
 
 import {
   initializeOOBESessionLifecycle,
@@ -36,5 +38,6 @@ export default function App() {
     />
   )}
     {phase === 'oobe' && <OOBEExperience />}
+    {isShellPhase(phase) && <ShellExperience />}
   </>
 }

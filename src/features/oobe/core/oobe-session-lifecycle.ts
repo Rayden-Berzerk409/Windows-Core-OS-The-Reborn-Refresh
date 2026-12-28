@@ -35,8 +35,28 @@ export function initializeOOBESessionLifecycle():
         state.phase !== 'oobe'
 
       if (leavingOOBE) {
-        resetOOBETransientState()
+        if (state.phase === 'shell-startup' && state.installedShellSession) {
+          const network = useVirtualNetworkStore.getState()
+          const connection = state.installedShellSession.connection
+          const networks = network.networks
+          resetOOBETransientState()
+          if (connection) {
+            useVirtualNetworkStore.setState({
+              networks: [...networks],
+              connection: { ...connection },
+              selectedNetworkId: connection.networkId,
+              status: 'connected',
+              connectionStage: 'connected',
+            })
+          }
+        } else {
+          resetOOBETransientState()
+        }
         return
+      }
+
+      if (previousState.installedShellSession && !state.installedShellSession) {
+        resetOOBETransientState()
       }
 
       const resumingOOBE =

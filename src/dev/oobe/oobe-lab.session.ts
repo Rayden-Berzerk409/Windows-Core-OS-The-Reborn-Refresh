@@ -4,6 +4,7 @@ import {
   resolveOfflineProvisioningPolicy,
   resolveOnlineProvisioningPolicy,
 } from '../../core/provisioning'
+import { useVirtualNetworkStore, createVirtualNetworkCatalog } from '../../core/network'
 import { useSystemStore } from '../../core/state/system.store'
 
 import { resolveNextOOBEScreen } from '../../features/oobe/core/oobe-navigation'
@@ -49,6 +50,8 @@ export function openLaboratoryScreen(
     )
 
   useSystemStore.setState({
+    installedShellSession: null,
+    activeShell: null,
     phase: 'oobe',
     bootSession: null,
     restartMode: null,
@@ -73,7 +76,7 @@ export function openLaboratoryScreen(
             kind: 'microsoft',
             displayName: defaultIdentity.displayName,
             email: accountEmail('microsoft', defaultIdentity.alias),
-            pin: null,
+            pin: target === 'checkpoint' ? '1978' : null,
           },
   })
 
@@ -81,6 +84,27 @@ export function openLaboratoryScreen(
   oobe.resetSession()
   oobe.initializeSession()
   oobe.setOffline(route === 'offline')
+
+  const network = useVirtualNetworkStore.getState()
+  network.resetNetwork()
+  if (route === 'online' && target === 'checkpoint') {
+    const networks = createVirtualNetworkCatalog()
+    const connected = networks.find(item => item.id === 'synertek-fiber-5g')
+    if (connected) {
+      useVirtualNetworkStore.setState({
+        networks,
+        selectedNetworkId: connected.id,
+        connection: {
+          networkId: connected.id,
+          interfaceType: connected.interfaceType,
+          internetAvailable: connected.internetAvailable,
+          connectedAt: Date.now(),
+        },
+        status: 'connected',
+        connectionStage: 'connected',
+      })
+    }
+  }
   oobe.setAccountDraft({ localName: 'Phantom' })
   oobe.setServices({
     backup: target === 'restore-confirm' ? null : 0,

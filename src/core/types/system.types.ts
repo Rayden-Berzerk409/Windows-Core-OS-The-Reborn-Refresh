@@ -24,6 +24,8 @@ export type SystemPhase =
   | 'boot'
   | 'device-preparation'
   | 'oobe'
+  | 'shell-startup'
+  | 'shell-welcome'
   | 'lockscreen'
   | 'signin'
   | 'desktop'
