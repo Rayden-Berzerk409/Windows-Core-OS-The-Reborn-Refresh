@@ -399,6 +399,18 @@
 },
 
 
+  "postOOBE": {
+    "moment": "Un momento…",
+    "hello": "Hola.",
+    "welcome": "Bienvenido a una nueva experiencia Windows.",
+    "preparing": "Esto podría llevar algunos minutos",
+    "power": "Mantén el dispositivo enchufado y encendido.",
+    "almost": "Lo bueno está a punto de llegar.",
+    "congratulations": "¡Felicidades!",
+    "enjoy": "Has terminado. ¡Disfruta!",
+    "warning": "No apagues el equipo"
+  },
+
   "errors": {
     "initialization": "No se pudo inicializar la experiencia de configuración."
   }

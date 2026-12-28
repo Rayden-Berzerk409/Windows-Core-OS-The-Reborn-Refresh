@@ -40,6 +40,7 @@ interface OOBEStore extends OOBESession {
   setServices: (choices: Partial<OOBEServiceChoices>) => void
   next: () => boolean
   back: () => boolean
+  completeSession: () => boolean
   resetSession: () => void
 }
 
@@ -99,7 +100,7 @@ export const useOOBEStore = create<OOBEStore>()(
         return false
       }
 
-      if (get().status === 'active') {
+      if (get().status === 'active' || get().status === 'completed') {
         return true
       }
 
@@ -273,6 +274,19 @@ export const useOOBEStore = create<OOBEStore>()(
         history: state.history.slice(0, -1),
       })
 
+      return true
+    },
+
+    /* Final cinematic handover. Keep the session intact until shell startup. */
+    completeSession: () => {
+      const state = get()
+      if (
+        useSystemStore.getState().phase !== 'oobe' ||
+        state.status !== 'active' ||
+        state.currentScreen !== 'checkpoint'
+      ) return false
+
+      set({ status: 'completed', history: [] })
       return true
     },
 

@@ -1,0 +1,117 @@
+/* Slides 62–69 of the original concept. One --u is a pixel of the
+   1920 × 1080 slide, so the text keeps its proportion on every screen. */
+
+.wcos-post-oobe {
+  --u: min(100vw / 1920, 100vh / 1080);
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #000;
+  color: #fff;
+  font-family: var(--wcos-font-display);
+  cursor: default;
+  user-select: none;
+}
+
+/* ARTWORK */
+
+.wcos-post-oobe-art {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(ellipse at 28% 20%, #103566, transparent 62%), #061326;
+}
+
+.wcos-post-oobe-art video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Its first frame matches the last focus frame; the fade hides any drift. */
+.wcos-post-oobe-art video[data-clip="reveal"] {
+  opacity: 0;
+  transition: opacity 300ms linear;
+}
+
+.wcos-post-oobe[data-stage="reveal"] video[data-clip="reveal"] {
+  opacity: 1;
+}
+
+/* TEXT */
+
+.wcos-post-oobe-copy {
+  position: absolute;
+  top: 48.5%;
+  left: 50%;
+  width: 90%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.wcos-post-oobe-copy p {
+  margin: 0;
+}
+
+.wcos-post-oobe-cue {
+  opacity: 0;
+  font-size: max(20px, 48 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.wcos-post-oobe-warning {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding-top: max(8px, 15 * var(--u));
+  opacity: 0;
+  font-size: max(13px, 24 * var(--u));
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+/* "JUST A MOMENT" */
+
+.wcos-post-oobe-copy[data-cue="moment"] {
+  top: 53.1%;
+}
+
+.wcos-post-oobe-copy[data-cue="moment"] .wcos-post-oobe-cue {
+  font-size: max(17px, 40 * var(--u));
+  font-weight: 350;
+}
+
+/* The Windows 11 ring of the boot screens: glyphs of the local font when it
+   is loaded, the drawn arc otherwise. Both measure --ring across. */
+.wcos-post-oobe-copy .wcos-boot-ring {
+  --ring: max(28px, 62 * var(--u));
+
+  top: auto;
+  bottom: calc(100% + 10 * var(--u));
+  place-content: center;
+  width: var(--ring);
+  height: var(--ring);
+  transform: translateX(-50%);
+}
+
+.wcos-post-oobe-copy .wcos-boot-native-ring {
+  font: normal calc(var(--ring) / 1.28) / 1 WCOSLocalBoot;
+}
+
+.wcos-post-oobe-copy .wcos-boot-ring svg {
+  width: calc(var(--ring) / 0.92);
+  height: calc(var(--ring) / 0.92);
+}
+
+.wcos-oobe-experience[data-stage="post-oobe"],
+.wcos-oobe-experience[data-stage="post-oobe-complete"] {
+  background: #000;
+}

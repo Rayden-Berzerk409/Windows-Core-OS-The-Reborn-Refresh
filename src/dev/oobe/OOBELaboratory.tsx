@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useSystemEnvironment } from '../../core/services/useSystemEnvironment'
 import { useSystemStore } from '../../core/state/system.store'
 
+import { loadLocalBootFont } from '../../features/boot/components/boot-font.service'
 import { OOBEExperience } from '../../features/oobe/OOBEExperience'
 import {
   initializeOOBESessionLifecycle,
@@ -50,7 +51,7 @@ const screenNames: Record<OOBEScreenId, string> = {
   'microsoft-365': 'Microsoft 365',
   'game-pass': 'Xbox Game Pass',
   'final-updates': 'Actualizaciones finales',
-  checkpoint: 'Resumen provisional',
+  checkpoint: 'Cinemática post-OOBE',
 }
 
 export function OOBELaboratory() {
@@ -203,6 +204,24 @@ export function OOBELaboratory() {
                 <option value="en">English</option>
                 <option value="pt-BR">Português</option>
               </select>
+            </label>
+
+            <label title="segoe_slboot.ttf: rueda de carga de Windows 11">
+              Fuente de arranque
+              <input
+                type="file"
+                accept=".ttf"
+                onChange={async event => {
+                  const file = event.target.files?.[0]
+                  if (!file) return
+                  try {
+                    await loadLocalBootFont(file)
+                    open(screen)
+                  } catch {
+                    event.target.value = ''
+                  }
+                }}
+              />
             </label>
           </>
         )}

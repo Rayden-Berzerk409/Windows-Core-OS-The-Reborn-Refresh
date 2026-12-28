@@ -80,8 +80,8 @@ import {
 } from './screens/services/ServiceOfferScreens'
 
 import {
-  SetupCheckpointScreen,
-} from './screens/checkpoint/SetupCheckpointScreen'
+  PostOOBECinematic,
+} from './components/post-oobe/PostOOBECinematic'
 
 import {
   executeVirtualCommand,
@@ -107,6 +107,9 @@ export function OOBEExperience() {
 
   const [stage, setStage] =
     useState<OOBEStage>(() => {
+      if (useOOBEStore.getState().currentScreen === 'checkpoint' &&
+          useOOBEStore.getState().status !== 'idle') return 'interactive'
+
       // The cinematic belongs to the first start only.
       if (useSystemStore.getState().oobeResume === null) {
         return 'cinematic'
@@ -139,6 +142,14 @@ export function OOBEExperience() {
     (state) => state.currentScreen,
   )
 
+  const sessionStatus = useOOBEStore(state => state.status)
+  const atCheckpoint = stage === 'interactive' && currentScreen === 'checkpoint'
+  const completed = atCheckpoint && sessionStatus === 'completed'
+
+  const completePostOOBE = useCallback(() => {
+    useOOBEStore.getState().completeSession()
+  }, [])
+
   const activateCommandPrompt =
     useCallback(() => {
       setCommandPromptOpen(true)
@@ -159,7 +170,7 @@ export function OOBEExperience() {
     useCallback<VirtualCommandExecutor>(
       (result) => {
         return executeVirtualCommand(result, {
-          enabled: stage === 'interactive',
+          enabled: stage === 'interactive' && !atCheckpoint,
 
           isOOBESessionActive: () => {
             const system =
@@ -181,12 +192,12 @@ export function OOBEExperience() {
           },
         })
       },
-      [stage],
+      [stage, atCheckpoint],
     )
 
 
   useOOBEKeyboardShortcuts({
-    enabled: stage === 'interactive',
+    enabled: stage === 'interactive' && !atCheckpoint,
 
     onActivateCommandPrompt:
       activateCommandPrompt,
@@ -334,14 +345,14 @@ export function OOBEExperience() {
         return <GamePassScreen />
 
       case 'checkpoint':
-        return <SetupCheckpointScreen />
+        return null // Rendered outside the screen-transition wrapper.
     }
   }
 
   return (
     <main
       className="wcos-oobe-experience"
-      data-stage={stage}
+      data-stage={completed ? 'post-oobe-complete' : atCheckpoint ? 'post-oobe' : stage}
     >
       {stage === 'cinematic' ? (
         <FirstExperienceCinematic
@@ -361,6 +372,8 @@ export function OOBEExperience() {
         >
           <h1>{t('errors.initialization')}</h1>
         </OOBELayout>
+      ) : completed ? null : atCheckpoint ? (
+        <PostOOBECinematic onComplete={completePostOOBE} />
       ) : (
         <OOBEScreenTransition
           screen={currentScreen}
@@ -368,7 +381,7 @@ export function OOBEExperience() {
         />
       )}
 
-      {stage === 'interactive' &&
+      {stage === 'interactive' && !atCheckpoint &&
         commandPromptOpen && (
           
           <OOBECommandPromptHost

@@ -400,6 +400,18 @@
 },
 
 
+  "postOOBE": {
+    "moment": "Just a moment…",
+    "hello": "Hello.",
+    "welcome": "Welcome to a new Windows experience.",
+    "preparing": "This might take a few minutes",
+    "power": "Keep your device plugged in and turned on.",
+    "almost": "Good things are on the way.",
+    "congratulations": "Congratulations!",
+    "enjoy": "You’re all set. Enjoy!",
+    "warning": "Don’t turn off your device"
+  },
+
   "errors": {
     "initialization": "The setup experience could not be initialized."
   }
