@@ -45,6 +45,7 @@ const screenOrder: readonly OOBEScreenId[] = [
   'pin-intro',
   'pin-setup',
   'privacy',
+  'optional-steps',
   'restore-welcome',
   'restore-device',
   'restore-confirm',

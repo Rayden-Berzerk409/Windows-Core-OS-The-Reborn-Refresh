@@ -6,6 +6,8 @@ import { canManage, type Swap } from '../../core/mshell/mshell.policy'
 import { useVirtualNetworkStore } from '../../core/network'
 import { useSystemEnvironment } from '../../core/services/useSystemEnvironment'
 import { useSystemStore } from '../../core/state/system.store'
+import { ArubaExperience } from '../aruba/ArubaExperience'
+import { useArubaStore } from '../aruba/core/aruba.store'
 import { useDesktopStore } from '../shell/core/desktop.store'
 import { ShellExperience } from '../shell/ShellExperience'
 import { useMShellUI } from './mshell.ui'
@@ -30,19 +32,25 @@ export function MShellHost() {
   const online = useVirtualNetworkStore(state => !!state.connection?.internetAvailable)
   const readyKey = useSystemStore(state => Object.entries(state.shells)
     .filter(([, status]) => status === 'active' || status === 'ready').map(([id]) => id).join(','))
-  const theme = useDesktopStore(state => state.theme)
-  const covered = useDesktopStore(state => !!state.leaving || state.asleep || !!state.confirming)
+  const x10 = shell === 'windows-10x'
+  const aruba = shell === 'aruba'
+  const x10Theme = useDesktopStore(state => state.theme)
+  const x10Covered = useDesktopStore(state => !!state.leaving || state.asleep || !!state.confirming)
+  const arubaTheme = useArubaStore(state => state.theme)
+  const arubaCovered = useArubaStore(state => state.ending !== null)
+  const arubaInUse = useArubaStore(state => state.active || state.guest !== null)
+  const theme = aruba ? arubaTheme : x10Theme
+  const covered = aruba ? arubaCovered : x10Covered
   const { view: requested, target } = useMShellUI()
   const { reducedMotion } = useSystemEnvironment()
   const opener = useRef<HTMLElement | null>(null)
 
   const allowed = canManage(phase) && !covered
   const view = allowed ? requested : null
-  const x10 = shell === 'windows-10x'
   const locked = phase === 'lockscreen' || phase === 'signin'
   const switching = phase === 'shell-transition'
-  // The task view belongs to the Windows 10X desktop; the rest covers it.
-  const own = x10 && phase === 'desktop' && view === 'overview'
+  // The desktops with their own task view; the rest is covered by the panel.
+  const own = (x10 || aruba) && phase === 'desktop' && view === 'overview'
 
   /* The screen of the change dissolves over the shell it has uncovered. */
   const [last, setLast] = useState<Swap | null>(null)
@@ -108,7 +116,10 @@ export function MShellHost() {
       <div className="mshell-retained" hidden={!x10 || switching} inert={blocked || !x10 || switching}>
         <ShellExperience suspended={!x10 || switching} />
       </div>
-      {shell && !x10 && !switching && <div inert={blocked}><StandbyWorkspace shell={shell} /></div>}
+      {(aruba || arubaInUse) && <div className="mshell-retained" hidden={!aruba || switching} inert={blocked || !aruba || switching}>
+        <ArubaExperience suspended={!aruba || switching} />
+      </div>}
+      {shell && !x10 && !aruba && !switching && <div inert={blocked}><StandbyWorkspace shell={shell} /></div>}
       {view === 'overview' && !own && <div className="mshell-panel" role="dialog" aria-modal="true" aria-label={t('mshell.title')}
         onClick={() => useMShellUI.getState().close()}>
         {locked && <p><LockClosed20Regular />{t('mshell.locked')}</p>}

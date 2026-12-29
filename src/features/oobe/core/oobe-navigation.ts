@@ -1,4 +1,4 @@
-import type { OOBEScreenId } from './oobe.types'
+import type { OOBEScreenId, OptionalStepId } from './oobe.types'
 
 /* ========================================
    WCOS OOBE Navigation Controller
@@ -10,11 +10,38 @@ export interface OOBENavigationContext {
   /* Organizations skip the personal services. */
   readonly work?: boolean
   readonly newDevice?: boolean
+  /* The chosen ones, where the personal steps are optional. */
+  readonly optionalSteps?: readonly OptionalStepId[] | null
+}
+
+const optionalScreens: Partial<Record<OOBEScreenId, OptionalStepId>> = {
+  'restore-welcome': 'restore',
+  'restore-device': 'restore',
+  'restore-confirm': 'restore',
+  personalization: 'personalization',
+  'phone-link': 'phone-link',
+  'edge-data': 'edge-data',
+  'game-pass': 'game-pass',
 }
 
 export function resolveNextOOBEScreen(
   currentScreen: OOBEScreenId,
-  { offline, work, newDevice }: OOBENavigationContext,
+  context: OOBENavigationContext,
+): OOBEScreenId | null {
+  let next = resolveStep(currentScreen, context)
+
+  while (next && context.optionalSteps) {
+    const step = optionalScreens[next]
+    if (!step || context.optionalSteps.includes(step)) break
+    next = resolveStep(next, context)
+  }
+
+  return next
+}
+
+function resolveStep(
+  currentScreen: OOBEScreenId,
+  { offline, work, newDevice, optionalSteps }: OOBENavigationContext,
 ): OOBEScreenId | null {
   switch (currentScreen) {
     case 'region':
@@ -52,7 +79,11 @@ export function resolveNextOOBEScreen(
 
     case 'privacy':
       if (offline) return 'checkpoint'
-      return work ? 'final-updates' : 'restore-welcome'
+      if (work) return 'final-updates'
+      return optionalSteps ? 'optional-steps' : 'restore-welcome'
+
+    case 'optional-steps':
+      return 'restore-welcome'
 
     case 'restore-welcome':
       return 'restore-device'

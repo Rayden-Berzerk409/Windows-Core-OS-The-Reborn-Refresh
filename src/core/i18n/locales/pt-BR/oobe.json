@@ -255,6 +255,33 @@
       }
     }
   },
+  "optionalSteps": {
+    "title": "Quer adicionar mais alguma coisa?",
+    "description": "O Aruba foi feito para compartilhar, por isso estas etapas de um computador pessoal são opcionais. Marque as que você quer configurar agora.",
+    "none": "Continuar sem adicionar",
+    "items": {
+      "restore": {
+        "title": "Restaurar um backup",
+        "description": "Traga aplicativos e configurações de outro PC"
+      },
+      "personalization": {
+        "title": "Personalizar sugestões",
+        "description": "Conte para que você vai usar o dispositivo"
+      },
+      "phone-link": {
+        "title": "Vincular um celular",
+        "description": "Fotos, mensagens e chamadas na tela"
+      },
+      "edge-data": {
+        "title": "Dados do Microsoft Edge",
+        "description": "Favoritos e histórico de outro navegador"
+      },
+      "game-pass": {
+        "title": "Xbox Game Pass",
+        "description": "Jogos para PC na tela grande"
+      }
+    }
+  },
   "phoneLink": {
     "title": "Use seu telefone Android™ no seu PC",
     "description": "Aproveite seus aplicativos favoritos, responda a mensagens, faça chamadas, veja fotos e muito mais! Ao continuar, você vinculará seu telefone à sua conta Microsoft. Isso facilita o acesso ao telefone enquanto você usa outros produtos e serviços da Microsoft.",

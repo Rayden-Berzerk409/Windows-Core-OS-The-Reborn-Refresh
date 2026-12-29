@@ -17,6 +17,7 @@ import type {
   OOBEConfiguration,
   OOBEServiceChoices,
   OOBESession,
+  OptionalStepId,
 } from './oobe.types'
 
 import {
@@ -38,6 +39,7 @@ interface OOBEStore extends OOBESession {
   setOffline: (offline: boolean) => void
   setAccountDraft: (draft: Partial<OOBEAccountDraft>) => void
   setServices: (choices: Partial<OOBEServiceChoices>) => void
+  setOptionalSteps: (steps: readonly OptionalStepId[]) => void
   next: () => boolean
   back: () => boolean
   completeSession: () => boolean
@@ -64,6 +66,9 @@ function createInitialSession(): OOBESession {
   return {
     status: 'idle',
     offline: false,
+    // An interactive board only offers the steps of a personal computer.
+    optionalSteps: useSystemStore.getState().setupEdition
+      .installationTarget === 'aruba' ? [] : null,
     currentScreen: 'region',
     history: [],
     configuration: createConfiguration(),
@@ -219,6 +224,9 @@ export const useOOBEStore = create<OOBEStore>()(
         services: { ...state.services, ...choices },
       })),
 
+    setOptionalSteps: (steps) =>
+      set((state) => state.optionalSteps ? { optionalSteps: steps } : state),
+
     /* NAVIGATION */
 
     next: () => {
@@ -234,6 +242,7 @@ export const useOOBEStore = create<OOBEStore>()(
           offline: state.offline,
           work: state.account.kind === 'work',
           newDevice: state.services.backup === null,
+          optionalSteps: state.optionalSteps,
         },
       )
 

@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next'
 import { useSystemStore } from '../../../core/state/system.store'
 
 import { setupAssets } from '../../../assets/setup.assets'
+import arubaBackdrop from '../../../assets/shells/aruba/wallpapers/wave-blurred.webp'
 
 import { useOOBETransition } from '../core/oobe-transition'
 
@@ -42,8 +43,13 @@ export function OOBELayout({
     (state) => state.preferences.graphicsQuality,
   )
 
-  const wallpaper =
-    setupAssets.wallpapers[quality]
+  const shell = useSystemStore(
+    (state) => state.setupEdition.installationTarget,
+  )
+
+  const wallpaper = shell === 'aruba'
+    ? arubaBackdrop
+    : setupAssets.wallpapers[quality]
 
   const layoutStyle = {
     '--oobe-wallpaper': `url("${wallpaper}")`,

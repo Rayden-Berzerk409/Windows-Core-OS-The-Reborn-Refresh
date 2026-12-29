@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   Add16Regular, ArrowClockwise20Regular, ArrowLeft20Regular, ArrowRight20Regular,
@@ -46,11 +46,23 @@ function hostOf(address: string): string {
 const embeddable = (address: string) => /^https:\/\/([a-z-]+\.)?(m\.)?wikipedia\.org(\/|$)/i.test(address)
 
 export function EdgeApp({ window: win }: { window: ShellWindow }) {
+  const { close, open } = useDesktopStore.getState()
+  return <EdgeBrowser address={win.param} onClose={() => close(win.id)} onNetwork={() => open('settings', 'network')}
+    frame={(tabs, page) => <><TitleBar window={win}>{tabs}</TitleBar>{page}</>} />
+}
+
+/* The browser without its window: each shell gives it a frame. */
+export function EdgeBrowser({ address: first, wallpaper = shellAssets.wallpaper, onClose, onNetwork, frame }: {
+  address?: string | null
+  wallpaper?: string
+  onClose: () => void
+  onNetwork: () => void
+  frame: (tabs: ReactNode, page: ReactNode) => ReactNode
+}) {
   const { t } = useTranslation('desktop')
   const language = useSystemStore(state => state.preferences.displayLanguage.slice(0, 2))
   const { connection } = useShellNetwork()
-  const { close, open } = useDesktopStore.getState()
-  const [list, setList] = useState<readonly Tab[]>(() => [createTab(win.param ? resolve(win.param) : NEW_TAB)])
+  const [list, setList] = useState<readonly Tab[]>(() => [createTab(first ? resolve(first) : NEW_TAB)])
   const [current, setCurrent] = useState(() => list[0].id)
   const [draft, setDraft] = useState<string | null>(null)
   const [saved, setSaved] = useState<readonly string[]>([])
@@ -91,7 +103,7 @@ export function EdgeApp({ window: win }: { window: ShellWindow }) {
   }
 
   function remove(id: number) {
-    if (list.length === 1) return close(win.id)
+    if (list.length === 1) return onClose()
     const index = list.findIndex(item => item.id === id)
     const rest = list.filter(item => item.id !== id)
     setList(rest)
@@ -106,8 +118,8 @@ export function EdgeApp({ window: win }: { window: ShellWindow }) {
     if (address === WALLPAPER) return <div className="x10-edge-image"><img src={shellAssets.wallpaper} alt={t('files.wallpaper')} /></div>
     if (!connection) return <div className="x10-edge-message">
       <h2>{t('edge.offline')}</h2><p>{t('edge.offlineBody')}</p>
-      <button type="button" onClick={() => open('settings', 'network')}>{t('edge.offlineAction')}</button></div>
-    if (address === NEW_TAB) return <div className="x10-edge-home" style={{ backgroundImage: `url("${shellAssets.wallpaper}")` }}>
+      <button type="button" onClick={onNetwork}>{t('edge.offlineAction')}</button></div>
+    if (address === NEW_TAB) return <div className="x10-edge-home" style={{ backgroundImage: `url("${wallpaper}")` }}>
       <form onSubmit={event => {
         event.preventDefault()
         visit(String(new FormData(event.currentTarget).get('q') ?? ''))
@@ -134,8 +146,7 @@ export function EdgeApp({ window: win }: { window: ShellWindow }) {
       {/^https?:/i.test(address) && external(address, t('edge.external'))}</div>
   }
 
-  return <>
-    <TitleBar window={win}>
+  return frame(
       <div className="x10-tabs" role="tablist">
         {list.map(item => {
           const value = item.history[item.position]
@@ -147,8 +158,7 @@ export function EdgeApp({ window: win }: { window: ShellWindow }) {
           </div>
         })}
         <button type="button" aria-label={t('edge.newTab')} title={t('edge.newTab')} onClick={add}><Add16Regular /></button>
-      </div>
-    </TitleBar>
+      </div>,
     <div className="x10-edge">
       <form className="x10-edge-bar" onSubmit={event => { event.preventDefault(); if (draft !== null) visit(draft) }}>
         <button type="button" aria-label={t('window.back')} disabled={!tab.position}
@@ -174,6 +184,6 @@ export function EdgeApp({ window: win }: { window: ShellWindow }) {
         {saved.map(item => <button key={item} type="button" onClick={() => visit(item)}><Star20Filled />{title(item)}</button>)}
       </div>}
       <div className="x10-edge-page">{page()}</div>
-    </div>
-  </>
+    </div>,
+  )
 }

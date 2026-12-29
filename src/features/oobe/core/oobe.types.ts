@@ -35,6 +35,7 @@ export type OOBEScreenId =
   | 'local-account'
   | 'local-password'
   | 'privacy'
+  | 'optional-steps'
   | 'restore-welcome'
   | 'restore-device'
   | 'restore-confirm'
@@ -90,7 +91,20 @@ export interface OOBEServiceChoices {
   readonly edgeImport: boolean
 }
 
+/* Steps of a personal computer. Other shells only offer them. */
+export const optionalStepIds = [
+  'restore',
+  'personalization',
+  'phone-link',
+  'edge-data',
+  'game-pass',
+] as const
+
+export type OptionalStepId = typeof optionalStepIds[number]
+
 export interface OOBESession {
+  /* Null walks through every step, as Windows 10X does. */
+  optionalSteps: readonly OptionalStepId[] | null
   /* The visitor continued without internet. BypassNRO only
      makes that choice available. */
   offline: boolean

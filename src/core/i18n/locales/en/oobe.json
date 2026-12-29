@@ -255,6 +255,33 @@
       }
     }
   },
+  "optionalSteps": {
+    "title": "Want to add anything else?",
+    "description": "Aruba is made for sharing, so these steps of a personal computer are optional. Check the ones you want to set up now.",
+    "none": "Continue without adding",
+    "items": {
+      "restore": {
+        "title": "Restore a backup",
+        "description": "Bring apps and settings from another PC"
+      },
+      "personalization": {
+        "title": "Personalize suggestions",
+        "description": "Tell us how you'll use the device"
+      },
+      "phone-link": {
+        "title": "Link a phone",
+        "description": "Photos, messages, and calls on the screen"
+      },
+      "edge-data": {
+        "title": "Microsoft Edge data",
+        "description": "Favorites and history from another browser"
+      },
+      "game-pass": {
+        "title": "Xbox Game Pass",
+        "description": "PC games on the big screen"
+      }
+    }
+  },
   "phoneLink": {
     "title": "Use your Android™ phone from your PC",
     "description": "Enjoy your favorite apps, reply to messages, make calls, view photos and more! By continuing, you'll link your phone to your Microsoft account. This gives you easier access to your phone while using other Microsoft products and services.",

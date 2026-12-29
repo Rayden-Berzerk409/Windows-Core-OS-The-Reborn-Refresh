@@ -1,0 +1,378 @@
+{
+  "startup": "Preparando a sala",
+  "room": {
+    "id": "ID da sala: 248 163 907"
+  },
+  "apps": {
+    "teams": "Microsoft Teams",
+    "whiteboard": "Quadro de Comunicações",
+    "connect": "Conectar",
+    "edge": "Microsoft Edge",
+    "powerpoint": "PowerPoint",
+    "word": "Word",
+    "excel": "Excel",
+    "powerbi": "Power BI",
+    "store": "Microsoft Store",
+    "settings": "Configurações"
+  },
+  "meetings": {
+    "daily": "Acompanhamento da equipe",
+    "design": "Revisão de design",
+    "quarter": "Plano do próximo trimestre"
+  },
+  "meet": {
+    "join": "Entrar"
+  },
+  "welcome": {
+    "label": "Boas-vindas",
+    "starts_one": "Começa em 1 minuto",
+    "starts_other": "Começa em {{count}} minutos",
+    "starts_many": "Começa em {{count}} minutos",
+    "meet": "Reunir",
+    "board": "Quadro",
+    "connect": "Conectar",
+    "signIn": "Entre para ver suas reuniões e arquivos",
+    "resume": "Há uma sessão aberta de {{name}}. Entre para continuar",
+    "companion": "Desenhe sem conta. O restante pede para entrar."
+  },
+  "help": {
+    "title": "Ajuda",
+    "board": "Toque em Quadro para começar a desenhar, sem conta.",
+    "account": "Entre para usar seus aplicativos e arquivos.",
+    "end": "Ao terminar, toque em Encerrar sessão: o que você fez na sala é apagado."
+  },
+  "signin": {
+    "local": "Conta local",
+    "reason": "Entre para abrir {{app}}",
+    "erase": "Apagar"
+  },
+  "guest": {
+    "title": "Quadro de convidado",
+    "body": "Será apagado ao encerrar",
+    "signIn": "Entrar para salvar",
+    "erase": "Encerrar e apagar o quadro?",
+    "eraseBody": "Para mantê-lo, baixe ou entre na sua conta.",
+    "eraseYes": "Encerrar e apagar"
+  },
+  "session": {
+    "hello": "Olá, {{name}}",
+    "preparing": "Estamos preparando sua sessão"
+  },
+  "cleaning": {
+    "title": "Deixando a sala como estava",
+    "done": "A sala está pronta para a próxima pessoa",
+    "apps": "Fechar os aplicativos",
+    "documents": "Apagar os documentos da sessão",
+    "traces": "Apagar a navegação e os chats",
+    "account": "Sua conta continua no dispositivo e o que está no OneDrive não é alterado."
+  },
+  "desktop": {
+    "hint": "Abra aplicativos em Iniciar ou toque em Encerrar sessão ao terminar"
+  },
+  "start": {
+    "label": "Iniciar",
+    "home": "Iniciar",
+    "all": "Todos os aplicativos",
+    "mine": "Minhas reuniões e arquivos",
+    "next": "Próxima reunião",
+    "recent": "Recentes",
+    "nothing": "Ainda não há nada aqui"
+  },
+  "mine": {
+    "meetings": "Reuniões de hoje",
+    "files": "Arquivos",
+    "empty": "O que você criar e salvar no OneDrive aparecerá aqui.",
+    "emptyLocal": "O que você criar nesta sessão aparecerá aqui."
+  },
+  "window": {
+    "full": "Tela cheia",
+    "split": "Colocar ao lado de outro aplicativo",
+    "choose": "Escolha o outro aplicativo",
+    "cancelSplit": "Cancelar",
+    "divider": "Ajustar o espaço de cada aplicativo"
+  },
+  "end": {
+    "action": "Encerrar sessão",
+    "title": "Encerrar a sessão?",
+    "body": "Os aplicativos serão fechados e o que foi feito nesta sala será apagado.",
+    "seconds_one": "Resta 1 segundo",
+    "seconds_other": "Restam {{count}} segundos",
+    "seconds_many": "Restam {{count}} segundos",
+    "unsaved_one": "1 arquivo não salvo",
+    "unsaved_other": "{{count}} arquivos não salvos",
+    "unsaved_many": "{{count}} arquivos não salvos",
+    "unsavedLocal_one": "1 arquivo desta sessão será apagado",
+    "unsavedLocal_other": "{{count}} arquivos desta sessão serão apagados",
+    "unsavedLocal_many": "{{count}} arquivos desta sessão serão apagados",
+    "saved": "Tudo está salvo no OneDrive",
+    "yes": "Sim, encerrar",
+    "cancel": "Cancelar"
+  },
+  "files": {
+    "now": "Agora mesmo",
+    "session": "Somente nesta sessão",
+    "cloud": "No OneDrive",
+    "save": "Salvar no OneDrive",
+    "all": "Ver todos",
+    "name": "Nome",
+    "new": "Novo",
+    "blank": "Em branco",
+    "note": "O que você não salvar no OneDrive será apagado ao encerrar a sessão.",
+    "localBody": "Com uma conta local, os arquivos são apagados ao encerrar a sessão.",
+    "offlineBody": "Conecte-se à Internet para salvar no OneDrive."
+  },
+  "panel": {
+    "quick": "Configurações rápidas",
+    "volume": "Volume",
+    "quiet": "Não incomodar",
+    "dark": "Modo escuro",
+    "restartBody": "Reiniciar também encerra a sessão e apaga o que não foi salvo.",
+    "shutdownBody": "Desligar também encerra a sessão e apaga o que não foi salvo.",
+    "notifications": "Notificações",
+    "saved": "Salvo no OneDrive",
+    "empty": "Nenhuma notificação nova",
+    "calendar": "Calendário",
+    "previous": "Mês anterior",
+    "next": "Próximo mês"
+  },
+  "board": {
+    "untitled": "Quadro sem título",
+    "new": "Novo quadro",
+    "toolbar": "Ferramentas de desenho",
+    "hint": "Desenhe com o dedo, a caneta ou o mouse",
+    "tools": {
+      "move": "Selecionar e mover",
+      "pen": "Caneta",
+      "highlighter": "Marca-texto",
+      "eraser": "Borracha",
+      "note": "Nota adesiva",
+      "text": "Texto",
+      "rect": "Retângulo",
+      "ellipse": "Elipse",
+      "arrow": "Seta"
+    },
+    "note": "Escreva uma nota",
+    "text": "Escreva aqui",
+    "colors": {
+      "yellow": "Amarelo",
+      "aqua": "Água-marinha",
+      "pink": "Rosa",
+      "green": "Verde",
+      "violet": "Violeta"
+    },
+    "deleteNote": "Excluir",
+    "ink": "Cor {{number}}",
+    "size": "Espessura {{number}}",
+    "template": {
+      "label": "Modelo de retrospectiva",
+      "good": "O que funcionou",
+      "improve": "O que melhorar",
+      "actions": "Ações"
+    },
+    "undo": "Desfazer",
+    "redo": "Refazer",
+    "clear": "Limpar tudo",
+    "background": "Mudar o fundo",
+    "export": "Baixar como imagem",
+    "zoomIn": "Ampliar",
+    "zoomOut": "Reduzir",
+    "zoomReset": "Voltar ao início"
+  },
+  "connect": {
+    "title": "Projete em {{room}}",
+    "body": "Mostre a tela do seu notebook ou celular nesta sala.",
+    "step1": "No seu dispositivo, abra Transmitir (Windows + K).",
+    "step2": "Escolha “{{room}}” na lista.",
+    "step3": "Sua tela aparecerá aqui.",
+    "try": "Testar com uma janela real",
+    "privacy": "Esta sala é virtual. Seu navegador perguntará o que mostrar e a imagem não sai do seu computador.",
+    "failed": "Nenhuma janela foi escolhida.",
+    "stop": "Parar de projetar"
+  },
+  "teams": {
+    "simulated": "Reunião simulada: não usa sua câmera nem seu microfone",
+    "waiting": "Aguardando os outros entrarem…",
+    "lines": {
+      "0": "Vamos começar pelo que ficou pendente da semana passada?",
+      "1": "Vou anotar no quadro para todos verem.",
+      "2": "Acho ótimo. Eu cuido da primeira parte.",
+      "3": "Perfeito, revisamos amanhã no mesmo horário."
+    },
+    "mic": "Microfone",
+    "camera": "Câmera",
+    "hand": "Levantar a mão",
+    "captions": "Legendas",
+    "leave": "Sair",
+    "calendar": "Calendário",
+    "chat": "Chat",
+    "calls": "Chamadas",
+    "today": "Hoje",
+    "now": "Reunir agora",
+    "instant": "Reunião com {{name}}",
+    "joinId": "Entrar com um ID de reunião",
+    "byId": "Reunião {{id}}",
+    "first": {
+      "0": "Oi! Você já está na sala?",
+      "1": "Deixei os números no relatório.",
+      "2": "Estou levando a nova proposta de design.",
+      "3": "Vamos usar o quadro hoje?"
+    },
+    "reply": "Perfeito! Vemos isso na reunião.",
+    "typing": "{{name}} está digitando…",
+    "write": "Digite uma mensagem",
+    "send": "Enviar",
+    "available": "Disponível",
+    "call": "Ligar"
+  },
+  "word": {
+    "untitled": "Documento sem título",
+    "format": "Formatação",
+    "style": "Estilo",
+    "styles": {
+      "h1": "Título 1",
+      "h2": "Título 2",
+      "p": "Normal"
+    },
+    "undo": "Desfazer",
+    "redo": "Refazer",
+    "bold": "Negrito",
+    "italic": "Itálico",
+    "underline": "Sublinhado",
+    "insertUnorderedList": "Marcadores",
+    "insertOrderedList": "Numeração",
+    "placeholder": "Comece a escrever",
+    "words_one": "1 palavra",
+    "words_other": "{{count}} palavras",
+    "words_many": "{{count}} palavras",
+    "minutes": "Ata de reunião",
+    "attendees": "Participantes",
+    "agreements": "Decisões",
+    "agreement1": "Compartilhar a proposta com a equipe",
+    "agreement2": "Reservar a sala para a próxima semana",
+    "nextSteps": "Próximos passos"
+  },
+  "excel": {
+    "untitled": "Pasta de trabalho sem título",
+    "formula": "Barra de fórmulas",
+    "hint": "Digite um valor ou uma fórmula, como =SOMA(B2:B5)",
+    "budget": "Orçamento de evento",
+    "concept": "Item",
+    "planned": "Previsto",
+    "real": "Real",
+    "difference": "Diferença",
+    "total": "Total",
+    "rows": {
+      "venue": "Local",
+      "catering": "Alimentação",
+      "material": "Material",
+      "transport": "Transporte"
+    }
+  },
+  "slides": {
+    "untitled": "Apresentação sem título",
+    "tools": "Slides",
+    "new": "Novo slide",
+    "layout": "Layout",
+    "layouts": {
+      "title": "Título",
+      "content": "Título e conteúdo",
+      "columns": "Duas colunas"
+    },
+    "theme": "Tema {{number}}",
+    "delete": "Excluir slide",
+    "present": "Apresentar",
+    "number": "Slide {{number}}",
+    "title": "Adicione um título",
+    "body": "Adicione texto",
+    "second": "Adicione texto",
+    "end": "Fim da apresentação. Toque para sair.",
+    "idea": {
+      "name": "Apresentar uma ideia",
+      "title": "Uma ideia para a equipe",
+      "subtitle": "O que queremos mudar e como começar",
+      "problem": "O ponto de partida",
+      "problemBody": "As reuniões se alongam\nAs decisões não ficam registradas\nCada um trabalha na sua tela",
+      "plan": "O plano",
+      "now": "Agora\nUm quadro compartilhado\nAtas de uma página",
+      "later": "Depois\nSalas conectadas\nMenos reuniões"
+    }
+  },
+  "bi": {
+    "title": "Uso das salas",
+    "simulated": "Dados simulados",
+    "room": "Sala",
+    "all": "Todas",
+    "rooms": {
+      "horizon": "Horizonte",
+      "reef": "Recife",
+      "cove": "Enseada"
+    },
+    "period": "Período",
+    "weeks_other": "Últimas {{count}} semanas",
+    "weeks_many": "Últimas {{count}} semanas",
+    "weeks_one": "Última semana",
+    "charts": "Ver gráficos",
+    "table": "Ver tabela",
+    "kpi": {
+      "meetings": "Reuniões",
+      "hours": "Horas de uso",
+      "occupancy": "Ocupação",
+      "people": "Pessoas por reunião"
+    },
+    "versus": "{{value}} em relação ao período anterior",
+    "perWeek": "Horas de uso por semana",
+    "perDay": "Horas de uso por dia",
+    "week": "Semana",
+    "day": "Dia",
+    "short": "S{{number}}",
+    "weekNumber": "Semana {{number}}",
+    "hoursValue": "{{value}} h"
+  },
+  "store": {
+    "demo": "Demonstração",
+    "title": "Aplicativos para se reunir",
+    "body": "Veja como os aplicativos seriam adicionados à sala.",
+    "room": "Para a sua sala",
+    "get": "Obter",
+    "installing": "Instalando…",
+    "installed": "Instalado",
+    "note": "É uma demonstração: nada é baixado e tudo é redefinido ao encerrar a sessão.",
+    "items": {
+      "onenote": "Anotações da equipe",
+      "calculator": "Contas rápidas",
+      "clock": "Temporizadores para reuniões",
+      "camera": "Fotos da sala",
+      "photos": "Imagens na tela grande",
+      "maps": "Rotas e lugares",
+      "weather": "O clima da semana",
+      "notes": "Lembretes curtos"
+    }
+  },
+  "settings": {
+    "session": "Sessão",
+    "appearance": "Aparência",
+    "about": "Sobre",
+    "autoEnd": "Encerrar se ninguém usar a sala",
+    "autoEndBody": "A tela avisa por um minuto antes de encerrar. Não acontece durante reuniões ou apresentações.",
+    "minutes_one": "1 minuto",
+    "minutes_other": "{{count}} minutos",
+    "minutes_many": "{{count}} minutos",
+    "never": "Nunca",
+    "deleted": "É apagado ao encerrar",
+    "deletedBody": "Quadros, documentos, guias, chats e aplicativos abertos na sala.",
+    "kept": "É mantido",
+    "keptBody": "A conta conectada ao dispositivo e o que está salvo no OneDrive dela.",
+    "endBody": "Deixe a sala pronta para a próxima pessoa",
+    "darkBody": "Para Iniciar, os painéis e os aplicativos",
+    "room": "Nome da sala",
+    "build": "Compilação",
+    "account": "Conta",
+    "wallpaper": "Fundo da sala",
+    "wallpapers": {
+      "wave": "Onda",
+      "reef": "Recife",
+      "fold": "Dobras",
+      "paper": "Papel"
+    }
+  }
+}

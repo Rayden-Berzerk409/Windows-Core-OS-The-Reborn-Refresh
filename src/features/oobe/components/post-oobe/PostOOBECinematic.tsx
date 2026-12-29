@@ -4,8 +4,7 @@ import { useSystemEnvironment } from '../../../../core/services/useSystemEnviron
 import { useSystemStore } from '../../../../core/state/system.store'
 import { WindowsLoadingRing } from '../../../boot/components/WindowsLoadingRing'
 
-import focusSource from '../../../../assets/oobe/post-oobe/WCOS_Morphogenesis_Focus_Loop_1080p30.mp4'
-import revealSource from '../../../../assets/oobe/post-oobe/WCOS_Morphogenesis_Reveal_Handover_1080p30.mp4'
+import { getOOBECinematics } from '../../../../assets/oobe/oobe-cinematics'
 import {
   getPostOOBETimeline,
   resolvePostOOBEFrame,
@@ -30,6 +29,8 @@ export function PostOOBECinematic({
 }) {
   const { t } = useTranslation('oobe')
   const mode = useSystemStore(state => state.preferences.experienceMode)
+  const shell = useSystemStore(state => state.setupEdition.installationTarget)
+  const { focus: focusSource, reveal: revealSource } = getOOBECinematics(shell)
   const { reducedMotion } = useSystemEnvironment()
   const artRef = useRef<HTMLDivElement>(null)
   const cueRef = useRef<HTMLDivElement>(null)
@@ -133,6 +134,7 @@ export function PostOOBECinematic({
     <section
       className="wcos-post-oobe"
       data-stage={view.stage}
+      data-shell={shell}
       data-reduced-motion={reducedMotion}
     >
       <div ref={artRef} className="wcos-post-oobe-art" aria-hidden="true">

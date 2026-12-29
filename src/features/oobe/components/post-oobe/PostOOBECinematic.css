@@ -24,6 +24,11 @@
   background: radial-gradient(ellipse at 28% 20%, #103566, transparent 62%), #061326;
 }
 
+/* Without video, the colours of each shell. */
+.wcos-post-oobe[data-shell="aruba"] .wcos-post-oobe-art {
+  background: radial-gradient(ellipse at 28% 20%, #0f5a59, transparent 62%), #04131a;
+}
+
 .wcos-post-oobe-art video {
   position: absolute;
   inset: 0;

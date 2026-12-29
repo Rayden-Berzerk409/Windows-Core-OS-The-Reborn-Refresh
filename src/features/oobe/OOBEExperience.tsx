@@ -70,6 +70,7 @@ import {
   RestoreWelcomeScreen,
 } from './screens/services/RestoreScreens'
 
+import { OptionalStepsScreen } from './screens/services/OptionalStepsScreen'
 import { PersonalizationScreen } from './screens/services/PersonalizationScreen'
 import { PhoneLinkScreen } from './screens/services/PhoneLinkScreen'
 
@@ -317,6 +318,9 @@ export function OOBEExperience() {
 
       case 'privacy':
         return <PrivacyScreen />
+
+      case 'optional-steps':
+        return <OptionalStepsScreen />
 
       case 'restore-welcome':
         return <RestoreWelcomeScreen />

@@ -8,8 +8,9 @@ import { useVirtualNetworkStore, createVirtualNetworkCatalog } from '../../core/
 import { useSystemStore } from '../../core/state/system.store'
 
 import { resolveNextOOBEScreen } from '../../features/oobe/core/oobe-navigation'
+import type { ShellId } from '../../core/types/system.types'
 import { useOOBEStore } from '../../features/oobe/core/oobe.store'
-import type { OOBEScreenId } from '../../features/oobe/core/oobe.types'
+import { optionalStepIds, type OOBEScreenId } from '../../features/oobe/core/oobe.types'
 
 /* ========================================
    WCOS OOBE Development Laboratory
@@ -20,6 +21,7 @@ export type LaboratoryRoute = 'online' | 'offline'
 
 export function laboratoryScreens(
   route: LaboratoryRoute,
+  shell: ShellId = 'windows-10x',
 ): OOBEScreenId[] {
   const screens: OOBEScreenId[] = []
   let screen: OOBEScreenId | null = 'region'
@@ -29,6 +31,7 @@ export function laboratoryScreens(
     screen = resolveNextOOBEScreen(screen, {
       offline: route === 'offline',
       newDevice: true,
+      optionalSteps: shell === 'aruba' ? optionalStepIds : null,
     })
   }
 
@@ -38,11 +41,12 @@ export function laboratoryScreens(
 export function openLaboratoryScreen(
   target: OOBEScreenId,
   route: LaboratoryRoute,
+  shell: ShellId = 'windows-10x',
 ): void {
   const policy = createOOBEProvisioningPolicy()
   const system = useSystemStore.getState()
 
-  const screens = laboratoryScreens(route)
+  const screens = laboratoryScreens(route, shell)
   const hasAccount =
     screens.indexOf(target) >
     screens.indexOf(
@@ -60,10 +64,13 @@ export function openLaboratoryScreen(
     oobeResume: { point: 'start' },
     setupEdition: {
       ...system.setupEdition,
-      selectedShell: 'windows-10x',
-      installationTarget: 'windows-10x',
+      selectedShell: shell,
+      installationTarget: shell,
     },
-    shells: { 'windows-10x': 'ready', aruba: 'unavailable', scarlett: 'unavailable', oasis: 'unavailable', kiosk: 'unavailable' },
+    shells: {
+      'windows-10x': 'unavailable', aruba: 'unavailable', scarlett: 'unavailable',
+      oasis: 'unavailable', kiosk: 'unavailable', [shell]: 'ready',
+    },
     deviceName: system.deviceName ?? 'DESKTOP-WCOSLAB',
     oobeProvisioningPolicy:
       route === 'offline'
@@ -110,6 +117,8 @@ export function openLaboratoryScreen(
   oobe.setServices({
     backup: target === 'restore-confirm' ? null : 0,
   })
+
+  if (screens.indexOf(target) > screens.indexOf('optional-steps')) oobe.setOptionalSteps(optionalStepIds)
 
   // Walking there leaves the same history a visitor would have.
   while (

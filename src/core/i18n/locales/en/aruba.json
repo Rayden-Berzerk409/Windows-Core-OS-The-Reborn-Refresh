@@ -1,0 +1,371 @@
+{
+  "startup": "Getting the room ready",
+  "room": {
+    "id": "Room ID: 248 163 907"
+  },
+  "apps": {
+    "teams": "Microsoft Teams",
+    "whiteboard": "Whiteboard",
+    "connect": "Connect",
+    "edge": "Microsoft Edge",
+    "powerpoint": "PowerPoint",
+    "word": "Word",
+    "excel": "Excel",
+    "powerbi": "Power BI",
+    "store": "Microsoft Store",
+    "settings": "Settings"
+  },
+  "meetings": {
+    "daily": "Team check-in",
+    "design": "Design review",
+    "quarter": "Next quarter plan"
+  },
+  "meet": {
+    "join": "Join"
+  },
+  "welcome": {
+    "label": "Welcome",
+    "starts_one": "Starts in 1 minute",
+    "starts_other": "Starts in {{count}} minutes",
+    "meet": "Meet",
+    "board": "Whiteboard",
+    "connect": "Connect",
+    "signIn": "Sign in to see your meetings and files",
+    "resume": "{{name}} has an open session. Sign in to continue",
+    "companion": "Draw without an account. Everything else asks you to sign in."
+  },
+  "help": {
+    "title": "Help",
+    "board": "Tap Whiteboard to start drawing, no account needed.",
+    "account": "Sign in to use your apps and files.",
+    "end": "When you're done, tap End session: what you did in the room is deleted."
+  },
+  "signin": {
+    "local": "Local account",
+    "reason": "Sign in to open {{app}}",
+    "erase": "Delete"
+  },
+  "guest": {
+    "title": "Guest whiteboard",
+    "body": "It will be deleted when you end",
+    "signIn": "Sign in to save it",
+    "erase": "End and delete the whiteboard?",
+    "eraseBody": "To keep it, download it or sign in.",
+    "eraseYes": "End and delete"
+  },
+  "session": {
+    "hello": "Hi, {{name}}",
+    "preparing": "We're getting your session ready"
+  },
+  "cleaning": {
+    "title": "Leaving the room as it was",
+    "done": "The room is ready for the next person",
+    "apps": "Closing apps",
+    "documents": "Deleting session documents",
+    "traces": "Deleting browsing and chats",
+    "account": "Your account stays on the device and what you saved to OneDrive isn't touched."
+  },
+  "desktop": {
+    "hint": "Open apps in Start, or tap End session when you're done"
+  },
+  "start": {
+    "label": "Start",
+    "home": "Start",
+    "all": "All apps",
+    "mine": "My meetings and files",
+    "next": "Next meeting",
+    "recent": "Recent",
+    "nothing": "Nothing here yet"
+  },
+  "mine": {
+    "meetings": "Today's meetings",
+    "files": "Files",
+    "empty": "What you create and save to OneDrive will show up here.",
+    "emptyLocal": "What you create in this session will show up here."
+  },
+  "window": {
+    "full": "Full screen",
+    "split": "Put next to another app",
+    "choose": "Choose the other app",
+    "cancelSplit": "Cancel",
+    "divider": "Adjust the space for each app"
+  },
+  "end": {
+    "action": "End session",
+    "title": "End the session?",
+    "body": "Apps will close and everything done in this room will be deleted.",
+    "seconds_one": "1 second left",
+    "seconds_other": "{{count}} seconds left",
+    "unsaved_one": "1 unsaved file",
+    "unsaved_other": "{{count}} unsaved files",
+    "unsavedLocal_one": "1 file from this session will be deleted",
+    "unsavedLocal_other": "{{count}} files from this session will be deleted",
+    "saved": "Everything is saved to OneDrive",
+    "yes": "Yes, end it",
+    "cancel": "Cancel"
+  },
+  "files": {
+    "now": "Just now",
+    "session": "This session only",
+    "cloud": "In OneDrive",
+    "save": "Save to OneDrive",
+    "all": "See all",
+    "name": "Name",
+    "new": "New",
+    "blank": "Blank",
+    "note": "Anything you don't save to OneDrive is deleted when the session ends.",
+    "localBody": "With a local account, files are deleted when the session ends.",
+    "offlineBody": "Connect to the internet to save to OneDrive."
+  },
+  "panel": {
+    "quick": "Quick settings",
+    "volume": "Volume",
+    "quiet": "Do not disturb",
+    "dark": "Dark mode",
+    "restartBody": "Restarting also ends the session and deletes anything you haven't saved.",
+    "shutdownBody": "Shutting down also ends the session and deletes anything you haven't saved.",
+    "notifications": "Notifications",
+    "saved": "Saved to OneDrive",
+    "empty": "No new notifications",
+    "calendar": "Calendar",
+    "previous": "Previous month",
+    "next": "Next month"
+  },
+  "board": {
+    "untitled": "Untitled whiteboard",
+    "new": "New whiteboard",
+    "toolbar": "Drawing tools",
+    "hint": "Draw with your finger, pen, or mouse",
+    "tools": {
+      "move": "Select and move",
+      "pen": "Pen",
+      "highlighter": "Highlighter",
+      "eraser": "Eraser",
+      "note": "Sticky note",
+      "text": "Text",
+      "rect": "Rectangle",
+      "ellipse": "Ellipse",
+      "arrow": "Arrow"
+    },
+    "note": "Write a note",
+    "text": "Type here",
+    "colors": {
+      "yellow": "Yellow",
+      "aqua": "Aqua",
+      "pink": "Pink",
+      "green": "Green",
+      "violet": "Violet"
+    },
+    "deleteNote": "Delete",
+    "ink": "Color {{number}}",
+    "size": "Thickness {{number}}",
+    "template": {
+      "label": "Retrospective template",
+      "good": "What worked",
+      "improve": "What to improve",
+      "actions": "Actions"
+    },
+    "undo": "Undo",
+    "redo": "Redo",
+    "clear": "Clear all",
+    "background": "Change background",
+    "export": "Download as image",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "zoomReset": "Reset view"
+  },
+  "connect": {
+    "title": "Project to {{room}}",
+    "body": "Show your laptop or phone screen in this room.",
+    "step1": "On your device, open Cast (Windows + K).",
+    "step2": "Choose “{{room}}” from the list.",
+    "step3": "Your screen will show up here.",
+    "try": "Try it with a real window",
+    "privacy": "This room is virtual. Your browser will ask what to show, and the image never leaves your computer.",
+    "failed": "No window was chosen.",
+    "stop": "Stop projecting"
+  },
+  "teams": {
+    "simulated": "Simulated meeting: it doesn't use your camera or microphone",
+    "waiting": "Waiting for others to join…",
+    "lines": {
+      "0": "Shall we start with what was left from last week?",
+      "1": "I'll write it on the whiteboard so we can all see it.",
+      "2": "Sounds good. I'll take the first part.",
+      "3": "Perfect, let's review it tomorrow at the same time."
+    },
+    "mic": "Mic",
+    "camera": "Camera",
+    "hand": "Raise hand",
+    "captions": "Captions",
+    "leave": "Leave",
+    "calendar": "Calendar",
+    "chat": "Chat",
+    "calls": "Calls",
+    "today": "Today",
+    "now": "Meet now",
+    "instant": "Meeting with {{name}}",
+    "joinId": "Join with a meeting ID",
+    "byId": "Meeting {{id}}",
+    "first": {
+      "0": "Hi! Are you in the room yet?",
+      "1": "I left the numbers in the report.",
+      "2": "I'm bringing the new design proposal.",
+      "3": "Are we using the whiteboard today?"
+    },
+    "reply": "Perfect! Let's go over it in the meeting.",
+    "typing": "{{name}} is typing…",
+    "write": "Type a message",
+    "send": "Send",
+    "available": "Available",
+    "call": "Call"
+  },
+  "word": {
+    "untitled": "Untitled document",
+    "format": "Formatting",
+    "style": "Style",
+    "styles": {
+      "h1": "Heading 1",
+      "h2": "Heading 2",
+      "p": "Normal"
+    },
+    "undo": "Undo",
+    "redo": "Redo",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "insertUnorderedList": "Bullets",
+    "insertOrderedList": "Numbering",
+    "placeholder": "Start typing",
+    "words_one": "1 word",
+    "words_other": "{{count}} words",
+    "minutes": "Meeting minutes",
+    "attendees": "Attendees",
+    "agreements": "Decisions",
+    "agreement1": "Share the proposal with the team",
+    "agreement2": "Book the room for next week",
+    "nextSteps": "Next steps"
+  },
+  "excel": {
+    "untitled": "Untitled workbook",
+    "formula": "Formula bar",
+    "hint": "Type a value or a formula, like =SUM(B2:B5)",
+    "budget": "Event budget",
+    "concept": "Item",
+    "planned": "Planned",
+    "real": "Actual",
+    "difference": "Difference",
+    "total": "Total",
+    "rows": {
+      "venue": "Venue",
+      "catering": "Catering",
+      "material": "Supplies",
+      "transport": "Transport"
+    }
+  },
+  "slides": {
+    "untitled": "Untitled presentation",
+    "tools": "Slides",
+    "new": "New slide",
+    "layout": "Layout",
+    "layouts": {
+      "title": "Title",
+      "content": "Title and content",
+      "columns": "Two columns"
+    },
+    "theme": "Theme {{number}}",
+    "delete": "Delete slide",
+    "present": "Present",
+    "number": "Slide {{number}}",
+    "title": "Add a title",
+    "body": "Add text",
+    "second": "Add text",
+    "end": "End of slide show. Tap to exit.",
+    "idea": {
+      "name": "Pitch an idea",
+      "title": "An idea for the team",
+      "subtitle": "What we want to change and how to start",
+      "problem": "Where we are",
+      "problemBody": "Meetings run long\nDecisions aren't written down\nEveryone works on their own screen",
+      "plan": "The plan",
+      "now": "Now\nA shared whiteboard\nOne-page minutes",
+      "later": "Later\nConnected rooms\nFewer meetings"
+    }
+  },
+  "bi": {
+    "title": "Room usage",
+    "simulated": "Simulated data",
+    "room": "Room",
+    "all": "All",
+    "rooms": {
+      "horizon": "Horizon",
+      "reef": "Reef",
+      "cove": "Cove"
+    },
+    "period": "Period",
+    "weeks_other": "Last {{count}} weeks",
+    "weeks_one": "Last week",
+    "charts": "Show charts",
+    "table": "Show table",
+    "kpi": {
+      "meetings": "Meetings",
+      "hours": "Hours used",
+      "occupancy": "Occupancy",
+      "people": "People per meeting"
+    },
+    "versus": "{{value}} vs. previous period",
+    "perWeek": "Hours used per week",
+    "perDay": "Hours used per day",
+    "week": "Week",
+    "day": "Day",
+    "short": "W{{number}}",
+    "weekNumber": "Week {{number}}",
+    "hoursValue": "{{value}} h"
+  },
+  "store": {
+    "demo": "Demo",
+    "title": "Apps for getting together",
+    "body": "See how apps would be added to the room.",
+    "room": "For your room",
+    "get": "Get",
+    "installing": "Installing…",
+    "installed": "Installed",
+    "note": "This is a demo: nothing is downloaded and it resets when the session ends.",
+    "items": {
+      "onenote": "Team notes",
+      "calculator": "Quick math",
+      "clock": "Meeting timers",
+      "camera": "Room photos",
+      "photos": "Pictures on the big screen",
+      "maps": "Routes and places",
+      "weather": "This week's weather",
+      "notes": "Short reminders"
+    }
+  },
+  "settings": {
+    "session": "Session",
+    "appearance": "Appearance",
+    "about": "About",
+    "autoEnd": "End when nobody is using the room",
+    "autoEndBody": "The screen warns you for a minute first. It doesn't happen during a meeting or slide show.",
+    "minutes_one": "1 minute",
+    "minutes_other": "{{count}} minutes",
+    "never": "Never",
+    "deleted": "Deleted when you end",
+    "deletedBody": "Whiteboards, documents, tabs, chats, and apps opened in the room.",
+    "kept": "Kept",
+    "keptBody": "The account signed in on the device and what's saved to its OneDrive.",
+    "endBody": "Leave the room ready for the next person",
+    "darkBody": "For Start, panels, and apps",
+    "room": "Room name",
+    "build": "Build",
+    "account": "Account",
+    "wallpaper": "Room background",
+    "wallpapers": {
+      "wave": "Wave",
+      "reef": "Reef",
+      "fold": "Folds",
+      "paper": "Paper"
+    }
+  }
+}

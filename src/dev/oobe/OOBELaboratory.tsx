@@ -12,6 +12,7 @@ import {
   initializeOOBESessionLifecycle,
 } from '../../features/oobe/core/oobe-session-lifecycle'
 import { useOOBEStore } from '../../features/oobe/core/oobe.store'
+import type { ShellId } from '../../core/types/system.types'
 import type { OOBEScreenId } from '../../features/oobe/core/oobe.types'
 
 import {
@@ -44,6 +45,7 @@ const screenNames: Record<OOBEScreenId, string> = {
   'pin-intro': 'PIN: introducción',
   'pin-setup': 'PIN: configuración',
   privacy: 'Privacidad',
+  'optional-steps': 'Pasos opcionales (Aruba)',
   'restore-welcome': 'Restauración: bienvenida',
   'restore-device': 'Restauración: elegir equipo',
   'restore-confirm': 'Restauración: equipo nuevo',
@@ -61,6 +63,7 @@ export function OOBELaboratory() {
   useSystemEnvironment()
 
   const [chosenRoute, setRoute] = useState<LaboratoryRoute>('online')
+  const [shell, setShell] = useState<ShellId>('windows-10x')
   const [visit, setVisit] = useState(0)
   const [collapsed, setCollapsed] = useState(false)
 
@@ -71,14 +74,14 @@ export function OOBELaboratory() {
 
   // After BypassNRO the visitor may still continue online.
   const route: LaboratoryRoute =
-    laboratoryScreens(chosenRoute).includes(screen)
+    laboratoryScreens(chosenRoute, shell).includes(screen)
       ? chosenRoute
       : chosenRoute === 'online' ? 'offline' : 'online'
-  const screens = laboratoryScreens(route)
+  const screens = laboratoryScreens(route, shell)
   const position = screens.indexOf(screen)
 
-  function open(target: OOBEScreenId, nextRoute = route) {
-    openLaboratoryScreen(target, nextRoute)
+  function open(target: OOBEScreenId, nextRoute = route, nextShell = shell) {
+    openLaboratoryScreen(target, nextRoute, nextShell)
     setVisit(current => current + 1)
   }
 
@@ -96,6 +99,7 @@ export function OOBELaboratory() {
       openLaboratoryScreen(
         named ? 'usage-type' : 'region',
         nextRoute,
+        state.setupEdition.installationTarget ?? undefined,
       )
       setRoute(nextRoute)
       setVisit(current => current + 1)
@@ -170,7 +174,7 @@ export function OOBELaboratory() {
                   const next = event.target.value as LaboratoryRoute
                   setRoute(next)
                   open(
-                    laboratoryScreens(next).includes(screen)
+                    laboratoryScreens(next, shell).includes(screen)
                       ? screen
                       : next === 'offline'
                         ? 'local-account'
@@ -181,6 +185,21 @@ export function OOBELaboratory() {
               >
                 <option value="online">En línea</option>
                 <option value="offline">Local</option>
+              </select>
+            </label>
+
+            <label>
+              Shell
+              <select
+                value={shell}
+                onChange={event => {
+                  const next = event.target.value === 'aruba' ? 'aruba' : 'windows-10x'
+                  setShell(next)
+                  open(laboratoryScreens(route, next).includes(screen) ? screen : 'privacy', route, next)
+                }}
+              >
+                <option value="windows-10x">Windows 10X</option>
+                <option value="aruba">Aruba</option>
               </select>
             </label>
 

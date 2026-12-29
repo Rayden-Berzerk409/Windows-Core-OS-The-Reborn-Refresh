@@ -1,0 +1,239 @@
+/* Aruba. Fluent 2 at the distance of a wall board: large targets, few edges. */
+.aruba {
+  --u: clamp(.74px, min(100vw / 1920, 100vh / 1080), 2px);
+  --t: max(13px, 17 * var(--u)); --t-small: max(11.5px, 14 * var(--u));
+  --bar-h: max(50px, 72 * var(--u)); --radius: calc(12 * var(--u));
+  --solid: #f5f5f5; --panel: #f7f7f7eb; --window: #fafafa; --surface: #ffffff; --card: #ffffff; --panel-head: #f0f0f0;
+  --ink: #242424; --muted: #616161; --stroke: #00000017; --hover: #0000000d; --press: #00000017; --tile: #ffffffd9;
+  --shadow: 0 calc(14 * var(--u)) calc(44 * var(--u)) #00000047, 0 0 2px #0000002e;
+  position: fixed; inset: 0; overflow: clip; isolation: isolate; background: #06303a; color: var(--ink); color-scheme: light;
+  font: var(--t) / 1.4 var(--wcos-font-text); user-select: none;
+}
+.aruba[data-theme="dark"] {
+  --solid: #1f1f1f; --panel: #1f2224eb; --window: #1b1b1b; --surface: #292929; --card: #292929; --panel-head: #141414;
+  --ink: #ffffff; --muted: #b8b8b8; --stroke: #ffffff17; --hover: #ffffff14; --press: #ffffff24; --tile: #ffffff14; color-scheme: dark;
+}
+.aruba[data-transparency="false"] { --panel: var(--solid); }
+.aruba [hidden] { display: none !important; }
+.aruba *, .aruba *::before { box-sizing: border-box; }
+:where(.aruba) :is(h1, h2, h3, p, ul, ol, figure) { margin: 0; padding: 0; list-style: none; }
+:where(.aruba) :is(h1, h2, h3) { font-family: var(--wcos-font-display); font-weight: 600; }
+:where(.aruba) :is(button, input, select, textarea) { font: inherit; color: inherit; }
+:where(.aruba) button { padding: 0; border: 0; border-radius: calc(8 * var(--u)); background: none; cursor: default; }
+:where(.aruba) button:disabled { opacity: .4; }
+:where(.aruba) :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:where(.aruba) small { display: block; font-size: var(--t-small); color: var(--muted); }
+.aruba svg { flex: none; }
+.aruba input::placeholder { color: var(--muted); }
+.aruba .aruba-link { padding: calc(8 * var(--u)) calc(12 * var(--u)); color: color-mix(in srgb, var(--accent) 55%, var(--ink)); }
+.aruba .aruba-link:hover { text-decoration: underline; }
+.aruba-layer, .aruba-access, .aruba-backdrop, .aruba-desktop, .aruba-session, .aruba-startup, .aruba-off { position: absolute; inset: 0; }
+.aruba-backdrop { z-index: -1; background-size: cover; background-position: center; }
+.aruba-dim { position: absolute; inset: 0; z-index: 90; background: #000; pointer-events: none; }
+.aruba-off { z-index: 80; display: grid; place-items: center; background: #000; color: #fff; }
+.aruba-off button { padding: 12px 28px; background: #ffffff1f; }
+.aruba button[data-primary] { background: var(--accent); color: #fff; }
+.aruba button[data-primary]:hover { filter: brightness(1.1); }
+@keyframes aruba-in { from { opacity: 0; transform: translateY(calc(18 * var(--u))); } }
+@keyframes aruba-fade { from { opacity: 0; } }
+
+/* STARTUP AND SESSION */
+.aruba-startup { background: #000; color: #fff; }
+.aruba-startup .aruba-backdrop { animation: aruba-wave calc(var(--duration) * .62) calc(var(--duration) * .3) cubic-bezier(.7, 0, .2, 1) both; }
+.aruba-startup > div:last-child { height: 100%; display: grid; place-content: center; justify-items: center; gap: calc(30 * var(--u)); }
+.aruba-startup img { width: calc(132 * var(--u)); animation: aruba-logo calc(var(--duration) * .28) cubic-bezier(.1, .8, .2, 1) both; }
+.aruba-startup p { animation: aruba-fade .6s calc(var(--duration) * .5) both; text-shadow: 0 1px 12px #00000080; }
+.aruba-startup > div:last-child > :last-child { width: calc(230 * var(--u)); animation: aruba-fade .6s calc(var(--duration) * .5) both; }
+@keyframes aruba-logo { from { opacity: 0; transform: scale(.8); } }
+@keyframes aruba-wave { from { clip-path: circle(0 at 50% 46%); filter: brightness(2.2); } to { clip-path: circle(75% at 50% 46%); filter: none; } }
+.aruba-session { z-index: 30; color: #fff; animation: aruba-fade .35s both; }
+.aruba-session > div:last-child { height: 100%; display: grid; place-content: center; justify-items: center; gap: calc(24 * var(--u)); background: #00202a80; text-align: center; }
+.aruba-session h1 { font-size: max(22px, 40 * var(--u)); }
+.aruba-session ul { display: grid; gap: calc(14 * var(--u)); text-align: left; font-size: max(14px, 20 * var(--u)); }
+.aruba-session li { display: flex; align-items: center; gap: calc(16 * var(--u)); opacity: .62; transition: opacity .3s; }
+.aruba-session li[data-done="true"] { opacity: 1; }
+.aruba-session li i { width: calc(34 * var(--u)); aspect-ratio: 1; display: grid; place-items: center; border: 2px solid #ffffff80; border-radius: 50%; }
+.aruba-session li[data-done="true"] i { border-color: #fff; background: #fff; color: #0b6f6c; }
+.aruba-session li svg { width: 62%; }
+
+/* WELCOME */
+.aruba-access { color: #fff; animation: aruba-fade .5s both; }
+.aruba-access-blur { position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s; }
+.aruba-access-blur::after { content: ""; position: absolute; inset: 0; background: #00202a73; }
+.aruba-access[data-stage="signin"] .aruba-access-blur { opacity: 1; }
+.aruba-welcome { height: 100%; padding: calc(34 * var(--u)) calc(48 * var(--u)); display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(#00202a52, #00202a1f 40%, #00202a7a); }
+.aruba-welcome > header { display: flex; justify-content: space-between; font-size: max(14px, 20 * var(--u)); }
+.aruba-welcome > header > * { display: flex; align-items: center; gap: 8px; }
+.aruba-welcome > section { width: min(94%, calc(860 * var(--u))); margin: auto; display: grid; gap: calc(14 * var(--u)); animation: aruba-in .5s cubic-bezier(.1, .8, .2, 1) both; }
+.aruba-welcome > section > time { text-align: center; font: 600 calc(132 * var(--u)) / 1 var(--wcos-font-display); letter-spacing: -.02em; }
+.aruba-welcome-date { margin-bottom: calc(18 * var(--u)); text-align: center; font-size: max(16px, 26 * var(--u)); }
+.aruba-welcome-date::first-letter { text-transform: uppercase; }
+.aruba-next { padding: calc(24 * var(--u)) calc(28 * var(--u)); display: grid; grid-template-columns: 1fr auto; gap: calc(3 * var(--u)) calc(20 * var(--u)); border-radius: var(--radius); background: #ffffffeb; color: #242424; box-shadow: var(--shadow); }
+.aruba-next span { color: #0b6f6c; font-weight: 600; }
+.aruba-next h1 { grid-column: 1; font-size: max(19px, 30 * var(--u)); line-height: 1.2; }
+.aruba-next p { color: #555; }
+.aruba-next button { grid-area: 1 / 2 / span 3; align-self: center; min-width: calc(150 * var(--u)); height: max(44px, 60 * var(--u)); padding: 0 24px; background: #0b6f6c; color: #fff; font-weight: 600; font-size: max(15px, 20 * var(--u)); }
+.aruba-next button:hover { background: #0d827e; }
+.aruba-agenda { display: grid; grid-template-columns: 1fr 1fr; gap: calc(14 * var(--u)); }
+.aruba-agenda button { width: 100%; padding: calc(14 * var(--u)) calc(18 * var(--u)); display: flex; align-items: center; gap: calc(14 * var(--u)); border-radius: var(--radius); background: #0a2f3ab8; text-align: left; }
+.aruba-agenda button:hover, .aruba-welcome-account:hover { background: #0f4350d9; }
+.aruba-agenda span, .aruba-welcome-account span { flex: 1; } .aruba-agenda strong { display: block; }
+.aruba-agenda i { width: 4px; height: calc(38 * var(--u)); border-radius: 4px; background: #5fd3cb; }
+.aruba-welcome-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(14 * var(--u)); }
+.aruba-welcome-tiles button { height: max(74px, 116 * var(--u)); display: grid; place-content: center; justify-items: center; gap: calc(9 * var(--u)); border-radius: var(--radius); background: #0a2f3ab8; font-size: max(14px, 20 * var(--u)); }
+.aruba-welcome-tiles button:hover { background: #0f4350d9; }
+.aruba-welcome-tiles button[data-primary] { background: #ffffffeb; color: #06404a; font-weight: 600; }
+.aruba-welcome-tiles button[data-primary]:hover { background: #fff; filter: none; }
+.aruba-welcome-tiles svg { width: calc(38 * var(--u)); height: calc(38 * var(--u)); }
+.aruba-welcome-account { min-height: max(48px, 64 * var(--u)); padding: 0 calc(20 * var(--u)); display: flex; align-items: center; gap: calc(16 * var(--u)); border-radius: var(--radius); background: #0a2f3ab8; text-align: left; }
+.aruba[data-transparency="true"] :is(.aruba-agenda button, .aruba-welcome-tiles button, .aruba-welcome-account) { backdrop-filter: blur(24px); }
+.aruba-welcome > footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.aruba-welcome > footer > span { display: flex; align-items: center; gap: 10px; }
+.aruba-welcome > footer > img { width: calc(36 * var(--u)); }
+.aruba-welcome > footer > div { position: relative; justify-self: end; display: flex; gap: 6px; }
+.aruba-welcome > footer > div > button { width: max(44px, 56 * var(--u)); aspect-ratio: 1; display: grid; place-items: center; }
+.aruba-welcome > footer > div > button:is(:hover, [aria-expanded="true"]) { background: #ffffff2e; }
+.aruba-flyout { position: absolute; z-index: 5; right: 0; bottom: calc(100% + 10px); width: max-content; max-width: calc(420 * var(--u)); min-width: calc(300 * var(--u)); padding: 8px; display: grid; gap: 2px; border-radius: var(--radius); background: var(--solid); color: var(--ink); box-shadow: var(--shadow); animation: aruba-in .2s both; }
+.aruba-flyout :is(button, p) { min-height: 44px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; text-align: left; }
+.aruba-flyout button:hover { background: var(--hover); } .aruba-flyout h2 { padding: 10px 14px 0; font-size: 1.1em; }
+
+/* SIGN-IN AND GUEST */
+.aruba-signin { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(10 * var(--u)); animation: aruba-in .35s cubic-bezier(.1, .8, .2, 1) both; }
+.aruba-signin > img { width: calc(150 * var(--u)); aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
+.aruba-signin h1 { font-size: max(21px, 34 * var(--u)); } .aruba-signin-reason { font-weight: 600; }
+.aruba-signin-back { position: absolute; left: calc(36 * var(--u)); top: calc(30 * var(--u)); width: max(44px, 56 * var(--u)); aspect-ratio: 1; display: grid; place-items: center; }
+.aruba-signin-back:hover { background: #ffffff2e; }
+.aruba-signin-field { width: calc(360 * var(--u)); min-width: 260px; height: max(44px, 56 * var(--u)); margin-top: calc(10 * var(--u)); display: flex; border-radius: calc(8 * var(--u)); background: #fffffff2; color: #242424; }
+.aruba-signin-field[data-error="true"] { box-shadow: 0 0 0 2px #ff99a4; }
+.aruba-signin-field input { flex: 1; min-width: 0; padding: 0 18px; border: 0; outline: 0; background: none; font-size: max(16px, 22 * var(--u)); }
+.aruba-signin-field input::placeholder { color: #666; }
+.aruba-signin-field button { width: calc(60 * var(--u)); display: grid; place-items: center; }
+.aruba-signin-field button:hover { background: #0000000f; }
+.aruba-keypad { width: calc(360 * var(--u)); min-width: 260px; margin: calc(8 * var(--u)) 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(10 * var(--u)); }
+.aruba-keypad button { height: max(44px, 66 * var(--u)); display: grid; place-items: center; background: #ffffff26; font-size: max(17px, 25 * var(--u)); font-weight: 600; }
+.aruba-keypad button:hover { background: #ffffff3d; } .aruba-keypad button:active { background: #ffffff66; }
+.aruba-signin .aruba-link { color: #fff; } .aruba-signin > button[data-primary] { height: 48px; padding: 0 34px; }
+.aruba-guest { height: 100%; display: flex; flex-direction: column; background: var(--solid); color: var(--ink); animation: aruba-in .3s both; }
+.aruba-guest > header { flex: none; height: max(50px, 64 * var(--u)); padding: 0 12px 0 22px; display: flex; align-items: center; gap: 14px; }
+.aruba-guest > header span { flex: 1; color: var(--muted); }
+.aruba-guest > header button { height: 78%; padding: 0 16px; display: flex; align-items: center; gap: 10px; }
+.aruba-guest > header button:hover { background: var(--hover); }
+
+/* DESKTOP */
+.aruba-desktop { color: var(--ink); }
+.aruba-stage { position: absolute; inset: 0 0 var(--bar-h); isolation: isolate; }
+.aruba-stage > .aruba-backdrop { bottom: calc(-1 * var(--bar-h)); }
+.aruba-stage > .aruba-backdrop::after { content: ""; position: absolute; inset: 0; background: #00141a8c; transition: background .25s; }
+.aruba-desktop[data-overview="true"] .aruba-backdrop::after { background: #00141ac9; }
+.aruba-hint { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: calc(26 * var(--u)); color: #fff; font-size: max(15px, 24 * var(--u)); text-align: center; pointer-events: none; }
+.aruba-hint img { width: calc(64 * var(--u)); opacity: .9; }
+.aruba-window { position: absolute; top: 0; bottom: 0; background: var(--window); overflow: hidden; animation: aruba-window .28s cubic-bezier(.1, .8, .2, 1); transition: transform .28s cubic-bezier(.1, .8, .2, 1), border-radius .28s; }
+.aruba-window > div:first-child { height: 100%; display: flex; flex-direction: column; }
+@keyframes aruba-window { from { opacity: 0; scale: .96; } }
+[data-overview="true"] .aruba-window { overflow: visible; box-shadow: var(--shadow); }
+[data-overview="true"] .aruba-window > div:first-child { border-radius: 18px; overflow: hidden; }
+.aruba-pick { position: absolute; inset: 0; z-index: 2; }
+.aruba-window .aruba-pick:hover, .aruba-window .aruba-pick:focus-visible { box-shadow: 0 0 0 8px #fff; border-radius: 18px; }
+.aruba-card { position: absolute; left: 0; right: 0; bottom: 100%; padding: 0 4px 20px; display: flex; align-items: center; gap: 22px; color: #fff; font-size: 42px; }
+.aruba-card img { width: 58px; } .aruba-card button { margin-left: auto; width: 74px; height: 74px; } .aruba-card button:hover { background: #c42b1c; }
+.aruba-divider { position: absolute; z-index: 3; top: 0; bottom: 0; width: 8px; margin-left: -4px; background: #0b1316; cursor: col-resize; touch-action: none; }
+.aruba-divider::before { content: ""; position: absolute; top: 50%; left: 2px; width: 4px; height: 60px; margin-top: -30px; border-radius: 4px; background: #ffffffb3; }
+.aruba-divider::after { content: ""; position: absolute; inset: 0 -14px; }
+.aruba-picker { position: absolute; z-index: 1; top: 0; bottom: 0; right: 0; display: grid; place-items: center; }
+.aruba-half { padding: 20px; display: grid; justify-items: center; gap: calc(24 * var(--u)); color: #fff; --tile: #ffffff1f; --hover: #ffffff33; }
+.aruba-half .aruba-tiles { grid-template-columns: repeat(3, calc(150 * var(--u))); } .aruba-half .aruba-link { color: #fff; }
+
+.aruba-frame { flex: none; height: max(46px, 58 * var(--u)); padding-left: calc(18 * var(--u)); display: flex; align-items: center; gap: calc(12 * var(--u)); background: var(--panel-head); }
+.aruba-frame > img { width: calc(28 * var(--u)); min-width: 20px; }
+.aruba-frame-title { flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; gap: 4px; }
+.aruba-frame-title > input { width: min(100%, calc(420 * var(--u))); height: 34px; padding: 0 10px; border: 1px solid transparent; border-radius: 6px; background: none; font-weight: 600; text-overflow: ellipsis; }
+.aruba-frame-title > input:is(:hover, :focus) { border-color: var(--stroke); background: var(--surface); outline: 0; }
+.aruba-frame-back { width: 36px; height: 36px; display: grid; place-items: center; } .aruba-frame-back:hover { background: var(--hover); }
+.aruba-frame :is(.aruba-frame-save, .aruba-frame-note) { flex: none; height: 70%; padding: 0 14px; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: var(--t-small); }
+.aruba-frame-note { color: var(--muted); } .aruba-frame .aruba-frame-save { background: var(--accent); color: #fff; }
+.aruba-frame-buttons { flex: none; align-self: stretch; display: flex; }
+.aruba-frame-buttons button { width: max(46px, 60 * var(--u)); display: grid; place-items: center; border-radius: 0; }
+.aruba-frame-buttons button:hover { background: var(--hover); } .aruba-frame-buttons button[data-close]:hover { background: #c42b1c; color: #fff; }
+.aruba-app { position: relative; flex: 1; min-height: 0; overflow: auto; background: var(--window); container-type: inline-size; }
+
+.aruba-taskbar { position: absolute; z-index: 26; left: 0; right: 0; bottom: 0; height: var(--bar-h); padding: 0 calc(16 * var(--u)) 0 calc(26 * var(--u)); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; background: #0b1316; color: #fff; }
+.aruba[data-transparency="true"] .aruba-taskbar { background: #0b1316d9; backdrop-filter: blur(30px); }
+.aruba-taskbar > strong { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aruba-taskbar > div { height: 100%; display: flex; align-items: center; gap: calc(6 * var(--u)); }
+.aruba-taskbar > div:last-child { justify-content: flex-end; }
+.aruba-taskbar button { position: relative; min-width: max(42px, 60 * var(--u)); height: 80%; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.aruba-taskbar button:is(:hover, [aria-expanded="true"]) { background: #ffffff24; } .aruba-taskbar button:active { background: #ffffff3b; }
+.aruba-taskbar img { width: calc(30 * var(--u)); min-width: 21px; }
+.aruba-taskbar hr { width: 1px; height: 44%; margin: 0 calc(8 * var(--u)); border: 0; background: #ffffff40; }
+.aruba-taskbar :is([data-end], [data-clock]) { padding: 0 calc(16 * var(--u)); font-size: max(13.5px, 18 * var(--u)); white-space: nowrap; }
+.aruba-taskbar [data-count]::after { content: attr(data-count); position: absolute; top: 10%; right: 16%; min-width: 17px; height: 17px; border-radius: 9px; background: #5fd3cb; color: #06303a; font: 600 11px / 17px var(--wcos-font-text); }
+
+/* START */
+.aruba-smoke { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; background: #0000008c; animation: aruba-fade .18s both; }
+/* Without a fade of its own: it would leave the panel without its blur. */
+.aruba-smoke[data-kind="start"] { bottom: var(--bar-h); z-index: 22; background: none; animation: none; }
+.aruba-start { width: min(94%, calc(1180 * var(--u))); height: min(94%, calc(650 * var(--u))); display: grid; grid-template-columns: calc(300 * var(--u)) 1fr; overflow: hidden; border: 1px solid var(--stroke); border-radius: calc(16 * var(--u)); background: var(--panel); box-shadow: var(--shadow); animation: aruba-in .24s cubic-bezier(.1, .8, .2, 1) both; }
+.aruba[data-transparency="true"] :is(.aruba-start, .aruba-panel) { backdrop-filter: blur(40px) saturate(1.5); }
+.aruba-start > nav { padding: calc(20 * var(--u)) calc(12 * var(--u)); display: flex; flex-direction: column; gap: 4px; background: var(--hover); }
+.aruba-start > nav button { min-height: max(44px, 60 * var(--u)); padding: 6px calc(16 * var(--u)); display: flex; align-items: center; gap: calc(16 * var(--u)); text-align: left; line-height: 1.2; }
+.aruba-start > nav button:last-child { margin-top: auto; }
+.aruba-start > nav img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+.aruba-start > nav button:is(:hover, [data-selected="true"]) { background: var(--press); }
+.aruba-start > nav button[data-selected="true"] { box-shadow: inset 3px 0 var(--accent); font-weight: 600; }
+.aruba-tiles { align-content: start; display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: calc(178 * var(--u)); gap: calc(12 * var(--u)); }
+.aruba-start > .aruba-tiles { padding: calc(30 * var(--u)); overflow: auto; }
+.aruba-tile { position: relative; padding: calc(12 * var(--u)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(12 * var(--u)); border: 1px solid var(--stroke); border-radius: var(--radius); background: var(--tile); font-size: var(--t-small); line-height: 1.2; text-align: center; transition: background .12s; }
+button.aruba-tile:hover { background: color-mix(in srgb, var(--accent) 16%, var(--tile)); } button.aruba-tile:active { transform: scale(.98); }
+.aruba-tile img { width: calc(60 * var(--u)); height: calc(60 * var(--u)); object-fit: contain; }
+.aruba-tile[data-size="wide"] { grid-column: span 2; padding: calc(20 * var(--u)); align-items: flex-start; justify-content: flex-end; gap: 3px; background: linear-gradient(135deg, #0b6f6c, #0a5a86); color: #fff; text-align: left; font-size: var(--t); }
+.aruba-tile[data-size="wide"] small { margin-bottom: auto; color: #ffffffd9; } .aruba-tile[data-size="wide"] strong { font-size: max(16px, 23 * var(--u)); }
+.aruba-tile[data-size="recent"] { grid-column: span 3; padding: calc(12 * var(--u)) calc(16 * var(--u)); align-items: stretch; justify-content: flex-start; gap: 0; text-align: left; }
+.aruba-tile[data-size="recent"] .aruba-row { min-height: 0; padding: calc(5 * var(--u)) 8px; } .aruba-tile[data-size="recent"] .aruba-row img { width: calc(28 * var(--u)); height: auto; }
+.aruba-tile[data-size="recent"] > span { margin: auto; color: var(--muted); }
+.aruba-row { width: 100%; min-height: max(44px, 62 * var(--u)); padding: 6px 14px; display: flex; align-items: center; gap: calc(16 * var(--u)); text-align: left; font-size: var(--t-small); color: var(--muted); }
+.aruba-row:hover { background: var(--hover); } .aruba-row img { width: calc(36 * var(--u)); }
+.aruba-row span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .aruba-row strong { display: block; overflow: hidden; text-overflow: ellipsis; color: var(--ink); font-size: var(--t); font-weight: 600; }
+.aruba-row i { width: 4px; height: 60%; border-radius: 4px; background: var(--accent); }
+.aruba-all { padding: calc(24 * var(--u)); columns: 2; overflow: auto; } .aruba-all > div { break-inside: avoid; }
+.aruba-all h2 { padding: 10px 14px 2px; font-size: var(--t-small); color: var(--muted); }
+.aruba-mine { padding: calc(26 * var(--u)); overflow: auto; } .aruba-mine > header { display: flex; align-items: center; gap: 18px; }
+.aruba-mine > header img { width: calc(76 * var(--u)); aspect-ratio: 1; border-radius: 50%; object-fit: cover; } .aruba-mine p { color: var(--muted); }
+.aruba-mine h3 { margin: calc(20 * var(--u)) 0 4px; font-size: var(--t); } .aruba-mine .aruba-row { align-items: center; }
+
+/* PANELS */
+.aruba-panel-host { position: absolute; z-index: 25; right: calc(12 * var(--u)); bottom: calc(var(--bar-h) + 12 * var(--u)); }
+.aruba-panel { width: max(320px, 440 * var(--u)); max-height: calc(100vh - var(--bar-h) - 30px); padding: calc(20 * var(--u)); display: grid; gap: calc(12 * var(--u)); overflow: auto; border: 1px solid var(--stroke); border-radius: calc(16 * var(--u)); background: var(--panel); box-shadow: var(--shadow); animation: aruba-in .22s cubic-bezier(.1, .8, .2, 1) both; }
+.aruba-panel h2 { font-size: 1.15em; }
+.aruba-panel-slider { display: flex; align-items: center; gap: 12px; } .aruba-panel-slider > :is(button, span) { flex: none; width: 40px; height: 40px; display: grid; place-items: center; } .aruba-panel-slider > button:hover { background: var(--hover); }
+.aruba-panel-slider output { width: 34px; text-align: right; }
+.aruba-panel-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.aruba-panel-tiles button { min-height: max(76px, 104 * var(--u)); padding: 10px 6px; display: grid; place-content: center; justify-items: center; gap: 8px; border: 1px solid var(--stroke); background: var(--tile); font-size: var(--t-small); line-height: 1.2; }
+.aruba-panel-tiles button:hover { background: var(--press); } .aruba-panel-tiles button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.aruba-panel-tiles button[data-wide] { grid-column: 1 / -1; min-height: 50px; display: flex; align-items: center; justify-content: center; }
+.aruba-panel-page { display: grid; gap: 6px; } .aruba-panel-page > button { height: 44px; border: 1px solid var(--stroke); } .aruba-panel-page > button:not([data-primary]):hover { background: var(--hover); }
+.aruba-panel > footer { border-top: 1px solid var(--stroke); padding-top: 6px; text-align: right; }
+.aruba-panel article { padding: 12px 14px; display: flex; align-items: center; gap: 14px; border-radius: 8px; background: var(--tile); } .aruba-panel article span { flex: 1; min-width: 0; color: var(--muted); } .aruba-panel article strong { display: block; color: var(--ink); }
+.aruba-panel article button { width: 34px; height: 34px; display: grid; place-items: center; } .aruba-panel article button:hover { background: var(--hover); }
+.aruba-empty { min-height: calc(260 * var(--u)); display: grid; place-content: center; justify-items: center; gap: 12px; color: var(--muted); }
+.aruba-panel[data-kind="calendar"] > time { font: 300 max(28px, 46 * var(--u)) / 1 var(--wcos-font-display); } .aruba-panel[data-kind="calendar"] > p::first-letter { text-transform: uppercase; }
+.aruba-panel[data-kind="calendar"] > header { display: flex; align-items: center; } .aruba-panel[data-kind="calendar"] > header strong { flex: 1; }
+.aruba-panel[data-kind="calendar"] > header strong::first-letter { text-transform: uppercase; } .aruba-panel[data-kind="calendar"] > header button { width: 40px; height: 40px; display: grid; place-items: center; } .aruba-panel[data-kind="calendar"] > header button:hover { background: var(--hover); }
+.aruba-panel[data-kind="calendar"] > div { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; }
+.aruba-panel[data-kind="calendar"] > div > * { width: calc(46 * var(--u)); min-width: 36px; height: calc(46 * var(--u)); min-height: 34px; display: grid; place-items: center; border-radius: 50%; } .aruba-panel [data-other="true"] { color: var(--muted); opacity: .6; } .aruba-panel [data-today="true"] { background: var(--accent); color: #fff; }
+
+/* DIALOGS */
+.aruba-dialog { width: max(330px, 500 * var(--u)); overflow: hidden; border: 1px solid var(--stroke); border-radius: calc(14 * var(--u)); background: var(--surface); box-shadow: var(--shadow); animation: aruba-window .2s cubic-bezier(.1, .8, .2, 1) both; }
+.aruba-dialog > div { padding: calc(28 * var(--u)); display: grid; gap: calc(14 * var(--u)); } .aruba-dialog h2 { font-size: max(18px, 26 * var(--u)); }
+.aruba-dialog > footer { padding: calc(24 * var(--u)); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-top: 1px solid var(--stroke); background: var(--window); }
+.aruba-dialog > footer button { height: max(42px, 52 * var(--u)); border: 1px solid var(--stroke); background: var(--card); } .aruba-dialog > footer button:hover { background: var(--hover); } .aruba-dialog > footer button[data-primary] { background: var(--accent); border-color: transparent; }
+.aruba-dialog svg[role="timer"] { width: calc(210 * var(--u)); justify-self: center; } .aruba-dialog circle { fill: none; stroke: var(--stroke); stroke-width: 9; } .aruba-dialog circle[data-left] { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 1s linear; } .aruba-dialog text { fill: var(--ink); font: 600 66px var(--wcos-font-display); }
+.aruba-end-files { padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 8px; background: var(--hover); font-size: var(--t-small); } .aruba-end-files :is(span, button) { display: flex; align-items: center; gap: 8px; } .aruba-end-files button { flex: none; height: 38px; padding: 0 12px; background: var(--accent); color: #fff; }
+
+/* The shells sit on the taller taskbar of Aruba. */
+.aruba .mshell-strip { bottom: calc(var(--bar-h) + 12 * var(--u)); }
+.aruba .mshell-toast { bottom: calc(var(--bar-h) + 12 * var(--u)); }
+.aruba[data-reduced="true"] *, .aruba[data-reduced="true"] { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+@media (max-aspect-ratio: 1/1) {
+  .aruba-agenda { grid-template-columns: 1fr; } .aruba-welcome > footer > span, .aruba-taskbar > strong { visibility: hidden; }
+  .aruba-start { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .aruba-start > nav { flex-direction: row; overflow: auto; } .aruba-tiles { grid-template-columns: repeat(3, 1fr); } .aruba-tile[data-size="recent"] { grid-column: span 3; }
+}

@@ -1,6 +1,7 @@
 
 import { useEffect, useRef, useState } from 'react'
-import { oobeAssets } from '../../../assets/oobe/oobe.assets'
+import { getOOBECinematics } from '../../../assets/oobe/oobe-cinematics'
+import { useSystemStore } from '../../../core/state/system.store'
 import './FirstExperienceCinematic.css'
 
 interface FirstExperienceCinematicProps {
@@ -10,6 +11,9 @@ interface FirstExperienceCinematicProps {
 export function FirstExperienceCinematic({
   onComplete,
 }: FirstExperienceCinematicProps) {
+  const { firstExperience, enlarged } = getOOBECinematics(
+    useSystemStore(state => state.setupEdition.installationTarget),
+  )
   const videoRef = useRef<HTMLVideoElement>(null)
   const completedRef = useRef(false)
   const [requiresInteraction, setRequiresInteraction] = useState(false)
@@ -57,7 +61,8 @@ export function FirstExperienceCinematic({
       <video
         ref={videoRef}
         className="wcos-first-experience-video"
-        src={oobeAssets.firstExperienceCinematic}
+        data-enlarged={enlarged}
+        src={firstExperience}
         preload="auto"
         playsInline
         onEnded={complete}

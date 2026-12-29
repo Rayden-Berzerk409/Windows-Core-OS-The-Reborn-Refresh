@@ -24,6 +24,9 @@ import ptBROOBE from './locales/pt-BR/oobe.json'
 import esDesktop from './locales/es/desktop.json'
 import enDesktop from './locales/en/desktop.json'
 import ptBRDesktop from './locales/pt-BR/desktop.json'
+import esAruba from './locales/es/aruba.json'
+import enAruba from './locales/en/aruba.json'
+import ptBRAruba from './locales/pt-BR/aruba.json'
 
 export const supportedLanguages = [
   'es',
@@ -86,6 +89,7 @@ export const i18nReady = i18n
     experience: esExperience,
     oobe: esOOBE,
     desktop: esDesktop,
+    aruba: esAruba,
   },
 
   en: {
@@ -96,6 +100,7 @@ export const i18nReady = i18n
     experience: enExperience,
     oobe: enOOBE,
     desktop: enDesktop,
+    aruba: enAruba,
   },
 
   'pt-BR': {
@@ -106,6 +111,7 @@ export const i18nReady = i18n
     experience: ptBRExperience,
     oobe: ptBROOBE,
     desktop: ptBRDesktop,
+    aruba: ptBRAruba,
   },
 },
 
@@ -123,6 +129,7 @@ export const i18nReady = i18n
   'experience',
   'oobe',
   'desktop',
+  'aruba',
 ],
 
     defaultNS: 'common',

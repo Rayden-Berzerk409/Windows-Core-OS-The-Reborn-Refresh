@@ -255,6 +255,33 @@
       }
     }
   },
+  "optionalSteps": {
+    "title": "¿Quieres añadir algo más?",
+    "description": "Aruba está pensado para compartir, así que estos pasos de un equipo personal son opcionales. Marca los que quieras configurar ahora.",
+    "none": "Continuar sin añadir",
+    "items": {
+      "restore": {
+        "title": "Restaurar una copia",
+        "description": "Trae aplicaciones y ajustes de otro equipo"
+      },
+      "personalization": {
+        "title": "Personalizar sugerencias",
+        "description": "Cuéntanos para qué usarás el dispositivo"
+      },
+      "phone-link": {
+        "title": "Vincular un teléfono",
+        "description": "Fotos, mensajes y llamadas en la pantalla"
+      },
+      "edge-data": {
+        "title": "Datos de Microsoft Edge",
+        "description": "Favoritos e historial de otro navegador"
+      },
+      "game-pass": {
+        "title": "Xbox Game Pass",
+        "description": "Juegos para PC en la pantalla grande"
+      }
+    }
+  },
   "phoneLink": {
     "title": "Usa tu teléfono Android™ desde tu PC",
     "description": "¡Disfruta tus aplicaciones favoritas, responde mensajes, realiza llamadas, mira fotos y más! Al continuar, vincularás tu teléfono a tu cuenta de Microsoft. Esto te dará un acceso más fácil a tu teléfono mientras estés usando otros productos y servicios de Microsoft.",

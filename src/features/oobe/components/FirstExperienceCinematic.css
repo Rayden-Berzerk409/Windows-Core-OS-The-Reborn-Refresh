@@ -13,9 +13,11 @@
   object-fit: cover;
   object-position: center;
   background: #000000;
+}
 
+.wcos-first-experience-video[data-enlarged="true"] {
   transform: scale(1.75);
-transform-origin: center;
+  transform-origin: center;
 }
 
 .wcos-cinematic-playback-fallback {
