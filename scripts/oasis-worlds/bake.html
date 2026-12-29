@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Oasis: bake</title>
+<script type="module">
+import { bake } from './tracer.js'
+window.run = async (name, options) => { const m = await import(`./${name}.js`); return bake({ scene: m.build(), place: m.place, exposure: m.exposure, ...options }) }
+window.ready = true
+</script>

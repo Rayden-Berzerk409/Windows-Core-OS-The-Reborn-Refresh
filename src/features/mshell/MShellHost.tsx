@@ -12,6 +12,8 @@ import { useScarlettStore } from '../scarlett/core/scarlett.store'
 import { ScarlettExperience } from '../scarlett/ScarlettExperience'
 import { useKioskStore } from '../kiosk/core/kiosk.store'
 import { KioskExperience } from '../kiosk/KioskExperience'
+import { useOasisStore } from '../oasis/core/oasis.store'
+import { OasisExperience } from '../oasis/OasisExperience'
 import { useDesktopStore } from '../shell/core/desktop.store'
 import { ShellExperience } from '../shell/ShellExperience'
 import { useMShellUI } from './mshell.ui'
@@ -40,6 +42,7 @@ export function MShellHost() {
   const aruba = shell === 'aruba'
   const scarlett = shell === 'scarlett'
   const kiosk = shell === 'kiosk'
+  const oasis = shell === 'oasis'
   const x10Theme = useDesktopStore(state => state.theme)
   const x10Covered = useDesktopStore(state => !!state.leaving || state.asleep || !!state.confirming)
   const arubaTheme = useArubaStore(state => state.theme)
@@ -48,9 +51,10 @@ export function MShellHost() {
   const scarlettInUse = useScarlettStore(state => state.active)
   const kioskTheme = useKioskStore(state => state.theme)
   const kioskInUse = useKioskStore(state => state.active)
+  const oasisInUse = useOasisStore(state => state.active)
   // Whoever uses an assigned app cannot leave it for another shell.
   const confined = useKioskStore(state => state.confined)
-  const theme = kiosk ? kioskTheme : scarlett ? 'dark' : aruba ? arubaTheme : x10Theme
+  const theme = kiosk ? kioskTheme : scarlett || oasis ? 'dark' : aruba ? arubaTheme : x10Theme
   const covered = kiosk ? confined && phase === 'desktop' : aruba ? arubaCovered : x10Covered
   const { view: requested, target } = useMShellUI()
   const { reducedMotion } = useSystemEnvironment()
@@ -136,7 +140,10 @@ export function MShellHost() {
       {(kiosk || kioskInUse) && <div className="mshell-retained" hidden={!kiosk || switching} inert={blocked || !kiosk || switching}>
         <KioskExperience suspended={!kiosk || switching} />
       </div>}
-      {shell && !x10 && !aruba && !scarlett && !kiosk && !switching && <div inert={blocked}><StandbyWorkspace shell={shell} /></div>}
+      {(oasis || oasisInUse) && <div className="mshell-retained" hidden={!oasis || switching} inert={blocked || !oasis || switching}>
+        <OasisExperience suspended={!oasis || switching} />
+      </div>}
+      {shell && !x10 && !aruba && !scarlett && !kiosk && !oasis && !switching && <div inert={blocked}><StandbyWorkspace shell={shell} /></div>}
       {view === 'overview' && !own && <div className="mshell-panel" role="dialog" aria-modal="true" aria-label={t('mshell.title')}
         onClick={() => useMShellUI.getState().close()}>
         {locked && <p><LockClosed20Regular />{t('mshell.locked')}</p>}

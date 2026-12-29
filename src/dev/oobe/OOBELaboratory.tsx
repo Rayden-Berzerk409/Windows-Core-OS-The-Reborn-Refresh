@@ -54,6 +54,10 @@ const screenNames: Record<OOBEScreenId, string> = {
   privacy: 'Privacidad',
   'portal-access': 'Acceso al portal (Kiosk)',
   'device-role': 'Función del dispositivo (Kiosk)',
+  'headset-fit': 'Ajuste de las gafas (Oasis)',
+  'eye-calibration': 'Calibración de los ojos (Oasis)',
+  gestures: 'Gestos (Oasis)',
+  'space-scan': 'Reconocer el espacio (Oasis)',
   'optional-steps': 'Pasos opcionales',
   'restore-welcome': 'Restauración: bienvenida',
   'restore-device': 'Restauración: elegir equipo',
@@ -202,6 +206,7 @@ export function OOBELaboratory() {
                 <option value="aruba">Aruba</option>
                 <option value="scarlett">Scarlett</option>
                 <option value="kiosk">Kiosk</option>
+                <option value="oasis">Oasis</option>
               </select>
             </label>
 

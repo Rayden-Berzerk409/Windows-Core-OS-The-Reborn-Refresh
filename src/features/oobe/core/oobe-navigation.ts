@@ -34,7 +34,8 @@ export function resolveNextOOBEScreen(
   context: OOBENavigationContext,
 ): OOBEScreenId | null {
   const resolve = context.shell === 'scarlett' ? resolveConsoleStep
-    : context.shell === 'kiosk' ? resolveDeviceStep : resolveStep
+    : context.shell === 'kiosk' ? resolveDeviceStep
+    : context.shell === 'oasis' ? resolveHeadsetStep : resolveStep
   const offered = context.shell && optionalStepsOf[context.shell]
   let next = resolve(currentScreen, context)
 
@@ -108,6 +109,37 @@ function resolveDeviceStep(
     case 'portal-access':
       return 'device-role'
     case 'device-role':
+      if (context.offline) return 'checkpoint'
+      return context.work ? 'final-updates' : 'optional-steps'
+    case 'game-pass':
+      return 'additional-keyboard'
+    case 'additional-keyboard':
+      return 'final-updates'
+    default:
+      return resolveStep(currentScreen, context)
+  }
+}
+
+/* The first start of HoloLens 2: how it is worn, how it sees the eyes, how the
+   hands work and which space it recognizes. */
+function resolveHeadsetStep(
+  currentScreen: OOBEScreenId,
+  context: OOBENavigationContext,
+): OOBEScreenId | null {
+  switch (currentScreen) {
+    case 'region':
+      return 'headset-fit'
+    case 'headset-fit':
+      return 'eye-calibration'
+    case 'eye-calibration':
+      return 'keyboard'
+    case 'keyboard':
+      return 'network'
+    case 'privacy':
+      return 'gestures'
+    case 'gestures':
+      return 'space-scan'
+    case 'space-scan':
       if (context.offline) return 'checkpoint'
       return context.work ? 'final-updates' : 'optional-steps'
     case 'game-pass':

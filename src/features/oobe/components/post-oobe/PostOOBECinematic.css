@@ -33,6 +33,10 @@
   background: radial-gradient(ellipse at 28% 20%, #0f5a16, transparent 62%), #041207;
 }
 
+.wcos-post-oobe[data-shell="oasis"] .wcos-post-oobe-art {
+  background: radial-gradient(ellipse at 28% 20%, #5b3f9c, transparent 62%), #0c0f2c;
+}
+
 .wcos-post-oobe[data-shell="kiosk"] .wcos-post-oobe-art {
   background: radial-gradient(ellipse at 28% 20%, #0b4a8c, transparent 62%), #030d1f;
 }

@@ -1,0 +1,325 @@
+{
+  "world": {
+    "label": "View of the place: {{place}}. Drag or use the arrow keys to look around."
+  },
+  "places": {
+    "loft": "Loft at sunset",
+    "workshop": "Workshop",
+    "oasis": "Night oasis",
+    "camera": "Your room"
+  },
+  "access": {
+    "starting": "Starting Windows Holographic",
+    "touch": "Look here or touch to sign in",
+    "recognized": "We recognized you. Confirm it's you.",
+    "local": "Local account",
+    "erase": "Erase",
+    "welcome": "Welcome to Oasis",
+    "preparing": "Putting your holograms in place"
+  },
+  "apps": {
+    "edge": "Microsoft Edge",
+    "holograms": "3D Viewer",
+    "guides": "Guides",
+    "photos": "Photos",
+    "settings": "Settings",
+    "mail": "Mail",
+    "calendar": "Calendar",
+    "feedback": "Feedback Hub",
+    "tips": "Tips"
+  },
+  "slate": {
+    "follow": "Follow me"
+  },
+  "start": {
+    "title": "Start",
+    "network": "Network",
+    "offline": "Offline",
+    "volume": "Volume",
+    "all": "All apps",
+    "pinned": "Pinned",
+    "photo": "Take a photo",
+    "video": "Record a video",
+    "stop": "Stop recording",
+    "fullScreen": "Full screen",
+    "lock": "Lock"
+  },
+  "home": {
+    "hint": "Drag to look around. Right-click or Space opens Start.",
+    "gotIt": "Got it"
+  },
+  "holograms": {
+    "intro": "Choose a model and it will stay in your space. Drag it to rest it on a table or on the floor.",
+    "placed_one": "{{count}} hologram in this space",
+    "placed_other": "{{count}} holograms in this space",
+    "left": "Rotate left",
+    "right": "Rotate right",
+    "smaller": "Smaller",
+    "larger": "Larger",
+    "remove": "Remove",
+    "done": "Done",
+    "names": {
+      "planet": "Planet",
+      "rocket": "Rocket",
+      "balloon": "Balloon",
+      "butterfly": "Butterfly",
+      "robot": "Robot",
+      "cactus": "Cactus",
+      "turbo": "Turbocharger",
+      "logo": "Windows"
+    },
+    "about": {
+      "planet": "Floats and spins with its rings",
+      "rocket": "Ready for liftoff",
+      "balloon": "Rises and falls slowly",
+      "butterfly": "Flaps its wings",
+      "robot": "A desk companion",
+      "cactus": "Needs no water",
+      "turbo": "The piece from Guides, complete",
+      "logo": "The logo in glass"
+    }
+  },
+  "guides": {
+    "title": "Assemble a turbocharger",
+    "intro": "The six parts float over the table. The guide lights up the next one and shows where it goes.",
+    "begin": "Start here",
+    "workshop": "Go to the workshop",
+    "step": "Step {{step}} of {{total}}",
+    "finished": "Completed",
+    "running": "It's running!",
+    "runningBody": "Exhaust gases spin the turbine and the shaft drives the compressor, which pushes air into the engine.",
+    "place": "Place the part",
+    "again": "Do it again",
+    "end": "Finish",
+    "parts": {
+      "turbine-housing": {
+        "title": "Turbine housing",
+        "body": "Exhaust gases enter here. It is the base of the whole assembly."
+      },
+      "shaft": {
+        "title": "Shaft and turbine wheel",
+        "body": "Slide it straight through the center. It spins at over 100,000 rpm."
+      },
+      "bearing": {
+        "title": "Bearing housing",
+        "body": "Holds the shaft on a film of oil."
+      },
+      "compressor": {
+        "title": "Compressor wheel",
+        "body": "The blue wheel draws in air. Mind the edges of the blades."
+      },
+      "nut": {
+        "title": "Shaft nut",
+        "body": "Secures the compressor to the shaft."
+      },
+      "compressor-housing": {
+        "title": "Compressor housing",
+        "body": "Closes the assembly and carries pressurized air to the engine."
+      }
+    }
+  },
+  "photos": {
+    "captures": "Your captures",
+    "empty": "Photos and videos of your space, with its holograms, will appear here.",
+    "places": "360° places",
+    "download": "Download",
+    "delete": "Delete",
+    "kept": "Photo saved in Photos",
+    "failed": "The photo couldn't be taken here.",
+    "recording": "Recording"
+  },
+  "calendar": {
+    "previous": "Previous month",
+    "next": "Next month",
+    "empty": "You have nothing planned.",
+    "placeholder": "New event",
+    "add": "Add",
+    "remove": "Remove event"
+  },
+  "mail": {
+    "inbox": "Inbox",
+    "notice": "Demo message: Oasis doesn't read any real mail.",
+    "welcome": {
+      "from": "The Oasis team",
+      "subject": "Your space is ready",
+      "body": "Hi {{name}},\n\nWindows stay where you leave them and holograms rest on the real surfaces of the place. Look around: there's room for everything.",
+      "action": "See the tips"
+    },
+    "guide": {
+      "from": "Guides",
+      "subject": "You have a turbocharger to assemble",
+      "body": "The blue bench in the workshop is free.\n\nThere are six parts and the guide shows you every step.",
+      "action": "Open Guides"
+    },
+    "headsets": {
+      "from": "Project on GitHub",
+      "subject": "Do you have a VR headset?",
+      "body": "Oasis can also be seen inside a Meta Quest, an HTC Vive or another compatible headset.\n\nThe creator of this project doesn't own one to test it. If you do, tell us how it went.",
+      "action": "Share my experience"
+    }
+  },
+  "feedback": {
+    "intro": "Prepare a report for the project on GitHub. You review it and decide whether to send it.",
+    "kind": "Kind of report",
+    "kinds": {
+      "headset": "With a VR headset",
+      "problem": "Problem",
+      "idea": "Idea"
+    },
+    "title": "Summary",
+    "details": "Details",
+    "example": {
+      "headset": "Example: works on Meta Quest 3",
+      "problem": "Example: a window doesn't move",
+      "idea": "Example: a new place"
+    },
+    "report": "Technical details included",
+    "open": "Continue on GitHub",
+    "copy": "Copy",
+    "copied": "Report copied",
+    "notice": "A GitHub page will open with the text ready. You need your own account to post it."
+  },
+  "tips": {
+    "intro": "The essentials for getting around Oasis.",
+    "look": {
+      "title": "Look around",
+      "body": "Drag the place, or use the arrow keys or the mouse wheel."
+    },
+    "start": {
+      "title": "Open Start",
+      "body": "Right-click, press Space or use the Windows button."
+    },
+    "windows": {
+      "title": "Arrange the windows",
+      "body": "Carry them by their bar, resize them from the corner and bring them closer with the wheel. The pin makes them follow you."
+    },
+    "holograms": {
+      "title": "Place holograms",
+      "body": "Drag them over tables and floors. The wheel resizes them and Delete removes them."
+    },
+    "scan": {
+      "title": "Scan the space",
+      "body": "Click a wall or the floor to see the mesh that knows the place."
+    },
+    "voice": {
+      "title": "Speak",
+      "body": "Turn on voice and say “open Photos” or “take a photo”."
+    },
+    "headset": {
+      "title": "Step in with your headset",
+      "body": "If you connect a VR headset, a button appears to step in, in 360°."
+    }
+  },
+  "settings": {
+    "pages": {
+      "space": "Space",
+      "system": "System",
+      "voice": "Speech",
+      "headset": "VR headset",
+      "account": "Account",
+      "about": "About"
+    },
+    "spaceIntro": "Choose the place around you.",
+    "camera": "Use my camera",
+    "cameraBody": "Holograms appear over your room. The picture never leaves this browser.",
+    "cameraDenied": "The camera couldn't be used.",
+    "scan": "Scan the space again",
+    "scanBody": "Runs the mesh over the place.",
+    "lean": "Depth with the mouse",
+    "leanBody": "The view leans slightly as the pointer moves.",
+    "brightness": "Brightness",
+    "sounds": "Space sounds",
+    "soundsBody": "Each sound comes from its place.",
+    "voiceIntro": "Say a command out loud. Your browser may send the audio to its own service to recognize it.",
+    "listen": "Listen for commands",
+    "listenBody": "The browser will ask for permission to use the microphone.",
+    "device": "Device name",
+    "calibration": "Eye calibration",
+    "calibrated": "Completed during setup",
+    "notCalibrated": "Skipped",
+    "notice": "Oasis is a concept inspired by Windows Holographic and HoloLens. It is not a Microsoft product."
+  },
+  "voice": {
+    "title": "Speech",
+    "on": "Listening",
+    "off": "Off",
+    "missing": "Not available",
+    "missingBody": "This browser doesn't recognize speech. Try Microsoft Edge or Google Chrome.",
+    "denied": "The microphone doesn't have permission.",
+    "unknown": "I didn't get that command.",
+    "orders": {
+      "start": "Start",
+      "app": "Open Photos",
+      "follow": "Follow me",
+      "close": "Close",
+      "photo": "Take a photo",
+      "video": "Record a video",
+      "lock": "Lock"
+    }
+  },
+  "headset": {
+    "enter": "Enter with my headset",
+    "enterRoom": "Enter seeing my room",
+    "leave": "Leave",
+    "found": "A headset is ready. Put it on and enter.",
+    "none": "We didn't find a connected headset. The practice view shows you what it would look like.",
+    "practice": "Practice view",
+    "how": "How to connect it",
+    "step1": "Connect the headset to the PC with SteamVR, Meta Quest Link or its maker's app, or open this page in the headset's own browser.",
+    "step2": "Use Microsoft Edge or Google Chrome.",
+    "step3": "When the headset button appears, press it and put the headset on.",
+    "controls": "Controls",
+    "controlsBody": "Point and pull the trigger. The grip button opens Start. The stick scrolls the content and turns the view.",
+    "untested": "This feature hasn't been tested with a physical headset. Your report in Feedback Hub helps a lot.",
+    "failed": "Couldn't enter with the headset.",
+    "inside": "Oasis is in your headset",
+    "insideBody": "Take it off or leave from Start to continue on this screen.",
+    "practiceBody": "This is what each eye sees. The mouse is your hand; hold the right button to look around; Esc to leave.",
+    "space": "Space",
+    "done": "Done"
+  },
+  "setup": {
+    "fit": {
+      "title": "Adjust your headset",
+      "body": "Turn the dial until the visor feels snug and comfortable. You'll see all four edges clearly.",
+      "dial": "Adjustment dial",
+      "loose": "Still loose",
+      "tight": "Too tight",
+      "good": "Perfect fit"
+    },
+    "eyes": {
+      "title": "Let's calibrate your eyes",
+      "body": "Keep your head still and follow each point with the pointer. This keeps holograms sharp.",
+      "point": "Point {{point}} of {{total}}",
+      "done": "Your eyes are calibrated",
+      "privacy": "This is a simulation: your camera isn't used.",
+      "skip": "Skip for now"
+    },
+    "gestures": {
+      "title": "Learn the gestures",
+      "body": "Practice all three with the hologram.",
+      "touch": {
+        "title": "Touch",
+        "body": "Click the hologram."
+      },
+      "move": {
+        "title": "Grab and move",
+        "body": "Drag it to one side."
+      },
+      "start": {
+        "title": "Open Start",
+        "body": "Press the Windows button on your wrist."
+      },
+      "done": "You're ready to use Oasis!"
+    },
+    "scan": {
+      "title": "Where will you use Oasis?",
+      "body": "Your headset will recognize the walls, floor and tables of the place to rest holograms on them.",
+      "start": "Scan",
+      "working": "Scanning the space",
+      "done": "Space recognized",
+      "surfaces": "Walls, floor and tables ready"
+    },
+    "next": "Next"
+  }
+}

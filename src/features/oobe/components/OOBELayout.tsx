@@ -10,6 +10,7 @@ import { useSystemStore } from '../../../core/state/system.store'
 
 import { setupAssets } from '../../../assets/setup.assets'
 import arubaBackdrop from '../../../assets/shells/aruba/wallpapers/wave-blurred.webp'
+import oasisBackdrop from '../../../assets/shells/oasis/places/oasis-blurred.webp'
 import kioskBackdrop from '../../../assets/shells/kiosk/wallpapers/cloud-blurred.webp'
 import scarlettBackdrop from '../../../assets/shells/scarlett/wallpapers/emerald-blurred.webp'
 
@@ -52,6 +53,7 @@ export function OOBELayout({
   const wallpaper = shell === 'aruba' ? arubaBackdrop
     : shell === 'scarlett' ? scarlettBackdrop
     : shell === 'kiosk' ? kioskBackdrop
+    : shell === 'oasis' ? oasisBackdrop
     : setupAssets.wallpapers[quality]
 
   const layoutStyle = {

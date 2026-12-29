@@ -11,6 +11,7 @@ import {
 import { useTranslation } from 'react-i18next'
 
 import boardArtwork from '../../../../assets/shells/aruba/wallpapers/wave-thumbnail.webp'
+import headsetArtwork from '../../../../assets/shells/oasis/places/loft-thumbnail.webp'
 import deviceArtwork from '../../../../assets/shells/kiosk/wallpapers/cloud-thumbnail.webp'
 import consoleArtwork from '../../../../assets/shells/scarlett/wallpapers/emerald-thumbnail.webp'
 import { useSystemStore } from '../../../../core/state/system.store'
@@ -37,8 +38,8 @@ export function OptionalStepsScreen() {
   const { t } = useTranslation('oobe')
   const shell = useSystemStore(state => state.setupEdition.installationTarget) ?? 'aruba'
   const steps = optionalStepsOf[shell] ?? []
-  const context = shell === 'scarlett' ? 'console' : shell === 'kiosk' ? 'device' : undefined
-  const artwork = shell === 'scarlett' ? consoleArtwork : shell === 'kiosk' ? deviceArtwork : boardArtwork
+  const context = shell === 'scarlett' ? 'console' : shell === 'kiosk' ? 'device' : shell === 'oasis' ? 'headset' : undefined
+  const artwork = shell === 'scarlett' ? consoleArtwork : shell === 'kiosk' ? deviceArtwork : shell === 'oasis' ? headsetArtwork : boardArtwork
   const chosen = useOOBEStore(state => state.optionalSteps) ?? []
   const { setOptionalSteps, next, back } = useOOBEStore.getState()
 

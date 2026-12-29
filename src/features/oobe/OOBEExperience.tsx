@@ -85,6 +85,13 @@ import {
   PortalAccessScreen,
 } from './screens/kiosk/KioskScreens'
 
+import {
+  EyeCalibrationScreen,
+  GesturesScreen,
+  HeadsetFitScreen,
+  SpaceScanScreen,
+} from './screens/oasis/OasisScreens'
+
 import { PadHost } from '../gamepad/PadHost'
 
 import { OptionalStepsScreen } from './screens/services/OptionalStepsScreen'
@@ -363,6 +370,18 @@ export function OOBEExperience() {
 
       case 'device-role':
         return <DeviceRoleScreen />
+
+      case 'headset-fit':
+        return <HeadsetFitScreen />
+
+      case 'eye-calibration':
+        return <EyeCalibrationScreen />
+
+      case 'gestures':
+        return <GesturesScreen />
+
+      case 'space-scan':
+        return <SpaceScanScreen />
 
       case 'optional-steps':
         return <OptionalStepsScreen />

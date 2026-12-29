@@ -43,6 +43,10 @@ export type OOBEScreenId =
   | 'privacy'
   | 'portal-access'
   | 'device-role'
+  | 'headset-fit'
+  | 'eye-calibration'
+  | 'gestures'
+  | 'space-scan'
   | 'optional-steps'
   | 'restore-welcome'
   | 'restore-device'
@@ -118,6 +122,8 @@ export const optionalStepsOf: Partial<Record<ShellId, readonly OptionalStepId[]>
   scarlett: ['restore', 'personalization', 'phone-link', 'onedrive', 'edge-data', 'microsoft-365', 'additional-keyboard'],
   // A dedicated device has no owner to please.
   kiosk: ['restore', 'personalization', 'phone-link', 'onedrive', 'edge-data', 'microsoft-365', 'game-pass', 'additional-keyboard'],
+  // A headset shows other things than a computer.
+  oasis: ['restore', 'personalization', 'phone-link', 'onedrive', 'edge-data', 'microsoft-365', 'game-pass', 'additional-keyboard'],
 }
 
 export interface OOBESession {

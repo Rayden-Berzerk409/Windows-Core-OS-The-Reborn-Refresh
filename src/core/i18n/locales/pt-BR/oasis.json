@@ -1,0 +1,325 @@
+{
+  "world": {
+    "label": "Vista do lugar: {{place}}. Arraste ou use as setas para olhar ao redor."
+  },
+  "places": {
+    "loft": "Loft ao entardecer",
+    "workshop": "Oficina",
+    "oasis": "Oásis noturno",
+    "camera": "Seu ambiente"
+  },
+  "access": {
+    "starting": "Iniciando o Windows Holographic",
+    "touch": "Olhe aqui ou toque para entrar",
+    "recognized": "Reconhecemos você. Confirme que é você.",
+    "local": "Conta local",
+    "erase": "Apagar",
+    "welcome": "Bem-vindo ao Oasis",
+    "preparing": "Colocando seus hologramas no lugar"
+  },
+  "apps": {
+    "edge": "Microsoft Edge",
+    "holograms": "Visualizador 3D",
+    "guides": "Guias",
+    "photos": "Fotos",
+    "settings": "Configurações",
+    "mail": "Email",
+    "calendar": "Calendário",
+    "feedback": "Hub de Comentários",
+    "tips": "Dicas"
+  },
+  "slate": {
+    "follow": "Seguir-me"
+  },
+  "start": {
+    "title": "Iniciar",
+    "network": "Rede",
+    "offline": "Sem conexão",
+    "volume": "Volume",
+    "all": "Todos os aplicativos",
+    "pinned": "Fixados",
+    "photo": "Tirar uma foto",
+    "video": "Gravar um vídeo",
+    "stop": "Parar a gravação",
+    "fullScreen": "Tela inteira",
+    "lock": "Bloquear"
+  },
+  "home": {
+    "hint": "Arraste para olhar ao redor. O botão direito ou Espaço abre o Iniciar.",
+    "gotIt": "Entendi"
+  },
+  "holograms": {
+    "intro": "Escolha um modelo e ele ficará no seu espaço. Arraste-o para apoiá-lo em uma mesa ou no chão.",
+    "placed_one": "{{count}} holograma neste espaço",
+    "placed_other": "{{count}} hologramas neste espaço",
+    "left": "Girar para a esquerda",
+    "right": "Girar para a direita",
+    "smaller": "Menor",
+    "larger": "Maior",
+    "remove": "Remover",
+    "done": "Concluir",
+    "names": {
+      "planet": "Planeta",
+      "rocket": "Foguete",
+      "balloon": "Balão",
+      "butterfly": "Borboleta",
+      "robot": "Robô",
+      "cactus": "Cacto",
+      "turbo": "Turbocompressor",
+      "logo": "Windows"
+    },
+    "about": {
+      "planet": "Flutua e gira com seus anéis",
+      "rocket": "Pronto para decolar",
+      "balloon": "Sobe e desce devagar",
+      "butterfly": "Bate as asas",
+      "robot": "Um companheiro de mesa",
+      "cactus": "Não precisa de água",
+      "turbo": "A peça do Guias, completa",
+      "logo": "O logotipo em vidro"
+    }
+  },
+  "guides": {
+    "title": "Monte um turbocompressor",
+    "intro": "As seis peças flutuam sobre a mesa. O guia ilumina a próxima e mostra onde ela vai.",
+    "begin": "Começar aqui",
+    "workshop": "Ir para a oficina",
+    "step": "Etapa {{step}} de {{total}}",
+    "finished": "Concluído",
+    "running": "Está funcionando!",
+    "runningBody": "Os gases de escape giram a turbina e o eixo move o compressor, que empurra ar para o motor.",
+    "place": "Colocar a peça",
+    "again": "Repetir",
+    "end": "Encerrar",
+    "parts": {
+      "turbine-housing": {
+        "title": "Carcaça da turbina",
+        "body": "Por aqui entram os gases de escape. É a base de todo o conjunto."
+      },
+      "shaft": {
+        "title": "Eixo e roda da turbina",
+        "body": "Entra reto pelo centro. Gira a mais de 100 000 rpm."
+      },
+      "bearing": {
+        "title": "Corpo de mancais",
+        "body": "Sustenta o eixo sobre uma película de óleo."
+      },
+      "compressor": {
+        "title": "Roda do compressor",
+        "body": "A roda azul aspira o ar. Cuidado com as bordas das pás."
+      },
+      "nut": {
+        "title": "Porca do eixo",
+        "body": "Prende o compressor ao eixo."
+      },
+      "compressor-housing": {
+        "title": "Carcaça do compressor",
+        "body": "Fecha o conjunto e leva o ar pressurizado ao motor."
+      }
+    }
+  },
+  "photos": {
+    "captures": "Suas capturas",
+    "empty": "As fotos e os vídeos do seu espaço, com seus hologramas, aparecerão aqui.",
+    "places": "Lugares em 360°",
+    "download": "Baixar",
+    "delete": "Excluir",
+    "kept": "Foto salva em Fotos",
+    "failed": "Não foi possível tirar a foto aqui.",
+    "recording": "Gravando"
+  },
+  "calendar": {
+    "previous": "Mês anterior",
+    "next": "Próximo mês",
+    "empty": "Você não tem nada planejado.",
+    "placeholder": "Novo evento",
+    "add": "Adicionar",
+    "remove": "Remover evento"
+  },
+  "mail": {
+    "inbox": "Caixa de entrada",
+    "notice": "Mensagem de demonstração: o Oasis não lê nenhum email real.",
+    "welcome": {
+      "from": "Equipe do Oasis",
+      "subject": "Seu espaço está pronto",
+      "body": "Olá, {{name}}:\n\nAs janelas ficam onde você as deixa e os hologramas se apoiam nas superfícies reais do lugar. Olhe ao redor: há espaço para tudo.",
+      "action": "Ver as dicas"
+    },
+    "guide": {
+      "from": "Guias",
+      "subject": "Você tem um turbocompressor para montar",
+      "body": "A bancada azul da oficina está livre.\n\nSão seis peças e o guia mostra cada etapa.",
+      "action": "Abrir o Guias"
+    },
+    "headsets": {
+      "from": "Projeto no GitHub",
+      "subject": "Você tem óculos de realidade virtual?",
+      "body": "O Oasis também pode ser visto em um Meta Quest, HTC Vive ou outro compatível.\n\nQuem criou este projeto não tem um para testar. Se você tem, conte como foi.",
+      "action": "Contar minha experiência"
+    }
+  },
+  "feedback": {
+    "intro": "Prepare um relatório para o projeto no GitHub. Você revisa e decide se quer enviar.",
+    "kind": "Tipo de relatório",
+    "kinds": {
+      "headset": "Com óculos VR",
+      "problem": "Problema",
+      "idea": "Ideia"
+    },
+    "title": "Resumo",
+    "details": "Detalhes",
+    "example": {
+      "headset": "Exemplo: funciona no Meta Quest 3",
+      "problem": "Exemplo: uma janela não se move",
+      "idea": "Exemplo: um novo lugar"
+    },
+    "report": "Dados técnicos incluídos",
+    "open": "Continuar no GitHub",
+    "copy": "Copiar",
+    "copied": "Relatório copiado",
+    "notice": "Uma página do GitHub será aberta com o texto pronto. Você precisa da sua própria conta para publicar."
+  },
+  "tips": {
+    "intro": "O essencial para se mover pelo Oasis.",
+    "look": {
+      "title": "Olhe ao redor",
+      "body": "Arraste o lugar, use as setas ou a roda do mouse."
+    },
+    "start": {
+      "title": "Abra o Iniciar",
+      "body": "Clique com o botão direito, pressione Espaço ou use o botão do Windows."
+    },
+    "windows": {
+      "title": "Organize as janelas",
+      "body": "Leve-as pela barra, aumente pelo canto e aproxime com a roda. Com o alfinete, elas seguem você."
+    },
+    "holograms": {
+      "title": "Coloque hologramas",
+      "body": "Arraste-os sobre mesas e pisos. A roda muda o tamanho e Delete os remove."
+    },
+    "scan": {
+      "title": "Reconheça o espaço",
+      "body": "Clique em uma parede ou no chão para ver a malha que conhece o lugar."
+    },
+    "voice": {
+      "title": "Fale",
+      "body": "Ative a voz e diga “abrir Fotos” ou “tirar uma foto”."
+    },
+    "headset": {
+      "title": "Entre com seus óculos",
+      "body": "Se você conectar óculos de realidade virtual, um botão aparece para entrar em 360°."
+    }
+  },
+  "settings": {
+    "pages": {
+      "space": "Espaço",
+      "system": "Sistema",
+      "voice": "Fala",
+      "headset": "Óculos VR",
+      "account": "Conta",
+      "about": "Sobre"
+    },
+    "spaceIntro": "Escolha o lugar ao seu redor.",
+    "camera": "Usar minha câmera",
+    "cameraBody": "Os hologramas aparecem sobre o seu ambiente. A imagem não sai deste navegador.",
+    "cameraDenied": "Não foi possível usar a câmera.",
+    "scan": "Reconhecer o espaço novamente",
+    "scanBody": "Percorre o lugar com a malha.",
+    "lean": "Profundidade com o mouse",
+    "leanBody": "A vista se inclina um pouco ao mover o ponteiro.",
+    "brightness": "Brilho",
+    "sounds": "Sons do espaço",
+    "soundsBody": "Cada som vem do seu lugar.",
+    "voiceIntro": "Diga um comando em voz alta. Seu navegador pode enviar o áudio ao próprio serviço para reconhecê-lo.",
+    "listen": "Ouvir comandos",
+    "listenBody": "O navegador pedirá permissão para usar o microfone.",
+    "device": "Nome do dispositivo",
+    "calibration": "Calibração dos olhos",
+    "calibrated": "Concluída durante a configuração",
+    "notCalibrated": "Ignorada",
+    "notice": "O Oasis é um conceito inspirado no Windows Holographic e no HoloLens. Não é um produto da Microsoft."
+  },
+  "voice": {
+    "title": "Fala",
+    "on": "Ouvindo",
+    "off": "Desativada",
+    "missing": "Indisponível",
+    "missingBody": "Este navegador não reconhece fala. Tente com o Microsoft Edge ou o Google Chrome.",
+    "denied": "O microfone não tem permissão.",
+    "unknown": "Não entendi esse comando.",
+    "orders": {
+      "start": "Iniciar",
+      "app": "Abrir Fotos",
+      "follow": "Siga-me",
+      "close": "Fechar",
+      "photo": "Tirar uma foto",
+      "video": "Gravar um vídeo",
+      "lock": "Bloquear"
+    }
+  },
+  "headset": {
+    "enter": "Entrar com meus óculos",
+    "enterRoom": "Entrar vendo meu ambiente",
+    "leave": "Sair",
+    "found": "Há óculos prontos. Coloque-os e entre.",
+    "none": "Não encontramos óculos conectados. A vista de prática mostra como ficaria.",
+    "practice": "Vista de prática",
+    "how": "Como conectar",
+    "step1": "Conecte os óculos ao PC com SteamVR, Meta Quest Link ou o aplicativo do fabricante, ou abra esta página no navegador dos óculos.",
+    "step2": "Use o Microsoft Edge ou o Google Chrome.",
+    "step3": "Quando o botão dos óculos aparecer, pressione-o e coloque-os.",
+    "controls": "Controles",
+    "controlsBody": "Aponte e aperte o gatilho. O botão lateral abre o Iniciar. A alavanca rola o conteúdo e gira a vista.",
+    "untested": "Este recurso não foi testado com óculos físicos. Seu relatório no Hub de Comentários ajuda muito.",
+    "failed": "Não foi possível entrar com os óculos.",
+    "inside": "O Oasis está nos seus óculos",
+    "insideBody": "Tire-os ou saia pelo Iniciar para continuar nesta tela.",
+    "practiceBody": "É assim que cada olho vê. O mouse é sua mão; com o botão direito você olha ao redor; Esc para sair.",
+    "space": "Espaço",
+    "done": "Concluir"
+  },
+  "setup": {
+    "fit": {
+      "title": "Ajuste seus óculos",
+      "body": "Gire o botão até que o visor fique firme e confortável. Você verá as quatro bordas com clareza.",
+      "dial": "Botão de ajuste",
+      "loose": "Ainda está solto",
+      "tight": "Apertado demais",
+      "good": "Ajuste perfeito"
+    },
+    "eyes": {
+      "title": "Vamos calibrar seus olhos",
+      "body": "Mantenha a cabeça parada e siga cada ponto com o ponteiro. Assim os hologramas ficam nítidos.",
+      "point": "Ponto {{point}} de {{total}}",
+      "done": "Seus olhos estão calibrados",
+      "privacy": "É uma simulação: sua câmera não é usada.",
+      "skip": "Ignorar por enquanto"
+    },
+    "gestures": {
+      "title": "Conheça os gestos",
+      "body": "Pratique os três com o holograma.",
+      "touch": {
+        "title": "Toque",
+        "body": "Clique no holograma."
+      },
+      "move": {
+        "title": "Pegue e mova",
+        "body": "Arraste-o para um lado."
+      },
+      "start": {
+        "title": "Abra o Iniciar",
+        "body": "Pressione o botão do Windows no seu pulso."
+      },
+      "done": "Você já sabe usar o Oasis!"
+    },
+    "scan": {
+      "title": "Onde você vai usar o Oasis?",
+      "body": "Seus óculos reconhecerão as paredes, o chão e as mesas do lugar para apoiar os hologramas.",
+      "start": "Reconhecer",
+      "working": "Reconhecendo o espaço",
+      "done": "Espaço reconhecido",
+      "surfaces": "Paredes, chão e mesas prontos"
+    },
+    "next": "Avançar"
+  }
+}

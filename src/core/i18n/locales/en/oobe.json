@@ -293,7 +293,8 @@
       }
     },
     "description_console": "Scarlett is made for gaming, so these steps of a personal computer are optional. Select the ones you want to set up now.",
-    "description_device": "Kiosk is meant for a single task, so these steps of a personal computer are optional. Select the ones you want to set up now."
+    "description_device": "Kiosk is meant for a single task, so these steps of a personal computer are optional. Select the ones you want to set up now.",
+    "description_headset": "Oasis joins you over the world you see, so these steps of a personal computer are optional. Select the ones you want to set up now."
   },
   "phoneLink": {
     "title": "Use your Android™ phone from your PC",

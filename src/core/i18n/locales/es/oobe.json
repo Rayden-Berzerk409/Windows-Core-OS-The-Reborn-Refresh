@@ -293,7 +293,8 @@
       }
     },
     "description_console": "Scarlett está pensado para jugar, así que estos pasos de un equipo personal son opcionales. Marca los que quieras configurar ahora.",
-    "description_device": "Kiosk está pensado para una sola tarea, así que estos pasos de un equipo personal son opcionales. Marca los que quieras configurar ahora."
+    "description_device": "Kiosk está pensado para una sola tarea, así que estos pasos de un equipo personal son opcionales. Marca los que quieras configurar ahora.",
+    "description_headset": "Oasis te acompaña sobre el mundo que ves, así que estos pasos de un equipo personal son opcionales. Marca los que quieras configurar ahora."
   },
   "phoneLink": {
     "title": "Usa tu teléfono Android™ desde tu PC",

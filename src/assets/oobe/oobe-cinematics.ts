@@ -17,7 +17,7 @@ const shared: OOBECinematics = { firstExperience, enlarged: true, focus, reveal 
 /* Films of each shell. Placing the files in its folder is enough: until they
    exist, the shared ones are shown. */
 const own = import.meta.glob<string>(
-  ['./aruba/*.mp4', './scarlett/*.mp4', './kiosk/*.mp4'],
+  ['./aruba/*.mp4', './scarlett/*.mp4', './kiosk/*.mp4', './oasis/*.mp4'],
   { eager: true, query: '?url', import: 'default' },
 )
 
