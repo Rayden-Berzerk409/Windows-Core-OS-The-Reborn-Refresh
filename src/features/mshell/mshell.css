@@ -1,0 +1,202 @@
+/* Morphable Shell. Same units as the Windows 10X shell it lives in. */
+.mshell-ui {
+  --u: clamp(.74px, min(100vw / 1920, 100vh / 1080), 2px);
+  --ms-panel: #f3f3f3e0; --ms-solid: #f3f3f3; --ms-hover: #0000000f; --ms-ink: #1b1b1b; --ms-muted: #5f5f5f;
+  --ms-stroke: #0000001f; --ms-button: #fdfdfd; --ms-top: #fff;
+  --ms-text: var(--wcos-font-text); --ms-display: var(--wcos-font-display);
+}
+.mshell-ui[data-theme="dark"] {
+  --ms-panel: #1c1c1ce0; --ms-solid: #202020; --ms-hover: #ffffff14; --ms-ink: #fff; --ms-muted: #b9b9b9;
+  --ms-stroke: #ffffff1f; --ms-button: #373737; --ms-top: #2b2b2b;
+}
+.mshell-ui[data-transparency="false"] { --ms-panel: var(--ms-solid); }
+.mshell-retained[hidden] { display: none; }
+:is(.mshell-panel, .mshell-strip, .mshell-store, .mshell-switch, .mshell-toast, .mshell-reminder, .mshell-standby) { font: max(13px, 15 * var(--u)) / 1.4 var(--ms-text); user-select: none; }
+:is(.mshell-panel, .mshell-strip, .mshell-store, .mshell-switch, .mshell-toast, .mshell-reminder, .mshell-standby) *,
+:is(.mshell-panel, .mshell-strip, .mshell-store, .mshell-switch, .mshell-toast, .mshell-reminder, .mshell-standby) { box-sizing: border-box; }
+:is(.mshell-panel, .mshell-strip, .mshell-store, .mshell-switch, .mshell-toast, .mshell-reminder, .mshell-standby) :is(h1, h2, h3, p, ul, ol) { margin: 0; padding: 0; list-style: none; }
+:is(.mshell-panel, .mshell-strip, .mshell-store, .mshell-switch, .mshell-toast, .mshell-reminder, .mshell-standby) button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: default; }
+:is(.mshell-store, .mshell-switch, .mshell-standby) button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+:is(.mshell-panel, .mshell-strip, .mshell-toast, .mshell-reminder) button:focus-visible { outline: 2px solid var(--ms-ink); outline-offset: 1px; }
+
+/* ART */
+.mshell-art { position: relative; width: 100%; height: 100%; overflow: hidden; background-size: cover; background-position: center bottom; }
+.mshell-art svg { display: block; width: 100%; height: 100%; }
+.mshell-art[data-shell="aruba"] { background: linear-gradient(35deg, #94d5da, #477d8e, #163c59); }
+.mshell-art[data-shell="scarlett"] { background: linear-gradient(35deg, #74c947, #107c10, #081c0a); }
+.mshell-art[data-shell="oasis"] { background: linear-gradient(35deg, #c3b0ff, #8262c5, #171d50); }
+.mshell-art[data-shell="kiosk"] { background: linear-gradient(35deg, #a6c4da, #5685ac, #142f45); }
+.mshell-mini > span { position: absolute; display: grid; place-items: center; border-radius: 2px; background: #f3f3f3; box-shadow: 0 1px 5px #0006; }
+.mshell-ui[data-theme="dark"] .mshell-mini > :is(span, i) { background: #2b2b2b; }
+.mshell-mini img { width: calc(22 * var(--u)); height: calc(22 * var(--u)); object-fit: contain; }
+.mshell-mini > i { position: absolute; inset: auto 0 0; height: 7%; background: #fff; }
+
+/* SHELLS OF THE TASK VIEW: dark glass in both themes, as over the wallpaper */
+.mshell-strip { --ms-panel: #12141bd9; --ms-solid: #1c1d22; --ms-hover: #ffffff17; --ms-ink: #fff; --ms-stroke: #ffffff1f; }
+.mshell-strip { position: absolute; z-index: 24; left: calc(12 * var(--u)); right: calc(12 * var(--u)); bottom: calc(87 * var(--u)); padding: calc(12 * var(--u)) calc(14 * var(--u)) calc(14 * var(--u)); border: 1px solid var(--ms-stroke); border-radius: 8px; background: var(--ms-panel); color: var(--ms-ink); --away: 0 calc(100% + 100 * var(--u)); --in: 380ms; --out: 200ms; }
+.mshell-ui[data-transparency="true"] .mshell-strip { backdrop-filter: blur(30px) saturate(1.4); }
+.mshell-strip h2 { text-align: center; font: 600 max(12.5px, 15 * var(--u)) / 1.4 var(--ms-text); }
+.mshell-tiles { margin-top: calc(8 * var(--u)); display: flex; justify-content: safe center; gap: calc(6 * var(--u)); overflow-x: auto; }
+.mshell-tile { position: relative; flex: none; border-radius: 6px; }
+.mshell-tile:hover, .mshell-tile[data-active="true"] { background: var(--ms-hover); }
+.mshell-tile[data-active="true"]::after { content: ""; position: absolute; left: 50%; bottom: 0; width: calc(42 * var(--u)); height: 3px; border-radius: 3px; background: var(--accent); transform: translateX(-50%); }
+.mshell-strip .mshell-tile-pick { width: calc(276 * var(--u)); padding: calc(7 * var(--u)) calc(10 * var(--u)) calc(11 * var(--u)); display: block; border-radius: 6px; text-align: left; }
+.mshell-tile-name { height: calc(28 * var(--u)); padding-right: 30px; display: flex; align-items: center; gap: 8px; font-size: max(12px, 14.5 * var(--u)); white-space: nowrap; }
+.mshell-tile-name em { padding: 0 7px; border-radius: 10px; background: var(--accent); color: #fff; font-size: max(10px, 11.5 * var(--u)); font-style: normal; font-weight: 600; }
+.mshell-tile-view { position: relative; display: block; height: calc(144 * var(--u)); overflow: hidden; border-radius: 5px; }
+.mshell-tile-new { display: grid; place-items: center; background: var(--ms-hover); border: 1px solid var(--ms-stroke); }
+.mshell-tile-work { position: absolute; inset: 0; padding: calc(12 * var(--u)); display: flex; flex-direction: column; justify-content: flex-end; gap: 7px; background: linear-gradient(#0006, #000c); color: #fff; font-size: max(11.5px, 13.5 * var(--u)); }
+.mshell-tile-work i { display: block; height: 4px; border-radius: 4px; background: #ffffff47; overflow: hidden; }
+.mshell-tile-work b { display: block; height: 100%; background: #fff; transition: width 250ms linear; }
+.mshell-strip .mshell-tile-close { position: absolute; top: calc(6 * var(--u)); right: calc(8 * var(--u)); width: max(22px, 28 * var(--u)); height: max(22px, 28 * var(--u)); display: grid; place-items: center; border-radius: 4px; }
+.mshell-strip .mshell-tile-close:hover { background: #c42b1c; color: #fff; }
+
+/* The same shells over the lock screen and the other shells */
+.mshell-panel { position: fixed; inset: 0; z-index: 60; display: grid; place-items: end center; background: #00000080; backdrop-filter: blur(28px); color: #fff; animation: mshell-in 220ms ease both; }
+.mshell-panel > p { max-width: min(560px, 86vw); display: flex; align-items: center; gap: 14px; font-size: max(14px, 17 * var(--u)); margin: 0 0 calc(330 * var(--u)); }
+.mshell-panel svg { flex: none; }
+.mshell-panel .mshell-strip { position: fixed; bottom: calc(24 * var(--u)); animation: mshell-up 380ms cubic-bezier(.1, .9, .2, 1) both; }
+
+/* NOTIFICATION AND REMINDER of Windows 11 */
+.mshell-toast { position: absolute; z-index: 26; right: 12px; bottom: calc(75 * var(--u) + 12px); width: min(364px, 100vw - 24px); border: 1px solid var(--ms-stroke); border-radius: 8px; background: var(--ms-panel); color: var(--ms-ink); font-size: 14px; line-height: 20px; box-shadow: 0 8px 28px #00000040; animation: mshell-toast 420ms cubic-bezier(.1, .9, .2, 1) both; transition: right 300ms cubic-bezier(.1, .9, .2, 1); }
+.mshell-ui[data-transparency="true"] .mshell-toast { backdrop-filter: blur(40px) saturate(1.5); }
+.mshell-toast[data-aside="true"] { right: calc(427 * var(--u) + 12px); }
+.mshell-standby .mshell-toast { bottom: 12px; }
+.mshell-toast header { position: relative; height: 42px; padding: 0 8px 0 15px; display: flex; align-items: center; font-size: 12px; }
+.mshell-toast header > span { flex: 1; margin-left: 11px; }
+.mshell-toast header > button { width: 34px; height: 30px; display: grid; place-items: center; border-radius: 4px; }
+.mshell-toast button:hover { background: var(--ms-hover); }
+.mshell-toast header > div { position: absolute; z-index: 1; right: 8px; top: 38px; width: 270px; padding: 4px; border: 1px solid var(--ms-stroke); border-radius: 8px; background: var(--ms-top); box-shadow: 0 8px 20px #0003; }
+.mshell-toast header > div button { width: 100%; padding: 8px 11px; border-radius: 4px; text-align: left; font-size: 13px; }
+.mshell-toast > strong { display: block; padding: 6px 15px 0; font-weight: 400; }
+.mshell-toast > p { padding: 0 15px; color: var(--ms-muted); }
+.mshell-toast > footer { padding: 17px 15px 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+:is(.mshell-toast, .mshell-reminder) > footer button { min-height: 32px; border: 1px solid var(--ms-stroke); border-radius: 4px; background: var(--ms-button); }
+:is(.mshell-toast, .mshell-reminder) > footer button:hover { background: color-mix(in srgb, var(--ms-button) 92%, var(--ms-ink)); }
+/* Content dialog of Windows 11: 8 px corners, layered surface, smoke behind. */
+.mshell-reminder { width: min(480px, 100vw - 32px); margin: auto; padding: 0; overflow: hidden; border: 1px solid #75757566; border-radius: 8px; background: var(--ms-solid); color: var(--ms-ink); font-size: 14px; line-height: 20px; box-shadow: 0 32px 64px #00000030, 0 2px 21px #00000026; animation: mshell-dialog 250ms cubic-bezier(0, 0, 0, 1) both; }
+.mshell-reminder::backdrop { background: #0000004d; animation: mshell-in 170ms linear both; }
+.mshell-reminder > div { padding: 24px; border-bottom: 1px solid var(--ms-stroke); background: var(--ms-top); }
+.mshell-reminder h2 { margin-bottom: 12px; font: 600 20px / 28px var(--ms-display); }
+.mshell-reminder > footer { padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mshell-reminder > footer button { border-bottom-color: color-mix(in srgb, var(--ms-stroke), var(--ms-ink) 18%); }
+.mshell-reminder > footer button[data-primary] { border-color: #ffffff14; border-bottom-color: #00000066; background: var(--accent); color: #fff; }
+.mshell-reminder > footer button[data-primary]:hover { background: color-mix(in srgb, var(--accent) 90%, #fff); }
+
+/* NEW SHELL: catalogue of a console */
+.mshell-store { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; overflow: hidden; background: #0a0c12; color: #fff; color-scheme: dark; animation: mshell-in 280ms ease both; }
+.mshell-store > :not(.mshell-store-back) { position: relative; }
+.mshell-store-back { position: absolute; inset: 0; animation: mshell-in 600ms ease both; }
+.mshell-store-back .mshell-art { position: absolute; inset: -12%; width: auto; height: auto; filter: blur(calc(60 * var(--u))) saturate(1.15); }
+.mshell-store-back svg { opacity: 0; }
+.mshell-store-back::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #06080ee8 12%, #06080e94 55%, #06080e4d), linear-gradient(transparent 50%, #06080ed9 92%); }
+.mshell-store > header { flex: none; height: calc(104 * var(--u)); padding: 0 calc(64 * var(--u)) 0 calc(96 * var(--u)); display: flex; align-items: center; gap: calc(26 * var(--u)); }
+.mshell-store h1 { flex: 1; font: 600 max(15px, 22 * var(--u)) / 1.3 var(--ms-display); }
+.mshell-store > header > span { display: flex; align-items: center; gap: 10px; color: #ffffffc7; }
+.mshell-store > header > button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+.mshell-store > header > button:hover { background: #ffffff26; }
+.mshell-stage { flex: 1; min-height: 0; padding: 0 calc(96 * var(--u)); display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 50fr); gap: 4%; align-items: center; }
+.mshell-info { max-height: 100%; overflow-y: auto; padding: 4px; animation: mshell-rise 420ms cubic-bezier(.1, .9, .2, 1) both; }
+.mshell-eyebrow { display: block; color: #ffffffb8; font-size: max(12.5px, 17 * var(--u)); font-weight: 600; }
+.mshell-info h2 { margin: calc(4 * var(--u)) 0 calc(16 * var(--u)); font: 600 max(36px, 76 * var(--u)) / 1.08 var(--ms-display); letter-spacing: -.02em; }
+.mshell-description { max-width: 34em; font-size: max(14.5px, 21 * var(--u)); line-height: 1.45; }
+.mshell-info .mshell-features { margin: calc(24 * var(--u)) 0; display: grid; gap: calc(9 * var(--u)); font-size: max(13px, 17.5 * var(--u)); }
+.mshell-features li { display: flex; align-items: center; gap: 12px; }
+.mshell-facts { display: flex; flex-wrap: wrap; gap: 6px 22px; color: #ffffffb8; }
+.mshell-actions { margin-top: calc(32 * var(--u)); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+:is(.mshell-store, .mshell-standby) .mshell-actions button { min-height: max(38px, 50 * var(--u)); padding: 0 max(20px, 30 * var(--u)); display: flex; align-items: center; gap: 10px; border-radius: 40px; background: #ffffff26; font-weight: 600; transition: background 140ms, scale 140ms; }
+:is(.mshell-store, .mshell-standby) .mshell-actions button:hover:not(:disabled) { background: #ffffff40; scale: 1.03; }
+:is(.mshell-store, .mshell-standby) .mshell-actions button[data-primary] { background: #fff; color: #11131a; }
+:is(.mshell-store, .mshell-standby) .mshell-actions button[data-primary]:hover:not(:disabled) { background: #e9ecf3; }
+.mshell-store button:disabled { opacity: .45; }
+.mshell-hero { max-height: 100%; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; border-radius: calc(20 * var(--u)); box-shadow: 0 calc(30 * var(--u)) calc(90 * var(--u)) #000a, 0 0 0 1px #ffffff2e; animation: mshell-hero 560ms cubic-bezier(.1, .9, .2, 1) both; }
+.mshell-review h3 { margin-bottom: 8px; font: 600 max(17px, 25 * var(--u)) / 1.3 var(--ms-display); }
+.mshell-review > p { max-width: 38em; color: #ffffffd9; font-size: max(13.5px, 17 * var(--u)); line-height: 1.5; }
+.mshell-info .mshell-review > ul { max-width: 38em; margin-top: calc(20 * var(--u)); padding: 4px calc(22 * var(--u)); border-radius: 12px; background: #0000004d; }
+.mshell-review li { padding: calc(11 * var(--u)) 0; display: flex; justify-content: space-between; gap: 20px; }
+.mshell-review li + li { border-top: 1px solid #ffffff1f; }
+.mshell-review .mshell-offline { margin-top: 14px; display: flex; align-items: center; gap: 10px; }
+.mshell-prepare { max-width: calc(780 * var(--u)); padding-top: calc(12 * var(--u)); }
+.mshell-prepare-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; font-family: var(--ms-display); }
+.mshell-prepare-head strong { font-size: max(16px, 25 * var(--u)); font-weight: 600; }
+.mshell-prepare-head span { font-size: max(22px, 40 * var(--u)); font-weight: 600; font-variant-numeric: tabular-nums; }
+.mshell-prepare-bar { height: max(6px, 9 * var(--u)); margin: calc(10 * var(--u)) 0 calc(14 * var(--u)); display: flex; gap: 4px; }
+.mshell-prepare-bar > span { overflow: hidden; border-radius: 9px; background: #ffffff33; }
+.mshell-prepare-bar i { display: block; height: 100%; border-radius: 9px; background: #fff; transition: width 250ms linear; }
+.mshell-prepare[data-paused="true"] .mshell-prepare-bar i { background: #f5b942; }
+.mshell-prepare > p { min-height: 2.8em; color: #ffffffd1; font-variant-numeric: tabular-nums; }
+.mshell-prepare ol { margin-top: calc(14 * var(--u)); display: flex; flex-wrap: wrap; gap: 8px calc(24 * var(--u)); }
+.mshell-prepare li { display: flex; align-items: center; gap: 7px; font-weight: 600; }
+.mshell-prepare li[data-state="next"] { color: #ffffff80; font-weight: 400; }
+.mshell-shelf { flex: none; padding: calc(26 * var(--u)) calc(96 * var(--u)) calc(44 * var(--u)); display: flex; gap: calc(22 * var(--u)); overflow-x: auto; }
+.mshell-shelf > button { flex: 0 0 max(150px, 236 * var(--u)); border-radius: 12px; text-align: left; opacity: .72; transition: opacity 160ms; }
+.mshell-shelf > button:is(:hover, [aria-pressed="true"]) { opacity: 1; }
+.mshell-store .mshell-shelf > button:focus-visible { outline: none; }
+.mshell-shelf-art { position: relative; display: block; aspect-ratio: 16 / 9; margin-bottom: 12px; overflow: hidden; border-radius: 10px; transition: box-shadow 160ms; }
+.mshell-shelf > button[aria-pressed="true"] .mshell-shelf-art { box-shadow: 0 0 0 3px #0a0c12, 0 0 0 6px #fff; }
+.mshell-shelf-art > i { position: absolute; left: 0; bottom: 0; height: 5px; background: #fff; }
+.mshell-shelf :is(strong, small) { display: block; }
+.mshell-shelf small { color: #ffffffb8; font-size: max(11.5px, 13.5 * var(--u)); }
+
+/* CONFIRMATION AND CHANGE: one screen */
+.mshell-switch { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; overflow: hidden; background: #05060d; color: #fff; animation: mshell-in 320ms ease both; transition: opacity 700ms ease; }
+.mshell-switch[data-leaving="true"] { opacity: 0; pointer-events: none; }
+.mshell-switch-back, .mshell-switch-shade { position: absolute; inset: 0; }
+.mshell-switch-shade { background: #03040a8c; }
+.mshell-switch-back > .mshell-art { position: absolute; inset: -10%; width: auto; height: auto; filter: blur(calc(70 * var(--u))); }
+.mshell-switch-back > .mshell-art svg { opacity: .35; }
+.mshell-switch-back[data-arriving="true"] { animation: mshell-in calc(var(--duration) * .45) calc(var(--duration) * .42) ease-in-out both; }
+.mshell-switch[data-style="morph"] .mshell-switch-back[data-arriving="true"] { animation: mshell-morph calc(var(--duration) * .6) calc(var(--duration) * .32) cubic-bezier(.65, 0, .2, 1) both; }
+.mshell-switch-copy { position: relative; width: min(88vw, max(460px, 820 * var(--u))); display: grid; justify-items: center; text-align: center; animation: mshell-rise 420ms cubic-bezier(.1, .9, .2, 1) both; }
+.mshell-switch-copy[data-changing] { animation: mshell-in 600ms 150ms ease both; }
+.mshell-switch-copy h1 { font: 600 max(24px, 40 * var(--u)) / 1.25 var(--ms-display); }
+.mshell-switch-copy p { max-width: 36em; margin-top: calc(16 * var(--u)); color: #ffffffd9; font-size: max(14.5px, 19 * var(--u)); line-height: 1.5; }
+.mshell-switch-copy footer { margin-top: calc(40 * var(--u)); display: flex; gap: 12px; }
+.mshell-switch-copy footer button { min-width: max(136px, 178 * var(--u)); min-height: max(36px, 46 * var(--u)); padding: 0 20px; border-radius: 5px; background: #ffffff2e; font-weight: 600; }
+.mshell-switch-copy footer button:hover { background: #ffffff47; }
+.mshell-switch-copy footer button[data-primary] { background: var(--accent); }
+.mshell-switch-copy footer button[data-primary]:hover { background: color-mix(in srgb, var(--accent) 86%, #fff); }
+.mshell-switch-copy .wcos-oobe-progress-bar { width: max(240px, 380 * var(--u)); margin-top: calc(38 * var(--u)); --oobe-accent: #fff; }
+
+/* SHELLS WITHOUT AN INTERFACE YET */
+.mshell-standby { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; background: #0a0c12; color: #fff; }
+.mshell-standby-back { position: absolute; inset: -10%; filter: blur(calc(70 * var(--u))) brightness(.55); }
+.mshell-standby-back svg { opacity: 0; }
+.mshell-standby > :is(section, form) { position: relative; width: min(90vw, max(520px, 860 * var(--u))); display: grid; justify-items: center; text-align: center; animation: mshell-rise 420ms cubic-bezier(.1, .9, .2, 1) both; }
+.mshell-standby-art { width: calc(520 * var(--u)); aspect-ratio: 16 / 9; margin-bottom: calc(34 * var(--u)); overflow: hidden; border-radius: calc(16 * var(--u)); box-shadow: 0 24px 70px #0008, 0 0 0 1px #ffffff2e; }
+.mshell-standby h1 { font: 600 max(30px, 54 * var(--u)) / 1.2 var(--ms-display); }
+.mshell-standby p { max-width: 38em; margin-top: 12px; color: #ffffffd9; font-size: max(14px, 17 * var(--u)); line-height: 1.5; }
+.mshell-standby time { font: 600 max(64px, 122 * var(--u)) / 1 var(--ms-display); }
+.mshell-standby .mshell-actions { justify-content: center; }
+.mshell-standby input { width: 296px; height: 36px; margin-top: 20px; padding: 0 12px; border: 1px solid #ffffff52; border-radius: 5px; outline: 0; background: #0000005c; color: #fff; font: inherit; }
+
+/* SETTINGS */
+.x10-settings-page[data-page="experiences"] > h1 { font-size: 21px; white-space: nowrap; }
+.x10-shell .mshell-page-intro { margin-bottom: 10px; color: var(--muted); }
+.x10-shell .mshell-page-title { margin: 14px 0 6px; display: flex; justify-content: space-between; font-size: 14px; }
+.mshell-page-title span { color: var(--muted); font-weight: 400; }
+.mshell-experience { flex: none; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; border: 1px solid var(--stroke); border-radius: 5px; background: var(--card); }
+.mshell-experience-art { width: 112px; height: 63px; overflow: hidden; border-radius: 5px; }
+.mshell-experience-text { flex: 1 1 200px; } .mshell-experience-text strong { font-size: 14px; }
+.mshell-experience-text small svg { margin: 0 5px 0 12px; vertical-align: -3px; }
+.mshell-experience-actions { display: flex; gap: 6px; }
+.x10-shell .mshell-experience button { padding: 7px 16px; border: 1px solid var(--stroke); background: var(--surface); }
+.x10-shell .mshell-experience button[data-primary] { background: var(--accent); }
+.x10-shell .mshell-experience button:hover:not(:disabled) { filter: brightness(.95); }
+.mshell-experience-confirm { flex: 1 0 100%; padding-top: 13px; display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--stroke); }
+.mshell-experience-confirm p { flex: 1; }
+.mshell-experience[data-busy="true"] .mshell-experience-art { opacity: .5; }
+
+@keyframes mshell-in { from { opacity: 0; } }
+@keyframes mshell-up { from { translate: 0 110%; } }
+@keyframes mshell-rise { from { opacity: 0; translate: 0 18px; } }
+@keyframes mshell-hero { from { opacity: 0; translate: 60px 0; scale: .96; } }
+@keyframes mshell-dialog { from { opacity: 0; scale: 1.05; } }
+@keyframes mshell-toast { from { translate: 110% 0; } }
+@keyframes mshell-morph { from { clip-path: inset(50% 50% round 400px); } 55% { clip-path: inset(24% 30% round 120px); } to { clip-path: inset(0 round 0); } }
+.mshell-ui[data-reduced="true"] :is(.mshell-info, .mshell-hero, .mshell-switch-copy, .mshell-toast, .mshell-reminder, .mshell-panel .mshell-strip, .mshell-standby > *), .mshell-ui[data-reduced="true"] .mshell-switch .mshell-switch-back[data-arriving="true"] { animation-name: mshell-in; }
+
+@media (max-width: 760px), (max-aspect-ratio: 1) {
+  .mshell-stage { grid-template-columns: 1fr; align-items: end; }
+  .mshell-hero { display: none; }
+}

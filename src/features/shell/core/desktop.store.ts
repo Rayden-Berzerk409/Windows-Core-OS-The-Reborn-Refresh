@@ -208,8 +208,12 @@ export const useDesktopStore = create<DesktopData & DesktopActions>()((set, get)
 
 /* A new installation starts with a clean desktop. */
 useSystemStore.subscribe((state, previous) => {
-  if (state.installedShellSession !== previous.installedShellSession) {
-    useDesktopStore.getState().reset()
-  }
+  if (state.installedShellSession === previous.installedShellSession) return
+  // An atomic MShell handover replaces only the shell selector, not the installation.
+  const swap = previous.mshellSwap
+  if (previous.phase === 'shell-transition' && swap && state.mshellSwap === null &&
+      state.installedShellSession?.shell === swap.target &&
+      previous.installedShellSession?.shell === swap.from && state.phase === swap.returnPhase) return
+  useDesktopStore.getState().reset()
 })
 

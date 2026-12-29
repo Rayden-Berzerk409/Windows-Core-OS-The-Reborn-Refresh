@@ -51,6 +51,7 @@ export function openLaboratoryScreen(
 
   useSystemStore.setState({
     installedShellSession: null,
+    mshellJob: null, mshellSwap: null, mshellNotices: [], mshellBackups: [], mshellHidden: [],
     activeShell: null,
     phase: 'oobe',
     bootSession: null,
@@ -62,7 +63,7 @@ export function openLaboratoryScreen(
       selectedShell: 'windows-10x',
       installationTarget: 'windows-10x',
     },
-    shells: { ...system.shells, 'windows-10x': 'ready' },
+    shells: { 'windows-10x': 'ready', aruba: 'unavailable', scarlett: 'unavailable', oasis: 'unavailable', kiosk: 'unavailable' },
     deviceName: system.deviceName ?? 'DESKTOP-WCOSLAB',
     oobeProvisioningPolicy:
       route === 'offline'

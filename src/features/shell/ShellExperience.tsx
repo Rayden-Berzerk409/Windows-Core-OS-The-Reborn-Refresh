@@ -16,13 +16,13 @@ import './apps/apps.css'
 /* The concept plays the sound three seconds after leaving the welcome. */
 const SOUND_DELAY = 1000
 
-export function ShellExperience() {
-  const { t } = useTranslation(['desktop', 'oobe'])
+export function ShellExperience({ suspended = false }: { suspended?: boolean }) {
+  const { t } = useTranslation('desktop')
   const phase = useSystemStore(state => state.phase)
   const shell = useSystemStore(state => state.installedShellSession?.shell)
   const accent = useSystemStore(state => state.preferences.accentColor)
   const transparency = useSystemStore(state => state.preferences.transparency)
-  const { finishShellWelcome, lockShell, powerShell, resetSystem } = useSystemStore.getState()
+  const { finishShellWelcome, lockShell, powerShell } = useSystemStore.getState()
   const { reducedMotion } = useSystemEnvironment()
   const theme = useDesktopStore(state => state.theme)
   const brightness = useDesktopStore(state => state.brightness)
@@ -37,15 +37,15 @@ export function ShellExperience() {
 
   // Unlocking an open session goes straight back to it.
   useEffect(() => {
-    if (phase === 'shell-welcome' && signedIn) finishShellWelcome()
-  }, [finishShellWelcome, phase, signedIn])
+    if (!suspended && phase === 'shell-welcome' && signedIn) finishShellWelcome()
+  }, [finishShellWelcome, phase, signedIn, suspended])
 
   const enter = useCallback(() => {
     setRevealing(false)
     finishShellWelcome()
     useDesktopStore.getState().update({ signedIn: true })
     window.setTimeout(() => {
-      if (useSystemStore.getState().phase === 'desktop') playStartupSound()
+      if (useSystemStore.getState().phase === 'desktop' && useSystemStore.getState().activeShell === 'windows-10x') playStartupSound()
     }, SOUND_DELAY)
   }, [finishShellWelcome])
 
@@ -61,11 +61,11 @@ export function ShellExperience() {
   }, [lockShell, powerShell])
 
   useEffect(() => {
-    if (leaving) stopStartupSound()
-  }, [leaving])
+    if (leaving || suspended) stopStartupSound()
+  }, [leaving, suspended])
 
   useEffect(() => {
-    if (!asleep) return
+    if (!asleep || suspended) return
     const wake = () => useDesktopStore.getState().update({ asleep: false })
     window.addEventListener('pointerup', wake)
     window.addEventListener('keyup', wake)
@@ -73,36 +73,29 @@ export function ShellExperience() {
       window.removeEventListener('pointerup', wake)
       window.removeEventListener('keyup', wake)
     }
-  }, [asleep])
+  }, [asleep, suspended])
 
   useEffect(() => stopStartupSound, [])
 
   if (!shell) return null
 
-  if (shell !== 'windows-10x') {
-    return <div className="x10-shell x10-unavailable">
-      <p>{t('unavailable')}</p>
-      <button type="button" onClick={resetSystem}>{t('oobe:actions.reset')}</button>
-    </div>
-  }
-
-  const onDesktop = phase === 'desktop'
-  const welcoming = phase === 'shell-welcome' && !signedIn
+  const onDesktop = !suspended && phase === 'desktop'
+  const welcoming = !suspended && phase === 'shell-welcome' && !signedIn
   return (
     <main className="x10-shell" data-theme={theme} data-reduced={reducedMotion}
       data-transparency={transparency} style={{ '--accent': accent } as CSSProperties}>
       {/* The session stays alive while the computer is locked. */}
-      <div className="x10-layer" inert={!onDesktop} hidden={!onDesktop && !(phase === 'shell-welcome' && (signedIn || revealing))}>
+      <div className="x10-layer" inert={!onDesktop} hidden={!onDesktop && !(!suspended && phase === 'shell-welcome' && (signedIn || revealing))}>
         <Desktop active={onDesktop} />
       </div>
-      {phase === 'shell-startup' && <StartupScreen reducedMotion={reducedMotion} />}
-      {(phase === 'lockscreen' || phase === 'signin' || (welcoming && !revealing)) &&
+      {!suspended && phase === 'shell-startup' && <StartupScreen reducedMotion={reducedMotion} />}
+      {!suspended && (phase === 'lockscreen' || phase === 'signin' || (welcoming && !revealing)) &&
         <AccessScreen stage={phase === 'lockscreen' ? phase : 'signin'} leaving={welcoming} />}
       {welcoming && <TransitionScreen text={t('welcome')} reducedMotion={reducedMotion}
         onReveal={reveal} onFinish={enter} />}
-      {leaving && <TransitionScreen key={leaving} text={t(`power.${leaving}.progress`)}
+      {!suspended && leaving && <TransitionScreen key={leaving} text={t(`power.${leaving}.progress`)}
         reducedMotion={reducedMotion} onFinish={leave} />}
-      {phase === 'shutdown' && <div className="x10-off">
+      {!suspended && phase === 'shutdown' && <div className="x10-off">
         <button type="button" onClick={() => powerShell('start')}>{t('power.on')}</button>
       </div>}
       {asleep && <div className="x10-off" />}

@@ -2,7 +2,7 @@ import type { UserAccount } from '../account'
 import type { SystemPhase } from '../types/system.types'
 
 export const shellPhases: readonly SystemPhase[] = [
-  'shell-startup', 'lockscreen', 'signin', 'shell-welcome', 'desktop', 'shutdown',
+  'shell-startup', 'lockscreen', 'signin', 'shell-welcome', 'desktop', 'shell-transition', 'shutdown',
 ]
 
 export function isShellPhase(phase: SystemPhase): boolean {

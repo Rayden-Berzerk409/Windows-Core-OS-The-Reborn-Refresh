@@ -96,7 +96,7 @@
 .x10-signin-tools > button { width: 44px; height: 44px; display: grid; place-items: center; }
 .x10-signin-tools > button:is(:hover, [aria-expanded="true"]) { background: #ffffff24; }
 .x10-signin-flyout { position: absolute; right: 0; bottom: 54px; width: 260px; padding: 6px; border: 1px solid #ffffff1c; border-radius: 8px; background: #2c2c36ee; box-shadow: 0 8px 28px #0006; animation: x10-rise 200ms ease both; --ink: #fff; --muted: #c9c9d2; --hover: #ffffff17; --stroke: #ffffff1c; }
-.x10-signin-flyout[data-kind="power"] { width: 170px; }
+.x10-signin-flyout[data-kind="power"] { width: 290px; }
 
 /* SLOW REVEAL: "Welcome to Windows" and power transitions */
 .x10-transition { background: #000; color: #fff; overflow: hidden; animation: x10-fade 250ms ease both; }
@@ -194,11 +194,12 @@
 .x10-quick > footer > span { flex: 1; display: flex; align-items: center; gap: 6px; }
 .x10-quick > footer > button { width: calc(42 * var(--u)); height: calc(42 * var(--u)); display: grid; place-items: center; }
 .x10-quick > footer > button:is(:hover, [aria-expanded="true"]) { background: var(--hover); }
-.x10-quick .x10-power-options { position: absolute; right: calc(14 * var(--u)); bottom: calc(100% + 6px); min-width: 170px; padding: 5px; border-radius: 8px; border: 1px solid var(--stroke); background: var(--menu); box-shadow: 0 8px 26px #0004; animation: x10-rise 200ms ease both; }
+.x10-quick .x10-power-options { position: absolute; right: calc(14 * var(--u)); bottom: calc(100% + 6px); width: 290px; padding: 5px; border-radius: 8px; border: 1px solid var(--stroke); background: var(--menu); box-shadow: 0 8px 26px #0004; animation: x10-rise 200ms ease both; }
 .x10-quick-page { padding: calc(18 * var(--u)) calc(16 * var(--u)); }
 .x10-quick-page header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
 .x10-quick-page header button { width: 32px; height: 32px; display: grid; place-items: center; }
 .x10-quick-page h2 { font-size: max(14px, 18 * var(--u)); }
+.x10-power-options hr { margin: 5px 8px; border: 0; border-top: 1px solid var(--stroke); }
 .x10-power-options button { width: 100%; padding: 8px 12px; display: flex; align-items: center; gap: 12px; text-align: left; }
 :is(.x10-power-options, .x10-networks, .x10-context, .x10-quick-page header, .x10-note-menu) > button:hover:not(:disabled) { background: var(--hover); }
 .x10-networks { display: grid; gap: 2px; }
@@ -239,7 +240,15 @@
 .x10-window[data-minimized="true"] { opacity: 0; visibility: hidden; pointer-events: none; }
 .x10-shell .x10-overview-pick { position: absolute; inset: 0; z-index: 20; border-radius: 8px; }
 .x10-overview-pick:hover { box-shadow: 0 0 0 5px var(--accent); }
-.x10-overview { z-index: 9; display: grid; place-items: center; background: #000000a3; color: #fff; font-size: 16px; animation: x10-fade 250ms ease both; }
+.x10-overview { z-index: 9; display: grid; place-items: center; background: #00000070; color: #fff; font-size: 16px; animation: x10-fade 250ms ease both; }
+/* The header is behind the window, so the window hides the rest of the card. */
+.x10-overview-card { position: absolute; border-radius: 8px; background: #1b1d25eb; color: #fff; box-shadow: 0 10px 34px #0000004d; animation: x10-fade 200ms 90ms ease both; }
+.x10-overview-card:hover { box-shadow: 0 0 0 4px var(--accent); }
+.x10-overview-card > span { position: absolute; left: calc(46 * var(--u)); right: calc(46 * var(--u)); overflow: hidden; line-height: calc(44 * var(--u)); font-size: max(12px, 14.5 * var(--u)); text-overflow: ellipsis; white-space: nowrap; }
+.x10-overview-card > img { position: absolute; left: calc(14 * var(--u)); top: calc(12 * var(--u)); width: calc(21 * var(--u)); height: calc(21 * var(--u)); }
+.x10-overview-card > button { position: absolute; right: 0; top: 0; width: calc(46 * var(--u)); height: calc(44 * var(--u)); display: grid; place-items: center; border-radius: 0 8px 0 0; }
+.x10-overview-card > button:hover { background: #c42b1c; color: #fff; }
+.x10-overview > p { translate: 0 calc(-180 * var(--u)); }
 .x10-snap-preview { position: absolute; z-index: 9999; inset: 10px; border: 1px solid #ffffff59; border-radius: 8px; background: #ffffff2e; backdrop-filter: blur(16px); animation: x10-fade 150ms ease both; }
 .x10-snap-preview[data-snap="left"] { right: calc(50% + 5px); }
 .x10-snap-preview[data-snap="right"] { left: calc(50% + 5px); }

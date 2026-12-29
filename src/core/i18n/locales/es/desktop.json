@@ -250,13 +250,15 @@
       "display": "Pantalla",
       "sound": "Sonido",
       "notifications": "Notificaciones",
-      "about": "Acerca de"
+      "about": "Acerca de",
+      "experiences": "Administrar tus experiencias de Windows"
     },
     "hints": {
       "display": "Brillo, luz nocturna",
       "sound": "Nivel de volumen",
       "notifications": "Asistente de concentración",
-      "about": "Especificaciones del equipo virtual"
+      "about": "Especificaciones del equipo virtual",
+      "experiences": "Cambiar, ocultar o desinstalar shells"
     },
     "battery": "Batería",
     "batteryBody": "100 %, conectado a la corriente",
@@ -395,5 +397,150 @@
     "about": "Windows Core OS - The Reborn es un proyecto de concepto interactivo. No es un producto de Microsoft ni está respaldado por la empresa.",
     "trademark": "Windows, su interfaz y sus iconos son marcas y propiedad de Microsoft Corporation.",
     "owner": "Este equipo virtual está registrado a nombre de:"
+  },
+  "mshell": {
+    "title": "Cambiar tu experiencia Windows",
+    "close": "Cerrar",
+    "newShell": "Nuevo shell",
+    "hide": "Quitar {{shell}} de la vista",
+    "locked": "Tu sesión sigue bloqueada. Puedes cambiar de shell, pero tendrás que iniciar sesión para entrar.",
+    "state": {
+      "active": "En uso",
+      "ready": "Listo",
+      "available": "Disponible para aprovisionar",
+      "working": "Preparando: {{percent}} %",
+      "new": "Nuevo"
+    },
+    "keepUsing": "Seguir usando Windows",
+    "connect": "Conectarse a Internet",
+    "cancelJob": "Cancelar la preparación",
+    "get": "Obtener",
+    "show": "Añadir a la vista de tareas",
+    "switchTo": "Cambiar a {{shell}}",
+    "busy": "Podrás obtenerlo cuando {{shell}} esté listo.",
+    "offline": "No tienes conexión a Internet. La descarga empezará en cuanto te conectes.",
+    "review": {
+      "title": "Antes de empezar",
+      "body": "Windows descargará estos componentes adicionales para dejar {{shell}} listo en este equipo. Puedes seguir con lo que estabas haciendo: te avisaremos cuando termine.",
+      "total": "Descarga total",
+      "accept": "Descargar y preparar",
+      "decline": "Ahora no"
+    },
+    "preparing": "Preparación de {{shell}}",
+    "paused": "Descarga en pausa",
+    "pausedBody": "Conéctate a Internet para continuar desde donde quedó.",
+    "stage": {
+      "staged": "Preparando la descarga",
+      "downloading": "Descargando {{shell}}",
+      "verifying": "Verificando {{shell}}",
+      "merging": "Combinando con Windows Core OS",
+      "provisioning": "Aprovisionando {{shell}}",
+      "activating": "Últimos detalles"
+    },
+    "detail": {
+      "staged": "Buscando la versión adecuada para este equipo.",
+      "downloading": "{{component}} · {{done}} de {{total}} · Quedan {{seconds}} s",
+      "verifying": "Comprobando que «{{component}}» esté completo y sea auténtico.",
+      "merging": "Integrando «{{component}}» en el sistema que ya tienes.",
+      "provisioning": "DISM está configurando «{{component}}» para tu cuenta.",
+      "activating": "Dejando {{shell}} listo para que puedas entrar sin reiniciar."
+    },
+    "step": {
+      "downloading": "Descargar",
+      "verifying": "Verificar",
+      "merging": "Combinar",
+      "provisioning": "Aprovisionar",
+      "activating": "Activar"
+    },
+    "ask": {
+      "title": "¿Quieres cambiar a {{shell}}?",
+      "body": "{{from}} quedará en pausa con todo lo que tienes abierto y lo encontrarás igual cuando vuelvas. No hace falta reiniciar.",
+      "locked": "El cambio se hace sin reiniciar. El equipo seguirá bloqueado y tendrás que iniciar sesión para entrar.",
+      "accept": "Cambiar shell",
+      "cancel": "Cancelar"
+    },
+    "changing": "Cambiando tu experiencia",
+    "notice": {
+      "title": "{{shell}} está listo para usarse en este equipo",
+      "body": "Tus ventanas y archivos se quedan como están. Cambia ahora o hazlo más tarde desde la vista de tareas.",
+      "now": "Cambiar ahora",
+      "later": "Más tarde",
+      "more": "Más opciones",
+      "dismiss": "Descartar",
+      "overview": "Abrir la vista de tareas",
+      "popupTitle": "Tu nueva experiencia Windows está lista",
+      "popupBody": "{{shell}} ya se descargó, se verificó y se preparó en este equipo. Puedes cambiar ahora sin reiniciar: lo que tienes abierto quedará en pausa hasta que vuelvas.",
+      "snooze": "Recordármelo en 5 minutos"
+    },
+    "settings": {
+      "intro": "Cambia de shell, decide cuáles aparecen en la vista de tareas y desinstala los que ya no uses.",
+      "installed": "Instaladas en este equipo",
+      "single": "Todavía no has añadido otras experiencias.",
+      "more": "Más opciones",
+      "hidden": "Listo · Oculto en la vista de tareas",
+      "backup": "Copia en OneDrive",
+      "switch": "Cambiar",
+      "show": "Mostrar",
+      "hide": "Ocultar",
+      "remove": "Desinstalar",
+      "removing": "Desinstalando...",
+      "removeBody": "{{shell}} se quitará de este equipo y se liberarán {{size}}. Para volver a usarlo tendrás que descargarlo de nuevo.",
+      "add": "Añadir una experiencia",
+      "addBody": "Descubre los demás shells de Windows Core OS",
+      "preparing": "Preparando {{shell}}: {{percent}} %",
+      "transition": "Animación al cambiar",
+      "transitionBody": "Cómo da paso un shell al otro",
+      "standard": "Fundido",
+      "morph": "Morphogenesis (experimental)"
+    },
+    "standby": {
+      "body": "La interfaz de {{shell}} todavía está en construcción y llegará en una próxima versión de The Reborn. Tu sesión de antes sigue en pausa, tal como la dejaste.",
+      "back": "Volver a Windows 10X",
+      "lock": "Bloquear"
+    },
+    "components": {
+      "desktop": "Escritorio y menú Inicio",
+      "containers": "Contenedores Win32",
+      "apps": "Aplicaciones esenciales",
+      "canvas": "Lienzo de pizarra",
+      "ink": "Entrada de lápiz y multitáctil",
+      "meetings": "Reuniones en sala",
+      "dashboard": "Panel principal",
+      "graphics": "Motor de juego",
+      "controllers": "Mandos y accesorios",
+      "spatial": "Espacio 3D",
+      "tracking": "Seguimiento de manos y mirada",
+      "avatars": "Avatares y presencia",
+      "assigned": "Acceso asignado",
+      "touch": "Teclado y gestos táctiles",
+      "remote": "Administración remota"
+    },
+    "features": {
+      "windows-10x": {
+        "a": "Escritorio centrado y sin distracciones",
+        "b": "Tus apps de siempre, aisladas y seguras",
+        "c": "Pensado para portátiles y tabletas"
+      },
+      "aruba": {
+        "a": "Una pizarra infinita para todo el equipo",
+        "b": "Varias personas pueden escribir a la vez",
+        "c": "Reuniones con un solo toque"
+      },
+      "scarlett": {
+        "a": "Todo se maneja con el mando",
+        "b": "Tus juegos, siempre en primer plano",
+        "c": "Hasta el último recurso, para jugar"
+      },
+      "oasis": {
+        "a": "Tus ventanas flotan a tu alrededor",
+        "b": "Control con las manos y la mirada",
+        "c": "Espacios para reunirte con otras personas"
+      },
+      "kiosk": {
+        "a": "Una sola tarea, siempre a la vista",
+        "b": "Nadie sale de la aplicación asignada",
+        "c": "Se administra a distancia"
+      }
+    }
   }
 }

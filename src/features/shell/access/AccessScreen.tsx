@@ -7,6 +7,7 @@ import {
 
 import defaultPicture from '../../../assets/oobe/default-account-picture.svg'
 import { useSystemStore } from '../../../core/state/system.store'
+import { useMShellUI } from '../../mshell/mshell.ui'
 import { useDesktopStore } from '../core/desktop.store'
 import { useShellClock, useShellNetwork } from '../core/shell.hooks'
 import { NetworkList } from '../desktop/NetworkList'
@@ -128,7 +129,8 @@ function SignInTools() {
             onChange={checked => setPreference('transparency', checked)} />
         </>}
         {open === 'power' &&
-          <PowerOptions onChoose={leaving => useDesktopStore.getState().update({ leaving })} />}
+          <PowerOptions onChoose={leaving => useDesktopStore.getState().update({ leaving })}
+            onExperience={() => { setOpen(null); useMShellUI.getState().open('overview') }} />}
       </div>}
       {items.map(([id, Icon]) => (
         <button key={id} type="button" title={t(`access.${id}`)} aria-label={t(`access.${id}`)}
@@ -149,11 +151,12 @@ export function AccessScreen({ stage, leaving = false }: {
 }) {
   const unlock = useSystemStore(state => state.showShellSignIn)
   const lock = useSystemStore(state => state.lockShell)
+  const modalOpen = useMShellUI(state => state.view !== null)
   const signingIn = stage === 'signin'
   const show = useCallback(() => { unlock() }, [unlock])
 
   useEffect(() => {
-    if (leaving) return
+    if (leaving || modalOpen) return
     function key(event: KeyboardEvent) {
       if (event.ctrlKey || event.altKey || event.metaKey) return
       if (signingIn) {
@@ -165,10 +168,10 @@ export function AccessScreen({ stage, leaving = false }: {
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
-  }, [leaving, lock, signingIn, unlock])
+  }, [leaving, lock, signingIn, unlock, modalOpen])
 
   return (
-    <div className="x10-access" data-stage={stage} inert={leaving}>
+    <div className="x10-access" data-stage={stage} inert={leaving || modalOpen}>
       <div className="x10-access-scene">
         <Wallpaper />
         <div className="x10-access-blur"><Wallpaper blurred /></div>

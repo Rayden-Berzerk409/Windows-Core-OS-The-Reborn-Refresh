@@ -10,6 +10,7 @@ import {
 } from '@fluentui/react-icons'
 
 import { useSystemStore } from '../../../core/state/system.store'
+import { useMShellUI } from '../../mshell/mshell.ui'
 import { useDesktopStore } from '../core/desktop.store'
 import type { QuickToggleId } from '../core/desktop.types'
 import { playVolumeSample } from '../core/sound'
@@ -128,7 +129,8 @@ export function QuickPanel({ onClose }: { onClose: () => void }) {
           onClick={() => { open('settings', 'personalization'); onClose() }}><Edit20Regular /></button>
         <button type="button" aria-label={t('apps.settings')} title={t('apps.settings')}
           onClick={() => { open('settings'); onClose() }}><Settings20Regular /></button>
-        {power && <PowerOptions onChoose={confirming => { setPower(false); update({ confirming }) }} />}
+        {power && <PowerOptions onChoose={confirming => { setPower(false); update({ confirming }) }}
+          onExperience={() => { onClose(); useMShellUI.getState().open('overview') }} />}
       </footer>
     </section>
   )

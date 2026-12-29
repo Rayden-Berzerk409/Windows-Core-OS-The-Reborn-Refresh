@@ -250,13 +250,15 @@
       "display": "Display",
       "sound": "Sound",
       "notifications": "Notifications",
-      "about": "About"
+      "about": "About",
+      "experiences": "Manage your Windows experiences"
     },
     "hints": {
       "display": "Brightness, night light",
       "sound": "Volume level",
       "notifications": "Focus assist",
-      "about": "Virtual PC specifications"
+      "about": "Virtual PC specifications",
+      "experiences": "Switch, hide or uninstall shells"
     },
     "battery": "Battery",
     "batteryBody": "100%, plugged in",
@@ -395,5 +397,150 @@
     "about": "Windows Core OS - The Reborn is an interactive concept project. It is not a Microsoft product and is not endorsed by the company.",
     "trademark": "Windows, its interface and its icons are trademarks and property of Microsoft Corporation.",
     "owner": "This virtual PC is registered to:"
+  },
+  "mshell": {
+    "title": "Change your Windows experience",
+    "close": "Close",
+    "newShell": "New shell",
+    "hide": "Remove {{shell}} from view",
+    "locked": "Your session is still locked. You can change shells, but you will need to sign in to get in.",
+    "state": {
+      "active": "In use",
+      "ready": "Ready",
+      "available": "Available to provision",
+      "working": "Preparing: {{percent}}%",
+      "new": "New"
+    },
+    "keepUsing": "Keep using Windows",
+    "connect": "Connect to the internet",
+    "cancelJob": "Cancel preparation",
+    "get": "Get",
+    "show": "Add to task view",
+    "switchTo": "Switch to {{shell}}",
+    "busy": "You can get it once {{shell}} is ready.",
+    "offline": "You are not connected to the internet. The download will start as soon as you connect.",
+    "review": {
+      "title": "Before you start",
+      "body": "Windows will download these additional components to get {{shell}} ready on this device. You can carry on with what you were doing: we will let you know when it is done.",
+      "total": "Total download",
+      "accept": "Download and prepare",
+      "decline": "Not now"
+    },
+    "preparing": "Preparing {{shell}}",
+    "paused": "Download paused",
+    "pausedBody": "Connect to the internet to continue where it left off.",
+    "stage": {
+      "staged": "Preparing the download",
+      "downloading": "Downloading {{shell}}",
+      "verifying": "Verifying {{shell}}",
+      "merging": "Merging with Windows Core OS",
+      "provisioning": "Provisioning {{shell}}",
+      "activating": "Finishing touches"
+    },
+    "detail": {
+      "staged": "Finding the right version for this device.",
+      "downloading": "{{component}} · {{done}} of {{total}} · {{seconds}} s left",
+      "verifying": "Checking that “{{component}}” is complete and genuine.",
+      "merging": "Integrating “{{component}}” into the system you already have.",
+      "provisioning": "DISM is setting up “{{component}}” for your account.",
+      "activating": "Getting {{shell}} ready so you can enter without restarting."
+    },
+    "step": {
+      "downloading": "Download",
+      "verifying": "Verify",
+      "merging": "Merge",
+      "provisioning": "Provision",
+      "activating": "Activate"
+    },
+    "ask": {
+      "title": "Do you want to switch to {{shell}}?",
+      "body": "{{from}} will be paused with everything you have open, and you will find it just the same when you come back. No restart needed.",
+      "locked": "The switch does not need a restart. The device will stay locked and you will need to sign in to get in.",
+      "accept": "Switch shell",
+      "cancel": "Cancel"
+    },
+    "changing": "Changing your experience",
+    "notice": {
+      "title": "{{shell}} is ready to use on this device",
+      "body": "Your windows and files stay as they are. Switch now, or do it later from task view.",
+      "now": "Switch now",
+      "later": "Later",
+      "more": "More options",
+      "dismiss": "Dismiss",
+      "overview": "Open task view",
+      "popupTitle": "Your new Windows experience is ready",
+      "popupBody": "{{shell}} has been downloaded, verified and prepared on this device. You can switch now without restarting: what you have open will be paused until you come back.",
+      "snooze": "Remind me in 5 minutes"
+    },
+    "settings": {
+      "intro": "Switch shells, choose which ones appear in task view and uninstall those you no longer use.",
+      "installed": "Installed on this device",
+      "single": "You have not added other experiences yet.",
+      "more": "More options",
+      "hidden": "Ready · Hidden from task view",
+      "backup": "Backed up to OneDrive",
+      "switch": "Switch",
+      "show": "Show",
+      "hide": "Hide",
+      "remove": "Uninstall",
+      "removing": "Uninstalling...",
+      "removeBody": "{{shell}} will be removed from this device, freeing up {{size}}. To use it again you will need to download it.",
+      "add": "Add an experience",
+      "addBody": "Discover the other shells of Windows Core OS",
+      "preparing": "Preparing {{shell}}: {{percent}}%",
+      "transition": "Switching animation",
+      "transitionBody": "How one shell gives way to the other",
+      "standard": "Fade",
+      "morph": "Morphogenesis (experimental)"
+    },
+    "standby": {
+      "body": "The {{shell}} interface is still under construction and will arrive in a future version of The Reborn. Your previous session is still paused, just as you left it.",
+      "back": "Back to Windows 10X",
+      "lock": "Lock"
+    },
+    "components": {
+      "desktop": "Desktop and Start menu",
+      "containers": "Win32 containers",
+      "apps": "Essential apps",
+      "canvas": "Whiteboard canvas",
+      "ink": "Pen and multi-touch input",
+      "meetings": "Room meetings",
+      "dashboard": "Dashboard",
+      "graphics": "Game engine",
+      "controllers": "Controllers and accessories",
+      "spatial": "3D space",
+      "tracking": "Hand and eye tracking",
+      "avatars": "Avatars and presence",
+      "assigned": "Assigned access",
+      "touch": "Touch keyboard and gestures",
+      "remote": "Remote management"
+    },
+    "features": {
+      "windows-10x": {
+        "a": "A centred desktop without distractions",
+        "b": "Your usual apps, isolated and secure",
+        "c": "Designed for laptops and tablets"
+      },
+      "aruba": {
+        "a": "An endless whiteboard for the whole team",
+        "b": "Several people can write at once",
+        "c": "Meetings with a single touch"
+      },
+      "scarlett": {
+        "a": "Everything works with the controller",
+        "b": "Your games, always up front",
+        "c": "Every last resource, for playing"
+      },
+      "oasis": {
+        "a": "Your windows float around you",
+        "b": "Control with your hands and eyes",
+        "c": "Spaces to meet other people"
+      },
+      "kiosk": {
+        "a": "A single task, always in view",
+        "b": "Nobody leaves the assigned app",
+        "c": "Managed remotely"
+      }
+    }
   }
 }

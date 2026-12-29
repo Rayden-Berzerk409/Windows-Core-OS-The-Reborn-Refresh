@@ -1,3 +1,5 @@
+import { advanceJob, canManage, jobStatus, mshellIds, returnPhase } from '../mshell/mshell.policy'
+import type { Job, Swap } from '../mshell/mshell.policy'
 import type { InstalledShellSession, ShellHandover } from '../shell-session/shell-session.types'
 import { matchDemoCredential } from '../shell-session/shell-session.policy'
 import { isOEMProfileId } from '../boot/boot.types'
@@ -258,6 +260,24 @@ resetRegionalPreferences: () => void
   finishShellWelcome: () => boolean
   lockShell: () => boolean
   powerShell: (action: 'restart' | 'shutdown' | 'start') => boolean
+
+  mshellJob: Job | null
+  mshellSwap: Swap | null
+  mshellNotices: readonly ShellId[]
+  mshellBackups: readonly ShellId[]
+  /* Prepared shells that the visitor took out of the task view. */
+  mshellHidden: readonly ShellId[]
+  mshellStyle: Swap['style']
+  setMShellStyle: (style: Swap['style']) => void
+  showMShell: (shell: ShellId, visible: boolean) => void
+  removeMShell: (shell: ShellId) => boolean
+  syncMShellBackups: (online: boolean) => void
+  beginMShellJob: (shell: ShellId) => boolean
+  tickMShellJob: (expected: Job, online: boolean) => void
+  cancelMShellJob: () => void
+  dismissMShellNotice: (shell: ShellId) => void
+  requestMShellSwap: (shell: ShellId) => boolean
+  completeMShellSwap: (expected: Swap) => boolean
 
   activeShell: ShellId | null
 
@@ -1004,6 +1024,7 @@ resetRegionalPreferences: () =>
         shells[shell] = 'active'
         set({
           installedShellSession,
+          mshellJob: null, mshellSwap: null, mshellNotices: [], mshellBackups: [], mshellHidden: [],
           preferences: { ...state.preferences, ...snapshot.regional },
           activeShell: shell,
           shells,
@@ -1061,6 +1082,103 @@ resetRegionalPreferences: () =>
         return true
       },
 
+      mshellJob: null,
+      mshellSwap: null,
+      mshellNotices: [],
+      mshellBackups: [],
+      mshellHidden: [],
+      mshellStyle: 'standard',
+      setMShellStyle: mshellStyle => set({ mshellStyle }),
+
+      showMShell: (target, visible) => {
+        const state = get()
+        if (state.shells[target] !== 'ready') return
+        const others = state.mshellHidden.filter(id => id !== target)
+        set({ mshellHidden: visible ? others : [...others, target] })
+      },
+
+      removeMShell: target => {
+        const state = get()
+        // The shell in use and the one being prepared cannot be uninstalled.
+        if (!canManage(state.phase) || state.shells[target] !== 'ready') return false
+        const without = (list: readonly ShellId[]) => list.filter(id => id !== target)
+        set({
+          shells: { ...state.shells, [target]: 'unavailable' },
+          mshellNotices: without(state.mshellNotices),
+          mshellBackups: without(state.mshellBackups),
+          mshellHidden: without(state.mshellHidden),
+        })
+        return true
+      },
+
+      syncMShellBackups: online => {
+        const state = get()
+        if (!online || !state.installedShellSession?.services.oneDriveBackup || state.userAccount?.kind !== 'microsoft') return
+        const backups = mshellIds.filter(id => state.shells[id] === 'ready' || state.shells[id] === 'active')
+        if (backups.every(id => state.mshellBackups.includes(id))) return
+        set({ mshellBackups: [...new Set([...state.mshellBackups, ...backups])] })
+      },
+
+      beginMShellJob: (target) => {
+        const state = get()
+        const initial = state.shells[target]
+        if (!isShellId(target) || !canManage(state.phase) || !state.installedShellSession ||
+            state.mshellJob || (initial !== 'unavailable' && initial !== 'staged')) return false
+        set({ mshellJob: { target, initial, stage: 'staged', elapsed: 0,
+          express: state.preferences.experienceMode === 'express' },
+          shells: { ...state.shells, [target]: 'staged' } })
+        return true
+      },
+
+      tickMShellJob: (expected, online) => {
+        const state = get()
+        if (!state.installedShellSession || state.mshellJob !== expected ||
+            (!canManage(state.phase) && state.phase !== 'shell-transition' && state.phase !== 'shell-welcome')) return
+        const next = advanceJob(expected, 200, online)
+        if (next === expected) return
+        set({ mshellJob: next,
+          shells: { ...state.shells, [expected.target]: next ? jobStatus(next.stage) : 'ready' },
+          mshellNotices: next ? state.mshellNotices : [...state.mshellNotices.filter(id => id !== expected.target), expected.target] })
+      },
+
+      cancelMShellJob: () => {
+        const state = get()
+        if (!state.mshellJob || !canManage(state.phase)) return
+        const { target, initial } = state.mshellJob
+        set({ mshellJob: null, shells: { ...state.shells, [target]: initial } })
+      },
+
+      dismissMShellNotice: target => set(state => ({
+        mshellNotices: state.mshellNotices.filter(id => id !== target),
+      })),
+
+      requestMShellSwap: target => {
+        const state = get()
+        if (!isShellId(target) || !canManage(state.phase) || !state.installedShellSession ||
+            !state.activeShell || state.installedShellSession.shell !== state.activeShell ||
+            target === state.activeShell || state.shells[target] !== 'ready' || state.mshellSwap) return false
+        set({ phase: 'shell-transition', mshellSwap: {
+          from: state.activeShell, target, returnPhase: returnPhase(state.phase),
+          style: state.mshellStyle,
+          duration: state.preferences.experienceMode === 'express' ? 2600 : 6000,
+        } })
+        return true
+      },
+
+      completeMShellSwap: (expected) => {
+        const state = get()
+        if (state.phase !== 'shell-transition' || state.mshellSwap !== expected ||
+            !state.installedShellSession || state.activeShell !== expected.from ||
+            state.shells[expected.target] !== 'ready') return false
+        set({ phase: expected.returnPhase, mshellSwap: null,
+          installedShellSession: { ...state.installedShellSession, shell: expected.target },
+          activeShell: expected.target,
+          shells: { ...state.shells, [expected.from]: 'ready', [expected.target]: 'active' },
+          mshellHidden: state.mshellHidden.filter(id => id !== expected.target),
+          mshellNotices: state.mshellNotices.filter(id => id !== expected.target) })
+        return true
+      },
+
       activeShell: null,
 
       shells: { ...defaultShells },
@@ -1068,6 +1186,7 @@ resetRegionalPreferences: () =>
       setShellStatus: (shell, status) =>
         set((state) => {
           if (
+            state.installedShellSession !== null ||
             status === 'active' ||
             state.activeShell === shell
           ) {
@@ -1084,7 +1203,7 @@ resetRegionalPreferences: () =>
 
       activateShell: (shell) =>
         set((state) => {
-          if (state.activeShell === shell) {
+          if (state.installedShellSession || state.activeShell === shell) {
             return state
           }
 
@@ -1125,6 +1244,7 @@ resetRegionalPreferences: () =>
           installedLicenses: [],
           shellActivation: { ...defaultShellActivation },
           installedShellSession: null,
+          mshellJob: null, mshellSwap: null, mshellNotices: [], mshellBackups: [], mshellHidden: [],
           activeShell: null,
           shells: { ...defaultShells },
         }),

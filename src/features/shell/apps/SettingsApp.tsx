@@ -6,6 +6,7 @@ import {
   Clock20Regular, Color20Regular, DarkTheme20Regular, Desktop20Regular, Info20Regular,
   Keyboard20Regular, Laptop20Regular, LocalLanguage20Regular, PaintBrush20Regular, Person20Regular,
   Search16Regular, ShieldTask20Regular, Speaker220Regular, Wifi120Regular,
+  WindowMultipleSwap20Regular,
 } from '@fluentui/react-icons'
 
 import defaultPicture from '../../../assets/oobe/default-account-picture.svg'
@@ -20,6 +21,8 @@ import { Slider, Switch } from '../desktop/controls'
 import { NetworkList } from '../desktop/NetworkList'
 import { extraApps, startApps, useInstalledApps } from '../desktop/shell-apps'
 import { systemInfo } from '../core/system-info'
+import { ExperiencesPage } from '../../mshell/ExperiencesPage'
+import { Card } from './SettingsCard'
 import { TitleBar } from '../desktop/TitleBar'
 
 const sections = [
@@ -29,7 +32,7 @@ const sections = [
   ['update', ArrowSync24Regular],
 ] as const
 
-const subpages = ['display', 'sound', 'notifications', 'about'] as const
+const subpages = ['display', 'sound', 'notifications', 'experiences', 'about'] as const
 type SectionId = typeof sections[number][0]
 type PageId = SectionId | typeof subpages[number]
 const pageIds: readonly string[] = [...sections.map(([id]) => id), ...subpages]
@@ -37,15 +40,6 @@ const toPage = (value: string | null): PageId =>
   value && pageIds.includes(value) ? value as PageId : 'system'
 
 const accents = ['#0078D4', '#0063B1', '#744DA9', '#C239B3', '#E3008C', '#D13438', '#CA5010', '#C19C00', '#107C10', '#018574', '#2D7D9A', '#5D5A58']
-
-function Card({ icon, title, body, children, onClick }: {
-  icon?: ReactNode; title: string; body?: ReactNode; children?: ReactNode; onClick?: () => void
-}) {
-  const content = <>{icon}<span>{title}{body && <small>{body}</small>}</span>{children}{onClick && <ChevronRight16Regular />}</>
-  return onClick
-    ? <button type="button" className="x10-card" onClick={onClick}>{content}</button>
-    : <div className="x10-card">{content}</div>
-}
 
 function UpdatePage() {
   const { t } = useTranslation('desktop')
@@ -120,6 +114,7 @@ export function SettingsApp({ window: win }: { window: ShellWindow }) {
         {card('sound', <Speaker220Regular />)}
         {card('notifications', <Alert20Regular />)}
         <Card icon={<Battery1020Regular />} title={t('settings.battery')} body={t('settings.batteryBody')} />
+        {card('experiences', <WindowMultipleSwap20Regular />)}
         {card('about', <Info20Regular />)}
       </>
       case 'display': return <>
@@ -132,6 +127,7 @@ export function SettingsApp({ window: win }: { window: ShellWindow }) {
         <Slider label={t('quick.volume')} value={volume} onChange={value => update({ volume: value })} onCommit={playVolumeSample} /></Card>
       case 'notifications': return <Card icon={<Alert20Regular />} title={t('quick.focus')} body={t('settings.focusBody')}>
         <Switch label={t('quick.focus')} checked={toggles.focus} onChange={() => toggle('focus')} /></Card>
+      case 'experiences': return <ExperiencesPage />
       case 'about': return <>
         <Card icon={<Laptop20Regular />} title={deviceName ?? ''} body={t('settings.virtual')} />
         <section className="x10-specs"><h3>{t('settings.specs')}</h3><dl>
@@ -203,7 +199,7 @@ export function SettingsApp({ window: win }: { window: ShellWindow }) {
         {sections.map(([id, Icon]) => <button key={id} type="button" data-selected={!search && parent === id} onClick={() => go(id)}>
           <Icon />{t(`settings.pages.${id}`)}</button>)}
       </nav>
-      <div className="x10-settings-page" key={search ? 'search' : page}>
+      <div className="x10-settings-page" data-page={page} key={search ? 'search' : page}>
         {search ? <><h1>{t('start.results')}</h1>
           {(pageIds as readonly PageId[]).filter(id => t(`settings.pages.${id}`).toLocaleLowerCase().includes(search))
             .map(id => <Card key={id} title={t(`settings.pages.${id}`)} onClick={() => go(id)} />)}</>

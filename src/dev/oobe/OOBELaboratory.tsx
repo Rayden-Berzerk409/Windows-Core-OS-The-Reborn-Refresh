@@ -5,7 +5,7 @@ import { useSystemStore } from '../../core/state/system.store'
 
 import { loadLocalBootFont } from '../../features/boot/components/boot-font.service'
 import { handoverCompletedOOBE } from '../../features/oobe/core/oobe-handover'
-import { ShellExperience } from '../../features/shell/ShellExperience'
+import { MShellHost } from '../../features/mshell/MShellHost'
 import { isShellPhase } from '../../core/shell-session/shell-session.policy'
 import { OOBEExperience } from '../../features/oobe/OOBEExperience'
 import {
@@ -105,7 +105,7 @@ export function OOBELaboratory() {
   return (
     <>
       {phase === 'oobe' && <OOBEExperience key={visit} />}
-      {isShellPhase(phase) && <ShellExperience key={visit} />}
+      {isShellPhase(phase) && <MShellHost key={visit} />}
 
       <aside className="wcos-lab" aria-label="Laboratorio del OOBE">
         <button
