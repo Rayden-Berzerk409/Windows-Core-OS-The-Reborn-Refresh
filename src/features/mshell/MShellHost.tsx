@@ -8,6 +8,8 @@ import { useSystemEnvironment } from '../../core/services/useSystemEnvironment'
 import { useSystemStore } from '../../core/state/system.store'
 import { ArubaExperience } from '../aruba/ArubaExperience'
 import { useArubaStore } from '../aruba/core/aruba.store'
+import { useScarlettStore } from '../scarlett/core/scarlett.store'
+import { ScarlettExperience } from '../scarlett/ScarlettExperience'
 import { useDesktopStore } from '../shell/core/desktop.store'
 import { ShellExperience } from '../shell/ShellExperience'
 import { useMShellUI } from './mshell.ui'
@@ -34,12 +36,14 @@ export function MShellHost() {
     .filter(([, status]) => status === 'active' || status === 'ready').map(([id]) => id).join(','))
   const x10 = shell === 'windows-10x'
   const aruba = shell === 'aruba'
+  const scarlett = shell === 'scarlett'
   const x10Theme = useDesktopStore(state => state.theme)
   const x10Covered = useDesktopStore(state => !!state.leaving || state.asleep || !!state.confirming)
   const arubaTheme = useArubaStore(state => state.theme)
   const arubaCovered = useArubaStore(state => state.ending !== null)
   const arubaInUse = useArubaStore(state => state.active || state.guest !== null)
-  const theme = aruba ? arubaTheme : x10Theme
+  const scarlettInUse = useScarlettStore(state => state.active)
+  const theme = scarlett ? 'dark' : aruba ? arubaTheme : x10Theme
   const covered = aruba ? arubaCovered : x10Covered
   const { view: requested, target } = useMShellUI()
   const { reducedMotion } = useSystemEnvironment()
@@ -119,7 +123,10 @@ export function MShellHost() {
       {(aruba || arubaInUse) && <div className="mshell-retained" hidden={!aruba || switching} inert={blocked || !aruba || switching}>
         <ArubaExperience suspended={!aruba || switching} />
       </div>}
-      {shell && !x10 && !aruba && !switching && <div inert={blocked}><StandbyWorkspace shell={shell} /></div>}
+      {(scarlett || scarlettInUse) && <div className="mshell-retained" hidden={!scarlett || switching} inert={blocked || !scarlett || switching}>
+        <ScarlettExperience suspended={!scarlett || switching} />
+      </div>}
+      {shell && !x10 && !aruba && !scarlett && !switching && <div inert={blocked}><StandbyWorkspace shell={shell} /></div>}
       {view === 'overview' && !own && <div className="mshell-panel" role="dialog" aria-modal="true" aria-label={t('mshell.title')}
         onClick={() => useMShellUI.getState().close()}>
         {locked && <p><LockClosed20Regular />{t('mshell.locked')}</p>}

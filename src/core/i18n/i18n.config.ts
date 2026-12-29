@@ -25,8 +25,11 @@ import esDesktop from './locales/es/desktop.json'
 import enDesktop from './locales/en/desktop.json'
 import ptBRDesktop from './locales/pt-BR/desktop.json'
 import esAruba from './locales/es/aruba.json'
+import esScarlett from './locales/es/scarlett.json'
 import enAruba from './locales/en/aruba.json'
+import enScarlett from './locales/en/scarlett.json'
 import ptBRAruba from './locales/pt-BR/aruba.json'
+import ptBRScarlett from './locales/pt-BR/scarlett.json'
 
 export const supportedLanguages = [
   'es',
@@ -90,6 +93,7 @@ export const i18nReady = i18n
     oobe: esOOBE,
     desktop: esDesktop,
     aruba: esAruba,
+    scarlett: esScarlett,
   },
 
   en: {
@@ -101,6 +105,7 @@ export const i18nReady = i18n
     oobe: enOOBE,
     desktop: enDesktop,
     aruba: enAruba,
+    scarlett: enScarlett,
   },
 
   'pt-BR': {
@@ -112,6 +117,7 @@ export const i18nReady = i18n
     oobe: ptBROOBE,
     desktop: ptBRDesktop,
     aruba: ptBRAruba,
+    scarlett: ptBRScarlett,
   },
 },
 
@@ -130,6 +136,7 @@ export const i18nReady = i18n
   'oobe',
   'desktop',
   'aruba',
+  'scarlett',
 ],
 
     defaultNS: 'common',

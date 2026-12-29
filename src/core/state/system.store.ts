@@ -3,7 +3,7 @@ import type { Job, Swap } from '../mshell/mshell.policy'
 import type { InstalledShellSession, ShellHandover } from '../shell-session/shell-session.types'
 import { matchDemoCredential } from '../shell-session/shell-session.policy'
 import { isOEMProfileId } from '../boot/boot.types'
-import type { BootSession } from '../boot/boot.types'
+import type { BootRestartReason, BootSession } from '../boot/boot.types'
 import { defaultPrivacySettings, isAccountPicture } from '../account'
 import type { PrivacySettingId, PrivacySettings, UserAccount } from '../account'
 import { generateDeviceName, isValidDeviceName } from '../device'
@@ -129,7 +129,7 @@ function readyStorage(profileId: StorageProfileId): SetupStorageState {
 export type OOBEResume =
   | { readonly point: 'start' }
   | {
-      readonly point: 'after-device-name'
+      readonly point: 'after-console-update' | 'after-device-name'
       readonly additionalKeyboardLayouts: readonly KeyboardLayout[]
     }
 
@@ -142,6 +142,42 @@ type DeviceNamingConfiguration = Pick<
   | 'keyboardLayoutCustomized'
 > & { additionalKeyboardLayouts: readonly KeyboardLayout[] }
 
+/* Restart of the OOBE that later continues where it was. */
+function restartKeepingOOBE(
+  current: UserPreferences,
+  configuration: DeviceNamingConfiguration,
+  point: Exclude<OOBEResume['point'], 'start'>,
+  restartReason: BootRestartReason,
+) {
+  const preferences: UserPreferences = {
+    ...current,
+    regionalFormat: configuration.regionalFormat,
+    keyboardLayout: configuration.keyboardLayout,
+    timeZone: configuration.timeZone,
+    regionalFormatCustomized: configuration.regionalFormatCustomized,
+    keyboardLayoutCustomized: configuration.keyboardLayoutCustomized,
+  }
+  const bootSession: BootSession = {
+    context: 'oobe-restart',
+    mode: preferences.experienceMode,
+    oem: preferences.oemProfile,
+    dellLogoVariant: preferences.dellLogoVariant,
+    restartReason,
+  }
+  const oobeResume: OOBEResume = {
+    point,
+    additionalKeyboardLayouts: [...configuration.additionalKeyboardLayouts],
+  }
+
+  return {
+    preferences,
+    oobeResume,
+    phase: 'restart' as const,
+    restartMode: preferences.experienceMode,
+    bootSession,
+  }
+}
+
 interface SystemStore {
   userAccount: UserAccount | null
   privacySettings: PrivacySettings
@@ -151,6 +187,7 @@ interface SystemStore {
   deviceName: string | null
   oobeResume: OOBEResume | null
   nameDeviceAndRestart: (name: string, configuration: DeviceNamingConfiguration) => boolean
+  updateConsoleAndRestart: (configuration: DeviceNamingConfiguration) => boolean
   assignDefaultDeviceName: () => boolean
   bootSession: BootSession | null
   startInstallationBoot: (profileId: StorageProfileId) => boolean
@@ -739,34 +776,30 @@ nameDeviceAndRestart: (name, configuration) => {
     return false
   }
 
-  const preferences = {
-    ...state.preferences,
-    regionalFormat: configuration.regionalFormat,
-    keyboardLayout: configuration.keyboardLayout,
-    timeZone: configuration.timeZone,
-    regionalFormatCustomized: configuration.regionalFormatCustomized,
-    keyboardLayoutCustomized: configuration.keyboardLayoutCustomized,
-  }
-
   set({
     deviceName: name,
-    preferences,
-    oobeResume: {
-      point: 'after-device-name',
-      additionalKeyboardLayouts: [
-        ...configuration.additionalKeyboardLayouts,
-      ],
-    },
-    phase: 'restart',
-    restartMode: preferences.experienceMode,
-    bootSession: {
-      context: 'oobe-restart',
-      mode: preferences.experienceMode,
-      oem: preferences.oemProfile,
-      dellLogoVariant: preferences.dellLogoVariant,
-      restartReason: 'device-name',
-    },
+    ...restartKeepingOOBE(
+      state.preferences, configuration, 'after-device-name', 'device-name',
+    ),
   })
+
+  return true
+},
+
+/* A console restarts to finish its first update. */
+updateConsoleAndRestart: (configuration) => {
+  const state = get()
+
+  if (
+    !isOOBEProvisioningAuthorized(state) ||
+    state.setupEdition.installationTarget !== 'scarlett'
+  ) {
+    return false
+  }
+
+  set(restartKeepingOOBE(
+    state.preferences, configuration, 'after-console-update', 'console-update',
+  ))
 
   return true
 },

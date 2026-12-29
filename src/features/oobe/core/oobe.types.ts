@@ -4,6 +4,8 @@ import type {
   KeyboardLayout,
 } from '../../../core/regional'
 
+import type { ShellId } from '../../../core/types/system.types'
+
 import type {
   AccountIdentity,
   OnlineAccountKind,
@@ -23,6 +25,7 @@ export type OOBEScreenId =
   | 'keyboard'
   | 'additional-keyboard'
   | 'network'
+  | 'xbox-app'
   | 'updates'
   | 'device-name'
   | 'usage-type'
@@ -34,6 +37,8 @@ export type OOBEScreenId =
   | 'pin-setup'
   | 'local-account'
   | 'local-password'
+  | 'controller'
+  | 'controller-update'
   | 'privacy'
   | 'optional-steps'
   | 'restore-welcome'
@@ -46,6 +51,7 @@ export type OOBEScreenId =
   | 'microsoft-365'
   | 'game-pass'
   | 'final-updates'
+  | 'console-ready'
   | 'checkpoint'
 
 export type OOBEStatus =
@@ -92,15 +98,22 @@ export interface OOBEServiceChoices {
 }
 
 /* Steps of a personal computer. Other shells only offer them. */
-export const optionalStepIds = [
-  'restore',
-  'personalization',
-  'phone-link',
-  'edge-data',
-  'game-pass',
-] as const
+export type OptionalStepId =
+  | 'restore'
+  | 'personalization'
+  | 'phone-link'
+  | 'edge-data'
+  | 'game-pass'
+  | 'onedrive'
+  | 'microsoft-365'
+  | 'additional-keyboard'
 
-export type OptionalStepId = typeof optionalStepIds[number]
+/* Null: the shell walks through every step. */
+export const optionalStepsOf: Partial<Record<ShellId, readonly OptionalStepId[]>> = {
+  aruba: ['restore', 'personalization', 'phone-link', 'edge-data', 'game-pass'],
+  // Game Pass belongs to a console; the office of the family does not.
+  scarlett: ['restore', 'personalization', 'phone-link', 'onedrive', 'edge-data', 'microsoft-365', 'additional-keyboard'],
+}
 
 export interface OOBESession {
   /* Null walks through every step, as Windows 10X does. */

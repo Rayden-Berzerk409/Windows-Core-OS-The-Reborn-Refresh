@@ -33,6 +33,7 @@ const screenOrder: readonly OOBEScreenId[] = [
   'keyboard',
   'additional-keyboard',
   'network',
+  'xbox-app',
   'updates',
   'device-name',
   'usage-type',
@@ -44,6 +45,8 @@ const screenOrder: readonly OOBEScreenId[] = [
   'local-password',
   'pin-intro',
   'pin-setup',
+  'controller',
+  'controller-update',
   'privacy',
   'optional-steps',
   'restore-welcome',
@@ -56,6 +59,7 @@ const screenOrder: readonly OOBEScreenId[] = [
   'microsoft-365',
   'game-pass',
   'final-updates',
+  'console-ready',
   'checkpoint',
 ]
 

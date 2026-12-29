@@ -10,6 +10,7 @@ import { useSystemStore } from '../../../core/state/system.store'
 
 import { setupAssets } from '../../../assets/setup.assets'
 import arubaBackdrop from '../../../assets/shells/aruba/wallpapers/wave-blurred.webp'
+import scarlettBackdrop from '../../../assets/shells/scarlett/wallpapers/emerald-blurred.webp'
 
 import { useOOBETransition } from '../core/oobe-transition'
 
@@ -47,8 +48,8 @@ export function OOBELayout({
     (state) => state.setupEdition.installationTarget,
   )
 
-  const wallpaper = shell === 'aruba'
-    ? arubaBackdrop
+  const wallpaper = shell === 'aruba' ? arubaBackdrop
+    : shell === 'scarlett' ? scarlettBackdrop
     : setupAssets.wallpapers[quality]
 
   const layoutStyle = {

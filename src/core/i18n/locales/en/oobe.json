@@ -1,4 +1,3 @@
-
 {
   "actions": {
     "yes": "Yes",
@@ -279,8 +278,21 @@
       "game-pass": {
         "title": "Xbox Game Pass",
         "description": "PC games on the big screen"
+      },
+      "onedrive": {
+        "title": "OneDrive",
+        "description": "Your photos and files in the cloud"
+      },
+      "microsoft-365": {
+        "title": "Microsoft 365",
+        "description": "Trial of the Office apps"
+      },
+      "additional-keyboard": {
+        "title": "Second keyboard",
+        "description": "Another layout for typing"
       }
-    }
+    },
+    "description_console": "Scarlett is made for gaming, so these steps of a personal computer are optional. Select the ones you want to set up now."
   },
   "phoneLink": {
     "title": "Use your Android™ phone from your PC",
@@ -367,66 +379,60 @@
       "only-numbers": "The name can't contain only numbers."
     }
   },
-
-"network": {
-  "title": "Let's connect you to a network",
-  "description": "Select a network to continue setting up your device.",
-  "availableNetworks": "Available networks",
-  "scanning": "Searching for available networks...",
-  "checkingRequirements": "Checking network requirements...",
-"connecting": "Verifying and connecting...",
-  "connected": "Connected",
-  "unavailable": "Not connected",
-  "secured": "Secured",
-  "open": "Open",
-  "signalLevel": "Signal {{level}} of 4",
-  "connect": "Connect",
-  "disconnect": "Disconnect",
-  "refresh": "Refresh network list",
-  "noInternet": "I don't have internet",
-  "demoAuthorization": "Authorize demonstration connection",
-  "demoNotice": "This is a virtual network. You do not need to enter a real password.",
-  "internetAvailable": "Virtual internet connection available",
-  "localConnection": "Connected without internet access",
-  "errors": {
-    "network-not-found": "The selected network could not be found.",
-    "network-unavailable": "The selected network is unavailable.",
-    "authentication-required": "Authorization is required to connect to this network.",
-    "authentication-failed": "The connection could not be authorized."
-  },
-
-"authentication": {
-  "passwordLabel": "Enter the network security key",
-  "placeholder": "Network security key",
-  "showPassword": "Show password",
-  "hidePassword": "Hide password",
-  "useDemoCredential": "Use demonstration key",
-  "notice": "This is a fictional network. Use only WCOS demonstration credentials. Do not enter real passwords or personal information."
-}
-},
-
-
-"commandPrompt": {
-  "title": "Administrator: Command Prompt",
-  "minimize": "Minimize",
-  "maximize": "Maximize",
-  "restore": "Restore",
-  "close": "Close",
-  "inputLabel": "Virtual command",
-  "responses": {
-    "recognized": "[WCOS] Virtual command recognized.",
-    "intent": "[WCOS] Intent: {{intent}}",
-    "unrecognized": "'{{command}}' is not recognized as a supported virtual command.",
-    "execution": {
-      "execution-disabled": "[WCOS] Command execution is disabled.",
-      "inactive-oobe-session": "[WCOS] No active OOBE session exists.",
-      "unsupported-intent": "[WCOS] The command intent is not supported.",
-      "activation-rejected": "[WCOS] The system rejected the execution request."
+  "network": {
+    "title": "Let's connect you to a network",
+    "description": "Select a network to continue setting up your device.",
+    "availableNetworks": "Available networks",
+    "scanning": "Searching for available networks...",
+    "checkingRequirements": "Checking network requirements...",
+    "connecting": "Verifying and connecting...",
+    "connected": "Connected",
+    "unavailable": "Not connected",
+    "secured": "Secured",
+    "open": "Open",
+    "signalLevel": "Signal {{level}} of 4",
+    "connect": "Connect",
+    "disconnect": "Disconnect",
+    "refresh": "Refresh network list",
+    "noInternet": "I don't have internet",
+    "demoAuthorization": "Authorize demonstration connection",
+    "demoNotice": "This is a virtual network. You do not need to enter a real password.",
+    "internetAvailable": "Virtual internet connection available",
+    "localConnection": "Connected without internet access",
+    "errors": {
+      "network-not-found": "The selected network could not be found.",
+      "network-unavailable": "The selected network is unavailable.",
+      "authentication-required": "Authorization is required to connect to this network.",
+      "authentication-failed": "The connection could not be authorized."
+    },
+    "authentication": {
+      "passwordLabel": "Enter the network security key",
+      "placeholder": "Network security key",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "useDemoCredential": "Use demonstration key",
+      "notice": "This is a fictional network. Use only WCOS demonstration credentials. Do not enter real passwords or personal information."
     }
-  }
-},
-
-
+  },
+  "commandPrompt": {
+    "title": "Administrator: Command Prompt",
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "restore": "Restore",
+    "close": "Close",
+    "inputLabel": "Virtual command",
+    "responses": {
+      "recognized": "[WCOS] Virtual command recognized.",
+      "intent": "[WCOS] Intent: {{intent}}",
+      "unrecognized": "'{{command}}' is not recognized as a supported virtual command.",
+      "execution": {
+        "execution-disabled": "[WCOS] Command execution is disabled.",
+        "inactive-oobe-session": "[WCOS] No active OOBE session exists.",
+        "unsupported-intent": "[WCOS] The command intent is not supported.",
+        "activation-rejected": "[WCOS] The system rejected the execution request."
+      }
+    }
+  },
   "postOOBE": {
     "moment": "Just a moment…",
     "hello": "Hello.",
@@ -438,7 +444,6 @@
     "enjoy": "You’re all set. Enjoy!",
     "warning": "Don’t turn off your device"
   },
-
   "errors": {
     "initialization": "The setup experience could not be initialized."
   }

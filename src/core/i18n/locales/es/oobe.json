@@ -1,4 +1,3 @@
-
 {
   "actions": {
     "yes": "Sí",
@@ -279,8 +278,21 @@
       "game-pass": {
         "title": "Xbox Game Pass",
         "description": "Juegos para PC en la pantalla grande"
+      },
+      "onedrive": {
+        "title": "OneDrive",
+        "description": "Tus fotos y archivos en la nube"
+      },
+      "microsoft-365": {
+        "title": "Microsoft 365",
+        "description": "Prueba de las aplicaciones de Office"
+      },
+      "additional-keyboard": {
+        "title": "Segundo teclado",
+        "description": "Otra distribución para escribir"
       }
-    }
+    },
+    "description_console": "Scarlett está pensado para jugar, así que estos pasos de un equipo personal son opcionales. Marca los que quieras configurar ahora."
   },
   "phoneLink": {
     "title": "Usa tu teléfono Android™ desde tu PC",
@@ -367,65 +379,60 @@
       "only-numbers": "El nombre no puede contener solo números."
     }
   },
-
-"network": {
-  "title": "Vamos a conectarte a una red",
-  "description": "Selecciona una red para continuar con la configuración de tu dispositivo.",
-  "availableNetworks": "Redes disponibles",
-  "scanning": "Buscando redes disponibles...",
-  "checkingRequirements": "Comprobando los requisitos de red...",
-"connecting": "Comprobando y conectándose...",
-  "connected": "Conectado",
-  "unavailable": "No conectado",
-  "secured": "Segura",
-  "open": "Abierta",
-  "signalLevel": "Señal {{level}} de 4",
-  "connect": "Conectar",
-  "disconnect": "Desconectar",
-  "refresh": "Actualizar lista de redes",
-  "noInternet": "No tengo Internet",
-  "demoAuthorization": "Autorizar conexión de demostración",
-  "demoNotice": "Esta es una red virtual. No necesitas introducir una contraseña real.",
-  "internetAvailable": "Conexión virtual a Internet disponible",
-  "localConnection": "Conectado sin acceso a Internet",
-  "errors": {
-    "network-not-found": "No se encontró la red seleccionada.",
-    "network-unavailable": "La red seleccionada no está disponible.",
-    "authentication-required": "Se requiere autorización para conectarse a esta red.",
-    "authentication-failed": "No se pudo autorizar la conexión."
-  },
-"authentication": {
-  "passwordLabel": "Escribe la clave de seguridad de red",
-  "placeholder": "Clave de seguridad",
-  "showPassword": "Mostrar contraseña",
-  "hidePassword": "Ocultar contraseña",
-  "useDemoCredential": "Usar clave de demostración",
-  "notice": "Esta es una red ficticia. Utiliza únicamente las credenciales de demostración de WCOS. No introduzcas contraseñas reales ni información personal."
-}
-},
-
-
-"commandPrompt": {
-  "title": "Administrador: Símbolo del sistema",
-  "minimize": "Minimizar",
-  "maximize": "Maximizar",
-  "restore": "Restaurar",
-  "close": "Cerrar",
-  "inputLabel": "Comando virtual",
-  "responses": {
-    "recognized": "[WCOS] Comando virtual reconocido.",
-    "intent": "[WCOS] Intención: {{intent}}",
-    "unrecognized": "'{{command}}' no se reconoce como un comando virtual admitido.",
-    "execution": {
-      "execution-disabled": "[WCOS] La ejecución de comandos está deshabilitada.",
-      "inactive-oobe-session": "[WCOS] No existe una sesión OOBE activa.",
-      "unsupported-intent": "[WCOS] La intención del comando no es compatible.",
-      "activation-rejected": "[WCOS] El sistema rechazó la solicitud de ejecución."
+  "network": {
+    "title": "Vamos a conectarte a una red",
+    "description": "Selecciona una red para continuar con la configuración de tu dispositivo.",
+    "availableNetworks": "Redes disponibles",
+    "scanning": "Buscando redes disponibles...",
+    "checkingRequirements": "Comprobando los requisitos de red...",
+    "connecting": "Comprobando y conectándose...",
+    "connected": "Conectado",
+    "unavailable": "No conectado",
+    "secured": "Segura",
+    "open": "Abierta",
+    "signalLevel": "Señal {{level}} de 4",
+    "connect": "Conectar",
+    "disconnect": "Desconectar",
+    "refresh": "Actualizar lista de redes",
+    "noInternet": "No tengo Internet",
+    "demoAuthorization": "Autorizar conexión de demostración",
+    "demoNotice": "Esta es una red virtual. No necesitas introducir una contraseña real.",
+    "internetAvailable": "Conexión virtual a Internet disponible",
+    "localConnection": "Conectado sin acceso a Internet",
+    "errors": {
+      "network-not-found": "No se encontró la red seleccionada.",
+      "network-unavailable": "La red seleccionada no está disponible.",
+      "authentication-required": "Se requiere autorización para conectarse a esta red.",
+      "authentication-failed": "No se pudo autorizar la conexión."
+    },
+    "authentication": {
+      "passwordLabel": "Escribe la clave de seguridad de red",
+      "placeholder": "Clave de seguridad",
+      "showPassword": "Mostrar contraseña",
+      "hidePassword": "Ocultar contraseña",
+      "useDemoCredential": "Usar clave de demostración",
+      "notice": "Esta es una red ficticia. Utiliza únicamente las credenciales de demostración de WCOS. No introduzcas contraseñas reales ni información personal."
     }
-  }
-},
-
-
+  },
+  "commandPrompt": {
+    "title": "Administrador: Símbolo del sistema",
+    "minimize": "Minimizar",
+    "maximize": "Maximizar",
+    "restore": "Restaurar",
+    "close": "Cerrar",
+    "inputLabel": "Comando virtual",
+    "responses": {
+      "recognized": "[WCOS] Comando virtual reconocido.",
+      "intent": "[WCOS] Intención: {{intent}}",
+      "unrecognized": "'{{command}}' no se reconoce como un comando virtual admitido.",
+      "execution": {
+        "execution-disabled": "[WCOS] La ejecución de comandos está deshabilitada.",
+        "inactive-oobe-session": "[WCOS] No existe una sesión OOBE activa.",
+        "unsupported-intent": "[WCOS] La intención del comando no es compatible.",
+        "activation-rejected": "[WCOS] El sistema rechazó la solicitud de ejecución."
+      }
+    }
+  },
   "postOOBE": {
     "moment": "Un momento…",
     "hello": "Hola.",
@@ -437,7 +444,6 @@
     "enjoy": "Has terminado. ¡Disfruta!",
     "warning": "No apagues el equipo"
   },
-
   "errors": {
     "initialization": "No se pudo inicializar la experiencia de configuración."
   }

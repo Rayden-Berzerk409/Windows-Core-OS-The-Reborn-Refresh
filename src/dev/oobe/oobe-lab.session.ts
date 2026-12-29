@@ -10,7 +10,7 @@ import { useSystemStore } from '../../core/state/system.store'
 import { resolveNextOOBEScreen } from '../../features/oobe/core/oobe-navigation'
 import type { ShellId } from '../../core/types/system.types'
 import { useOOBEStore } from '../../features/oobe/core/oobe.store'
-import { optionalStepIds, type OOBEScreenId } from '../../features/oobe/core/oobe.types'
+import { optionalStepsOf, type OOBEScreenId } from '../../features/oobe/core/oobe.types'
 
 /* ========================================
    WCOS OOBE Development Laboratory
@@ -29,17 +29,22 @@ export function laboratoryScreens(
   while (screen) {
     screens.push(screen)
     screen = resolveNextOOBEScreen(screen, {
+      shell,
       offline: route === 'offline',
       newDevice: true,
-      optionalSteps: shell === 'aruba' ? optionalStepIds : null,
+      optionalSteps: optionalStepsOf[shell] ?? null,
     })
   }
 
   return screens
 }
 
+/* Where each shell continues after the restart that names the device. */
+export const screenAfterNaming = (shell: ShellId): OOBEScreenId =>
+  resolveNextOOBEScreen('device-name', { shell, offline: false }) ?? 'region'
+
 export function openLaboratoryScreen(
-  target: OOBEScreenId,
+  requested: OOBEScreenId,
   route: LaboratoryRoute,
   shell: ShellId = 'windows-10x',
 ): void {
@@ -47,6 +52,8 @@ export function openLaboratoryScreen(
   const system = useSystemStore.getState()
 
   const screens = laboratoryScreens(route, shell)
+  // A screen of another shell or route would walk past the whole OOBE.
+  const target = screens.includes(requested) ? requested : 'region'
   const hasAccount =
     screens.indexOf(target) >
     screens.indexOf(
@@ -118,7 +125,7 @@ export function openLaboratoryScreen(
     backup: target === 'restore-confirm' ? null : 0,
   })
 
-  if (screens.indexOf(target) > screens.indexOf('optional-steps')) oobe.setOptionalSteps(optionalStepIds)
+  if (screens.indexOf(target) > screens.indexOf('optional-steps')) oobe.setOptionalSteps(optionalStepsOf[shell] ?? [])
 
   // Walking there leaves the same history a visitor would have.
   while (

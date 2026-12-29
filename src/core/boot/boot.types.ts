@@ -6,7 +6,7 @@ export type BootContext =
   | 'installed-system'
   | 'first-experience'
   | 'oobe-restart'
-export type BootRestartReason = 'bypass-nro' | 'device-name'
+export type BootRestartReason = 'bypass-nro' | 'device-name' | 'console-update'
 
 export type BootSession = Readonly<{
   context: BootContext

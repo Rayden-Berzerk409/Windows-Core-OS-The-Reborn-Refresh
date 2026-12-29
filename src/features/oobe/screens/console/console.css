@@ -1,0 +1,30 @@
+/* Steps of Xbox Series X|S with the measures of the OOBE. */
+.wcos-console-phone, .wcos-console-download, .wcos-console-controller, .wcos-console-cloud, .wcos-console-door { width: 100%; display: grid; grid-template-columns: 100%; place-items: center; color: #1f2a24; }
+.wcos-console-phone > div { width: min(50%, 210px); aspect-ratio: .52; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; border: 3px solid #1f2a24; border-radius: 26px; background: #14201a; color: #fff; }
+.wcos-console-phone > div > .xbox-logo { width: 34px; height: 34px; margin: 10% auto 0; color: #fff; animation: none; }
+.wcos-console-phone > div > svg:not(.xbox-logo) { width: 64px; height: 64px; margin: auto; color: #3ddc70; animation: console-pop .5s cubic-bezier(.2, 1.500, .4, 1); }
+@keyframes console-pop { from { opacity: 0; transform: scale(.4); } }
+.wcos-console-phone p { margin: 9% 0 0; font-size: 13px; }
+.wcos-console-phone ol { margin: 8px 0 auto; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; list-style: none; }
+.wcos-console-phone li { aspect-ratio: .9; display: grid; place-items: center; border: 1px solid #ffffff8c; border-radius: 3px; background: #000; font: 600 17px var(--x-font); }
+.wcos-console-phone span { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; } .wcos-console-phone i { aspect-ratio: .8; border-radius: 2px; background: #ffffff2b; }
+.wcos-console-steps { margin: 0 0 14px; padding-inline-start: 20px; display: grid; gap: 8px; list-style: decimal; font-size: 14px; }
+.wcos-console-download svg { width: 42%; height: auto; color: var(--x-green); animation: console-drop 1.500s ease-in-out infinite alternate; }
+@keyframes console-drop { from { transform: translateY(-9px); } to { transform: translateY(9px); } }
+.wcos-console-update { margin-top: clamp(20px, 9vh, 90px); } .wcos-console-update > p { margin: 0 0 9px; display: flex; justify-content: space-between; font-size: 14px; }
+.wcos-console-update > div { display: flex; gap: 4px; } .wcos-console-update i { flex: 1; height: 6px; overflow: hidden; border-radius: 3px; background: #0000001a; }
+.wcos-console-update i::before { content: ''; height: 100%; display: block; border-radius: 3px; background: var(--x-green); transform: scaleX(var(--value)); transform-origin: left; transition: transform .14s linear; }
+.wcos-console-update small { margin-top: 10px; display: block; opacity: .7; font-size: 13px; }
+.wcos-console-controller { position: relative; } .wcos-console-controller .pad-art { width: 84%; }
+.wcos-console-controller[data-holding="true"] .pad-art { scale: .97; transition: scale .8s; }
+.wcos-console-controller > i { position: absolute; top: 0; left: calc(50% - 7px); width: 14px; height: 16%; border-radius: 0 0 4px 4px; background: linear-gradient(#1f2a2400, #1f2a24 45%); opacity: 0; }
+.wcos-console-controller[data-cable="true"] > i { opacity: 1; animation: console-cable 1.900s ease-in-out infinite; }
+@keyframes console-cable { 0% { transform: translateY(-14px); opacity: 0; } 45%, 80% { transform: translateY(26px); opacity: 1; } 100% { transform: translateY(26px); opacity: 0; } }
+.wcos-oobe-content .wcos-console-ask { min-height: 32px; font-size: 18px; font-weight: 600; } .wcos-console-ask .pad-glyph { margin-inline: 4px; }
+.wcos-console-found { display: flex; align-items: center; gap: 10px; } .wcos-console-found i { width: 9px; height: 9px; border-radius: 50%; background: #d08700; animation: console-blink 1s infinite alternate; }
+@keyframes console-blink { to { opacity: .25; } } .wcos-console-found[data-found="true"] i { background: #16a516; animation: none; }
+.wcos-console-cloud { position: relative; } .wcos-console-cloud .xbox-logo { width: 34%; height: auto; }
+.wcos-console-cloud i { position: absolute; width: 50%; aspect-ratio: 1; border: 2px solid #107c10; border-radius: 50%; opacity: 0; animation: console-wave 3s linear infinite; } .wcos-console-cloud i:nth-child(2) { animation-delay: 1s; } .wcos-console-cloud i:nth-child(3) { animation-delay: 2s; }
+@keyframes console-wave { from { transform: scale(.65); opacity: .8; } to { transform: scale(1.700); opacity: 0; } }
+.wcos-console-door svg { width: 96%; }
+@media (prefers-reduced-motion: reduce) { .wcos-console-download svg, .wcos-console-controller > i, .wcos-console-cloud i, .wcos-console-found i { animation: none !important; } }

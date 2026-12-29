@@ -20,6 +20,24 @@
   transform-origin: center;
 }
 
+/* Both logos of Scarlett, smaller; the glow melts into the black. */
+.wcos-first-experience-video[data-shell="scarlett"][data-enlarged="false"] {
+  position: absolute;
+  inset: 0;
+  width: 78%;
+  height: 78%;
+  margin: auto;
+  object-fit: contain;
+  -webkit-mask: radial-gradient(closest-side, #000 42%, transparent);
+  mask: radial-gradient(closest-side, #000 42%, transparent);
+}
+
+@media (max-aspect-ratio: 11 / 10) {
+  .wcos-first-experience-video[data-shell="scarlett"][data-enlarged="false"] {
+    width: 100%;
+  }
+}
+
 .wcos-cinematic-playback-fallback {
   position: absolute;
   inset: 0;

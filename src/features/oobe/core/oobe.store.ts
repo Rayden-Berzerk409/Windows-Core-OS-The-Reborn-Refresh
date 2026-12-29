@@ -12,12 +12,13 @@ import type {
 
 import { defaultIdentity } from '../../../core/account'
 
-import type {
-  OOBEAccountDraft,
-  OOBEConfiguration,
-  OOBEServiceChoices,
-  OOBESession,
-  OptionalStepId,
+import {
+  optionalStepsOf,
+  type OOBEAccountDraft,
+  type OOBEConfiguration,
+  type OOBEServiceChoices,
+  type OOBESession,
+  type OptionalStepId,
 } from './oobe.types'
 
 import {
@@ -63,12 +64,13 @@ function createConfiguration(): OOBEConfiguration {
 }
 
 function createInitialSession(): OOBESession {
+  const shell = useSystemStore.getState().setupEdition.installationTarget
+
   return {
     status: 'idle',
     offline: false,
-    // An interactive board only offers the steps of a personal computer.
-    optionalSteps: useSystemStore.getState().setupEdition
-      .installationTarget === 'aruba' ? [] : null,
+    // Boards and consoles only offer the steps of a personal computer.
+    optionalSteps: shell && optionalStepsOf[shell] ? [] : null,
     currentScreen: 'region',
     history: [],
     configuration: createConfiguration(),
@@ -115,9 +117,12 @@ export const useOOBEStore = create<OOBEStore>()(
       set({
         ...session,
         status: 'active',
-        ...(resume?.point === 'after-device-name' && {
-          // Only the online route names the device.
-          currentScreen: 'usage-type',
+        ...(resume && resume.point !== 'start' && {
+          // Only the online route restarts at these points.
+          currentScreen: resolveNextOOBEScreen(
+            resume.point === 'after-console-update' ? 'updates' : 'device-name',
+            { shell, offline: false },
+          ) ?? 'usage-type',
           configuration: {
             ...session.configuration,
             additionalKeyboardLayouts: [
@@ -239,6 +244,7 @@ export const useOOBEStore = create<OOBEStore>()(
       const nextScreen = resolveNextOOBEScreen(
         state.currentScreen,
         {
+          shell: useSystemStore.getState().setupEdition.installationTarget,
           offline: state.offline,
           work: state.account.kind === 'work',
           newDevice: state.services.backup === null,

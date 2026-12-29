@@ -14,19 +14,17 @@ export interface OOBECinematics {
 
 const shared: OOBECinematics = { firstExperience, enlarged: true, focus, reveal }
 
-/* Films of Aruba. Placing the files in the folder is enough: until they
+/* Films of each shell. Placing the files in its folder is enough: until they
    exist, the shared ones are shown. */
-const aruba = import.meta.glob<string>(
-  './aruba/*.mp4',
+const own = import.meta.glob<string>(
+  ['./aruba/*.mp4', './scarlett/*.mp4'],
   { eager: true, query: '?url', import: 'default' },
 )
 
 export function getOOBECinematics(shell: ShellId | null): OOBECinematics {
-  if (shell !== 'aruba') return shared
-
-  const first = aruba['./aruba/First_Experience.mp4']
-  const ownFocus = aruba['./aruba/PostOOBE_Focus.mp4']
-  const ownReveal = aruba['./aruba/PostOOBE_Reveal.mp4']
+  const first = own[`./${shell}/First_Experience.mp4`]
+  const ownFocus = own[`./${shell}/PostOOBE_Focus.mp4`]
+  const ownReveal = own[`./${shell}/PostOOBE_Reveal.mp4`]
   // The reveal continues the last frame of the focus loop: both or none.
   const pair = ownFocus && ownReveal
 

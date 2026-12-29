@@ -70,6 +70,17 @@ import {
   RestoreWelcomeScreen,
 } from './screens/services/RestoreScreens'
 
+import {
+  ConsoleReadyScreen,
+  ConsoleSettingsScreen,
+  ConsoleUpdateScreen,
+  ControllerScreen,
+  ControllerUpdateScreen,
+  XboxAppScreen,
+} from './screens/console/ConsoleScreens'
+
+import { PadHost } from '../gamepad/PadHost'
+
 import { OptionalStepsScreen } from './screens/services/OptionalStepsScreen'
 import { PersonalizationScreen } from './screens/services/PersonalizationScreen'
 import { PhoneLinkScreen } from './screens/services/PhoneLinkScreen'
@@ -142,6 +153,11 @@ export function OOBEExperience() {
 
   const currentScreen = useOOBEStore(
     (state) => state.currentScreen,
+  )
+
+  /* A console is set up with its controller. */
+  const isConsole = useSystemStore(
+    (state) => state.setupEdition.installationTarget === 'scarlett',
   )
 
   const sessionStatus = useOOBEStore(state => state.status)
@@ -284,9 +300,23 @@ export function OOBEExperience() {
           />
         )
 
+      case 'xbox-app':
+        return <XboxAppScreen />
+
+      case 'controller':
+        return <ControllerScreen />
+
+      case 'controller-update':
+        return <ControllerUpdateScreen />
+
+      case 'console-ready':
+        return <ConsoleReadyScreen />
+
       case 'updates':
       case 'feature-updates':
       case 'final-updates':
+        if (isConsole && screen === 'updates') return <ConsoleUpdateScreen />
+        if (isConsole && screen === 'feature-updates') return <ConsoleSettingsScreen />
         return <UpdateDiscoveryScreen key={screen} phase={screen} />
 
       case 'device-name':
@@ -357,8 +387,11 @@ export function OOBEExperience() {
   return (
     <main
       className="wcos-oobe-experience"
+      data-shell={isConsole ? 'scarlett' : undefined}
       data-stage={completed ? 'post-oobe-complete' : atCheckpoint ? 'post-oobe' : stage}
     >
+      {isConsole && stage === 'interactive' && !atCheckpoint && <PadHost />}
+
       {stage === 'cinematic' ? (
         <FirstExperienceCinematic
           onComplete={completeCinematic}

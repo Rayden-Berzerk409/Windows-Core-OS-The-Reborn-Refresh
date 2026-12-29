@@ -29,6 +29,10 @@
   background: radial-gradient(ellipse at 28% 20%, #0f5a59, transparent 62%), #04131a;
 }
 
+.wcos-post-oobe[data-shell="scarlett"] .wcos-post-oobe-art {
+  background: radial-gradient(ellipse at 28% 20%, #0f5a16, transparent 62%), #041207;
+}
+
 .wcos-post-oobe-art video {
   position: absolute;
   inset: 0;
@@ -81,6 +85,11 @@
   font-size: max(13px, 24 * var(--u));
   font-weight: 300;
   line-height: 1.2;
+}
+
+/* The light of the tunnel of Scarlett shines right below the phrases. */
+.wcos-post-oobe[data-shell="scarlett"][data-stage="focus"] .wcos-post-oobe-copy {
+  text-shadow: 0 0 calc(18 * var(--u)) #000c, 0 1px 3px #0009;
 }
 
 /* "JUST A MOMENT" */

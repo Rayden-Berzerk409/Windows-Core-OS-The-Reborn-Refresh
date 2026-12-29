@@ -23,6 +23,8 @@ export function DeviceNameScreen() {
   const errorId = useId()
 
   const back = useOOBEStore(state => state.back)
+  // A console arrives here from a restart.
+  const canGoBack = useOOBEStore(state => state.history.length > 0)
 
   const [name, setName] = useState('')
   const error = validateDeviceName(name)
@@ -52,12 +54,12 @@ export function DeviceNameScreen() {
       }
       actions={
         <OOBEActionBar
-          back={{
+          back={canGoBack ? {
             label: t('actions.back'),
             onClick: () => {
               back()
             },
-          }}
+          } : undefined}
           secondary={{ label: t('deviceName.skip'), onClick: skip }}
           primary={{
             label: t('actions.next'),

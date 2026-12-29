@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react'
 import { useSystemEnvironment } from '../../core/services/useSystemEnvironment'
 import { useSystemStore } from '../../core/state/system.store'
 
+import { PostInstallationExperience } from '../../features/boot/PostInstallationExperience'
+import { RestartTransition } from '../../features/lifecycle/RestartTransition'
 import { loadLocalBootFont } from '../../features/boot/components/boot-font.service'
 import { handoverCompletedOOBE } from '../../features/oobe/core/oobe-handover'
 import { MShellHost } from '../../features/mshell/MShellHost'
@@ -18,6 +20,7 @@ import type { OOBEScreenId } from '../../features/oobe/core/oobe.types'
 import {
   laboratoryScreens,
   openLaboratoryScreen,
+  screenAfterNaming,
   type LaboratoryRoute,
 } from './oobe-lab.session'
 
@@ -33,6 +36,7 @@ const screenNames: Record<OOBEScreenId, string> = {
   keyboard: 'Teclado',
   'additional-keyboard': 'Segundo teclado',
   network: 'Red',
+  'xbox-app': 'Aplicación Xbox',
   updates: 'Actualizaciones',
   'device-name': 'Nombre del dispositivo',
   'usage-type': 'Tipo de uso',
@@ -44,8 +48,10 @@ const screenNames: Record<OOBEScreenId, string> = {
   'local-password': 'Cuenta local: contraseña',
   'pin-intro': 'PIN: introducción',
   'pin-setup': 'PIN: configuración',
+  controller: 'Mando',
+  'controller-update': 'Actualización del mando',
   privacy: 'Privacidad',
-  'optional-steps': 'Pasos opcionales (Aruba)',
+  'optional-steps': 'Pasos opcionales (Aruba y Scarlett)',
   'restore-welcome': 'Restauración: bienvenida',
   'restore-device': 'Restauración: elegir equipo',
   'restore-confirm': 'Restauración: equipo nuevo',
@@ -56,6 +62,7 @@ const screenNames: Record<OOBEScreenId, string> = {
   'microsoft-365': 'Microsoft 365',
   'game-pass': 'Xbox Game Pass',
   'final-updates': 'Actualizaciones finales',
+  'console-ready': '¡Vamos!',
   checkpoint: 'Cinemática post-OOBE',
 }
 
@@ -68,6 +75,7 @@ export function OOBELaboratory() {
   const [collapsed, setCollapsed] = useState(false)
 
   const phase = useSystemStore(state => state.phase)
+  const bootSession = useSystemStore(state => state.bootSession)
   const preferences = useSystemStore(state => state.preferences)
   const { setPreference, setDisplayLanguage } = useSystemStore.getState()
   const screen = useOOBEStore(state => state.currentScreen)
@@ -87,28 +95,17 @@ export function OOBELaboratory() {
 
   useEffect(() => initializeOOBESessionLifecycle(), [])
 
-  // Restarts are skipped: the laboratory continues where they lead.
+  // After BypassNRO the OOBE begins again without Internet.
   useEffect(() => useSystemStore.subscribe((state, previous) => {
     if (previous.phase !== 'oobe' || state.phase !== 'restart') return
-
-    const named = state.oobeResume?.point === 'after-device-name'
-    const nextRoute =
-      named ? 'online' : 'offline'
-
-    queueMicrotask(() => {
-      openLaboratoryScreen(
-        named ? 'usage-type' : 'region',
-        nextRoute,
-        state.setupEdition.installationTarget ?? undefined,
-      )
-      setRoute(nextRoute)
-      setVisit(current => current + 1)
-    })
+    setRoute(state.oobeResume?.point === 'start' ? 'offline' : 'online')
   }), [])
 
   return (
     <>
       {phase === 'oobe' && <OOBEExperience key={visit} />}
+      {phase === 'restart' && <RestartTransition />}
+      {phase === 'boot' && bootSession && <PostInstallationExperience session={bootSession} />}
       {isShellPhase(phase) && <MShellHost key={visit} />}
 
       <aside className="wcos-lab" aria-label="Laboratorio del OOBE">
@@ -178,7 +175,7 @@ export function OOBELaboratory() {
                       ? screen
                       : next === 'offline'
                         ? 'local-account'
-                        : 'usage-type',
+                        : screenAfterNaming(shell),
                     next,
                   )
                 }}
@@ -193,13 +190,14 @@ export function OOBELaboratory() {
               <select
                 value={shell}
                 onChange={event => {
-                  const next = event.target.value === 'aruba' ? 'aruba' : 'windows-10x'
+                  const next = event.target.value as ShellId
                   setShell(next)
                   open(laboratoryScreens(route, next).includes(screen) ? screen : 'privacy', route, next)
                 }}
               >
                 <option value="windows-10x">Windows 10X</option>
                 <option value="aruba">Aruba</option>
+                <option value="scarlett">Scarlett</option>
               </select>
             </label>
 

@@ -49,6 +49,13 @@ export function initializeOOBESessionLifecycle():
               connectionStage: 'connected',
             })
           }
+        } else if (
+          state.phase === 'restart' &&
+          state.oobeResume !== null &&
+          state.oobeResume.point !== 'start'
+        ) {
+          // The device remembers its network and continues where it was.
+          useOOBEStore.getState().resetSession()
         } else {
           resetOOBETransientState()
         }

@@ -1,0 +1,335 @@
+{
+  "access": {
+    "starting": "Starting up",
+    "who": "Who's playing today?",
+    "signIn": "Hi, {{name}}",
+    "local": "Local account",
+    "add": "Add new",
+    "skip": "Skip sign in",
+    "addNote": "This demo only has the account you created during setup. Choose it to continue.",
+    "skipNote": "To protect your games and files, this console always asks you to sign in. Choose your profile to continue.",
+    "hello": "Welcome back, {{name}}!"
+  },
+  "hint": {
+    "select": "Select",
+    "resume": "Resume",
+    "back": "Back",
+    "options": "More options",
+    "search": "Search",
+    "guide": "Guide"
+  },
+  "buttons": {
+    "a": "A button",
+    "b": "B button",
+    "x": "X button",
+    "y": "Y button",
+    "lb": "Left bumper",
+    "rb": "Right bumper",
+    "lt": "Left trigger",
+    "rt": "Right trigger",
+    "view": "View button",
+    "menu": "Menu button",
+    "guide": "Xbox (or Home) button",
+    "up": "D-pad up",
+    "down": "D-pad down",
+    "left": "D-pad left",
+    "right": "D-pad right"
+  },
+  "pad": {
+    "generic": "Wireless controller",
+    "connected": "{{name}} connected",
+    "disconnected": "Controller disconnected"
+  },
+  "mapper": {
+    "open": "Map the buttons",
+    "press": "Press",
+    "skip": "My controller doesn't have it",
+    "cancel": "Cancel",
+    "note": "Use the mouse to skip a button. The mapping is saved only in this browser."
+  },
+  "keyboard": {
+    "title": "On-screen keyboard",
+    "shift": "Shift",
+    "space": "Space",
+    "erase": "Backspace",
+    "done": "Done",
+    "close": "Close"
+  },
+  "setup": {
+    "app": {
+      "title": "Set up with the Xbox app",
+      "body": "Finish setup from your phone while the console updates.",
+      "install": "Install the Xbox app on your phone.",
+      "open": "Open it and choose \"Set up a console.\"",
+      "type": "Enter the code shown in the picture.",
+      "code": "Console code",
+      "skip": "Skip",
+      "connect": "Simulate the connection",
+      "connected": "Connected!",
+      "connectedBody": "Your phone and console are linked. Let's continue here.",
+      "notice": "The code is fictional: don't enter it in the real app."
+    },
+    "update": {
+      "title": "Updating your console",
+      "body": "This way you'll have the latest features and improvements from the start.",
+      "download": "Step 1 of 3: Downloading, {{size}} MB left",
+      "prepare": "Step 2 of 3: Preparing ({{percent}}%)",
+      "apply": "Step 3 of 3: Applying ({{percent}}%)",
+      "restart": "The console will restart when the update finishes."
+    },
+    "settings": {
+      "title": "Checking for your settings",
+      "body": "We're seeing if anything is saved in the cloud for this account."
+    },
+    "controller": {
+      "title": "Welcome, {{name}}!",
+      "hold": "To use your controller, press and hold",
+      "press": "Great! Now press",
+      "ready": "Controller ready!",
+      "waiting": "Waiting for a controller. Connect it and press any button.",
+      "alternative": "Does the Xbox button open something in Windows? Press and hold View and Menu together. On a keyboard, hold the Home key.",
+      "skip": "Continue without a controller"
+    },
+    "firmware": {
+      "title": "Before we start, let's update your controller",
+      "body": "Keep it close to the console or plug it in with a USB cable.",
+      "notice": "This is a simulation: your real controller's firmware isn't changed.",
+      "skip": "Not now",
+      "continue": "Continue",
+      "running": "Updating your controller",
+      "runningBody": "Don't turn it off or unplug it until it's done.",
+      "applying": "Applying update"
+    },
+    "ready": {
+      "title": "Let's go!",
+      "body": "You're all done. Your console is ready to play.",
+      "action": "Take me home"
+    }
+  },
+  "views": {
+    "library": "My games & apps",
+    "store": "Store",
+    "gamepass": "Game Pass",
+    "settings": "Settings",
+    "achievements": "Achievements",
+    "edge": "Microsoft Edge",
+    "search": "Search"
+  },
+  "games": {
+    "circuit": {
+      "title": "Emerald Circuit",
+      "genre": "Racing",
+      "line": "Two laps, five rivals, and an endless sunset."
+    },
+    "orbit": {
+      "title": "Orbit",
+      "genre": "Arcade action",
+      "line": "Cross an asteroid belt that keeps getting faster."
+    },
+    "tide": {
+      "title": "Deep Tide",
+      "genre": "Undersea exploration",
+      "line": "One light, one submarine, and something breathing below."
+    },
+    "forest": {
+      "title": "The Last Lantern",
+      "genre": "Adventure",
+      "line": "Bring the light home before nightfall"
+    },
+    "blocks": {
+      "title": "Cubeland",
+      "genre": "Building",
+      "line": "Build your island cube by cube."
+    },
+    "signal": {
+      "title": "Last Signal",
+      "genre": "Thriller",
+      "line": "Someone answers from the abandoned tower"
+    },
+    "skate": {
+      "title": "Ramp 7",
+      "genre": "Sports",
+      "line": "The whole city is your park"
+    },
+    "best": "Best score: {{score}}"
+  },
+  "home": {
+    "browse": "Browse the store",
+    "new": "New this week",
+    "today": "Discover it today",
+    "local": "You're using a local account. With a Microsoft account you'd have Game Pass and cloud saves.",
+    "fun": "Entertainment",
+    "edge": "Browse with your controller",
+    "video": "Movies & TV",
+    "music": "Music",
+    "soon": "For display only",
+    "shells": "Switch shells without closing your games",
+    "community": "Community & events",
+    "playing": "Playing {{game}}",
+    "friends": "See who's playing",
+    "event": "Emerald Cup",
+    "eventBody": "Finish first to earn an achievement",
+    "customize": "Customize"
+  },
+  "menu": {
+    "play": "Play",
+    "resume": "Resume",
+    "open": "Open",
+    "quit": "Quit game",
+    "details": "See game details",
+    "library": "See in my games & apps"
+  },
+  "guide": {
+    "home": "Home",
+    "people": "People",
+    "achievements": "Achievements",
+    "power": "Profile & system",
+    "start": "Home",
+    "paused": "Paused: Quick Resume",
+    "volume": "Volume",
+    "offline": "Offline",
+    "fictional": "Fictional people in this demo.",
+    "all": "See all achievements",
+    "lock": "Sign out",
+    "restart": "Restart console",
+    "off": "Turn off console"
+  },
+  "library": {
+    "games": "Games",
+    "apps": "Apps",
+    "manage": "Manage",
+    "free": "{{free}} GB free of {{total}} GB"
+  },
+  "store": {
+    "demo": "Demo: every game is made up and nothing can be bought here.",
+    "featured": "Featured",
+    "all": "All games",
+    "playable": "Playable",
+    "concept": "Concept only",
+    "conceptBody": "This game only exists as a cover. To really play, open Emerald Circuit or Orbit."
+  },
+  "gamepass": {
+    "body": "Hundreds of games in one place, on console and in the cloud.",
+    "demo": "Demo with no real subscription.",
+    "popular": "Popular",
+    "soon": "Coming soon"
+  },
+  "search": {
+    "placeholder": "Games, apps, and more",
+    "results": "Results",
+    "suggested": "Suggestions",
+    "web": "Search for \"{{text}}\" in Edge"
+  },
+  "achievements": {
+    "unlocked": "Achievement unlocked",
+    "count": "{{count}} of {{total}} achievements",
+    "welcome": {
+      "title": "First session",
+      "body": "Reach the Scarlett home screen."
+    },
+    "controller": {
+      "title": "Controller in hand",
+      "body": "Use a real controller on the console."
+    },
+    "style": {
+      "title": "Your style",
+      "body": "Change the background or color."
+    },
+    "explorer": {
+      "title": "Explorer",
+      "body": "Visit five different sections."
+    },
+    "racer": {
+      "title": "Checkered flag",
+      "body": "Finish a race in Emerald Circuit."
+    },
+    "champion": {
+      "title": "Emerald champion",
+      "body": "Win the race."
+    },
+    "pilot": {
+      "title": "Orbital pilot",
+      "body": "Complete a flight in Orbit."
+    },
+    "ace": {
+      "title": "Ace of the belt",
+      "body": "Score 1,500 points in Orbit."
+    }
+  },
+  "accessories": {
+    "own": "Using your own button mapping",
+    "standard": "Recognized as an Xbox controller",
+    "unknown": "The browser doesn't recognize its layout. If a button doesn't match, map them.",
+    "reset": "Reset",
+    "rumble": "Test vibration",
+    "test": "Press the buttons to check that they light up.",
+    "none": "There's no controller. Connect one and press any button so the browser can see it.",
+    "keyboard": "With a keyboard: arrows to move, Enter to select, Esc to go back, Home for the guide, M for the menu, Y to search, and Page Up or Page Down for LB or RB."
+  },
+  "settings": {
+    "pages": {
+      "general": "General",
+      "personalization": "Personalization",
+      "accessories": "Accessories",
+      "network": "Network",
+      "video": "TV & display",
+      "power": "Power mode & startup",
+      "accessibility": "Accessibility",
+      "experiences": "Experiences",
+      "about": "Console info"
+    },
+    "console": "Console name",
+    "account": "Account",
+    "sounds": "Navigation sounds",
+    "chime": "Startup sound",
+    "chimeBody": "Plays when you turn on the console",
+    "color": "My color",
+    "backgrounds": {
+      "impulse": "Impulse (animated)",
+      "emerald": "Emerald",
+      "carbon": "Carbon",
+      "pulse": "Pulse"
+    },
+    "resolution": "Resolution & refresh rate",
+    "brightness": "Brightness",
+    "video": {
+      "hz50": "Allow 50 Hz",
+      "hz24": "Allow 24 Hz",
+      "hdr": "HDR10",
+      "vrr": "Variable refresh rate",
+      "lowLatency": "Auto low-latency mode",
+      "ycc": "Allow YCC 4:2:2"
+    },
+    "videoNote": "These options belong to the virtual console: they don't change your real screen.",
+    "dim": "Dim the screen",
+    "dimBody": "After 10 minutes of inactivity",
+    "autoOff": "Turn off when not in use",
+    "never": "Never",
+    "hours_one": "After {{count}} hour",
+    "hours_other": "After {{count}} hours",
+    "control": "Use the console without a controller",
+    "build": "Build",
+    "notice": "Concept project not affiliated with Microsoft. Xbox, its logos, and the startup animation belong to Microsoft; the games and their covers were made up for this demo."
+  },
+  "play": {
+    "start": "Start",
+    "continue": "Continue",
+    "pause": "Pause",
+    "paused": "Paused",
+    "restart": "Start over",
+    "again": "Play again",
+    "over": "Game over",
+    "won": "You did it!",
+    "score": "Score: {{score}}",
+    "steer": "Steer",
+    "gas": "Accelerate",
+    "brake": "Brake",
+    "fly": "Fly",
+    "fire": "Fire",
+    "shield": "Shield",
+    "keys": {
+      "circuit": "With a keyboard: arrows to accelerate, brake, and steer; M to pause.",
+      "orbit": "With a keyboard: arrows to fly, Space to fire, X for the shield; M to pause."
+    }
+  }
+}

@@ -11,9 +11,8 @@ interface FirstExperienceCinematicProps {
 export function FirstExperienceCinematic({
   onComplete,
 }: FirstExperienceCinematicProps) {
-  const { firstExperience, enlarged } = getOOBECinematics(
-    useSystemStore(state => state.setupEdition.installationTarget),
-  )
+  const shell = useSystemStore(state => state.setupEdition.installationTarget)
+  const { firstExperience, enlarged } = getOOBECinematics(shell)
   const videoRef = useRef<HTMLVideoElement>(null)
   const completedRef = useRef(false)
   const [requiresInteraction, setRequiresInteraction] = useState(false)
@@ -62,6 +61,7 @@ export function FirstExperienceCinematic({
         ref={videoRef}
         className="wcos-first-experience-video"
         data-enlarged={enlarged}
+        data-shell={shell}
         src={firstExperience}
         preload="auto"
         playsInline

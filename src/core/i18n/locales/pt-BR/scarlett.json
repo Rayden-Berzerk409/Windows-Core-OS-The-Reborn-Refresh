@@ -1,0 +1,336 @@
+{
+  "access": {
+    "starting": "Iniciando",
+    "who": "Quem vai jogar hoje?",
+    "signIn": "Olá, {{name}}",
+    "local": "Conta local",
+    "add": "Adicionar novo",
+    "skip": "Pular entrada",
+    "addNote": "Nesta demonstração só existe a conta que você criou durante a configuração. Escolha-a para continuar.",
+    "skipNote": "Para proteger seus jogos e arquivos, este console sempre pede para entrar. Escolha seu perfil para continuar.",
+    "hello": "Bem-vindo de volta, {{name}}!"
+  },
+  "hint": {
+    "select": "Selecionar",
+    "resume": "Continuar",
+    "back": "Voltar",
+    "options": "Mais opções",
+    "search": "Pesquisar",
+    "guide": "Guia"
+  },
+  "buttons": {
+    "a": "Botão A",
+    "b": "Botão B",
+    "x": "Botão X",
+    "y": "Botão Y",
+    "lb": "Botão superior esquerdo",
+    "rb": "Botão superior direito",
+    "lt": "Gatilho esquerdo",
+    "rt": "Gatilho direito",
+    "view": "Botão Exibir",
+    "menu": "Botão Menu",
+    "guide": "Botão Xbox (ou Início)",
+    "up": "Direcional para cima",
+    "down": "Direcional para baixo",
+    "left": "Direcional para a esquerda",
+    "right": "Direcional para a direita"
+  },
+  "pad": {
+    "generic": "Controle sem fio",
+    "connected": "{{name}} conectado",
+    "disconnected": "Controle desconectado"
+  },
+  "mapper": {
+    "open": "Mapear os botões",
+    "press": "Pressione",
+    "skip": "Meu controle não tem",
+    "cancel": "Cancelar",
+    "note": "Use o mouse para pular um botão. O mapeamento é salvo somente neste navegador."
+  },
+  "keyboard": {
+    "title": "Teclado na tela",
+    "shift": "Maiúsculas",
+    "space": "Espaço",
+    "erase": "Apagar",
+    "done": "Concluído",
+    "close": "Fechar"
+  },
+  "setup": {
+    "app": {
+      "title": "Configure com o aplicativo Xbox",
+      "body": "Termine a configuração pelo telefone enquanto o console é atualizado.",
+      "install": "Instale o aplicativo Xbox no telefone.",
+      "open": "Abra-o e escolha \"Configurar um console\".",
+      "type": "Digite o código mostrado na imagem.",
+      "code": "Código do console",
+      "skip": "Pular",
+      "connect": "Simular a conexão",
+      "connected": "Conectado!",
+      "connectedBody": "Seu telefone e o console estão vinculados. Vamos continuar aqui.",
+      "notice": "O código é fictício: não o digite no aplicativo real."
+    },
+    "update": {
+      "title": "Atualizando o console",
+      "body": "Assim você terá os recursos e melhorias mais recentes desde o início.",
+      "download": "Etapa 1 de 3: baixando, faltam {{size}} MB",
+      "prepare": "Etapa 2 de 3: preparando ({{percent}}%)",
+      "apply": "Etapa 3 de 3: aplicando ({{percent}}%)",
+      "restart": "O console será reiniciado quando a atualização terminar."
+    },
+    "settings": {
+      "title": "Procurando suas configurações",
+      "body": "Estamos vendo se há algo salvo na nuvem para esta conta."
+    },
+    "controller": {
+      "title": "Boas-vindas, {{name}}!",
+      "hold": "Para usar seu controle, mantenha pressionado",
+      "press": "Ótimo! Agora pressione",
+      "ready": "Controle pronto!",
+      "waiting": "Aguardando um controle. Conecte-o e pressione qualquer botão.",
+      "alternative": "O botão Xbox abre algo no Windows? Mantenha Exibir e Menu pressionados juntos. No teclado, mantenha a tecla Home pressionada.",
+      "skip": "Continuar sem controle"
+    },
+    "firmware": {
+      "title": "Antes de começar, vamos atualizar o controle",
+      "body": "Mantenha-o perto do console ou conecte-o com um cabo USB.",
+      "notice": "É uma simulação: o firmware do seu controle real não é alterado.",
+      "skip": "Agora não",
+      "continue": "Continuar",
+      "running": "Atualizando o controle",
+      "runningBody": "Não o desligue nem desconecte até terminar.",
+      "applying": "Aplicando a atualização"
+    },
+    "ready": {
+      "title": "Vamos lá!",
+      "body": "Tudo pronto. Seu console está pronto para jogar.",
+      "action": "Ir para o início"
+    }
+  },
+  "views": {
+    "library": "Meus jogos e aplicativos",
+    "store": "Loja",
+    "gamepass": "Game Pass",
+    "settings": "Configurações",
+    "achievements": "Conquistas",
+    "edge": "Microsoft Edge",
+    "search": "Pesquisar"
+  },
+  "games": {
+    "circuit": {
+      "title": "Circuito Esmeralda",
+      "genre": "Corrida",
+      "line": "Duas voltas, cinco rivais e um pôr do sol sem fim."
+    },
+    "orbit": {
+      "title": "Órbita",
+      "genre": "Ação arcade",
+      "line": "Cruze um cinturão de asteroides cada vez mais rápido."
+    },
+    "tide": {
+      "title": "Maré Profunda",
+      "genre": "Exploração submarina",
+      "line": "Uma luz, um submarino e algo respirando lá embaixo."
+    },
+    "forest": {
+      "title": "O Último Lampião",
+      "genre": "Aventura",
+      "line": "Leve a luz para casa antes da noite"
+    },
+    "blocks": {
+      "title": "Cubolândia",
+      "genre": "Construção",
+      "line": "Construa sua ilha cubo a cubo."
+    },
+    "signal": {
+      "title": "Último Sinal",
+      "genre": "Suspense",
+      "line": "Alguém responde da torre abandonada"
+    },
+    "skate": {
+      "title": "Rampa 7",
+      "genre": "Esportes",
+      "line": "A cidade inteira é a sua pista"
+    },
+    "best": "Melhor pontuação: {{score}}"
+  },
+  "home": {
+    "browse": "Explorar a loja",
+    "new": "Novidade da semana",
+    "today": "Descubra hoje",
+    "local": "Você usa uma conta local. Com uma conta Microsoft teria o Game Pass e jogos salvos na nuvem.",
+    "fun": "Entretenimento",
+    "edge": "Navegue com o controle",
+    "video": "Filmes e TV",
+    "music": "Música",
+    "soon": "Somente para exibição",
+    "shells": "Mude de shell sem fechar seus jogos",
+    "community": "Comunidade e eventos",
+    "playing": "Jogando {{game}}",
+    "friends": "Veja quem está jogando",
+    "event": "Copa Esmeralda",
+    "eventBody": "Termine em primeiro para ganhar uma conquista",
+    "customize": "Personalizar"
+  },
+  "menu": {
+    "play": "Jogar",
+    "resume": "Retomar",
+    "open": "Abrir",
+    "quit": "Sair do jogo",
+    "details": "Ver detalhes do jogo",
+    "library": "Ver em meus jogos e aplicativos"
+  },
+  "guide": {
+    "home": "Início",
+    "people": "Pessoas",
+    "achievements": "Conquistas",
+    "power": "Perfil e sistema",
+    "start": "Início",
+    "paused": "Em pausa: Retomada Rápida",
+    "volume": "Volume",
+    "offline": "Offline",
+    "fictional": "Pessoas fictícias desta demonstração.",
+    "all": "Ver todas as conquistas",
+    "lock": "Sair",
+    "restart": "Reiniciar o console",
+    "off": "Desligar o console"
+  },
+  "library": {
+    "games": "Jogos",
+    "apps": "Aplicativos",
+    "manage": "Gerenciar",
+    "free": "{{free}} GB livres de {{total}} GB"
+  },
+  "store": {
+    "demo": "Demonstração: todos os jogos são inventados e nada pode ser comprado aqui.",
+    "featured": "Destaque",
+    "all": "Todos os jogos",
+    "playable": "Dá para jogar",
+    "concept": "Apenas um conceito",
+    "conceptBody": "Este jogo existe apenas como capa. Para jogar de verdade, abra Circuito Esmeralda ou Órbita."
+  },
+  "gamepass": {
+    "body": "Centenas de jogos em um só lugar, no console e na nuvem.",
+    "demo": "Demonstração sem assinatura real.",
+    "popular": "Populares",
+    "soon": "Em breve"
+  },
+  "search": {
+    "placeholder": "Jogos, aplicativos e mais",
+    "results": "Resultados",
+    "suggested": "Sugestões",
+    "web": "Pesquisar \"{{text}}\" no Edge"
+  },
+  "achievements": {
+    "unlocked": "Conquista desbloqueada",
+    "count": "{{count}} de {{total}} conquistas",
+    "welcome": {
+      "title": "Primeira partida",
+      "body": "Chegue à tela inicial do Scarlett."
+    },
+    "controller": {
+      "title": "Controle na mão",
+      "body": "Use um controle real no console."
+    },
+    "style": {
+      "title": "Do seu jeito",
+      "body": "Mude o fundo ou a cor."
+    },
+    "explorer": {
+      "title": "Explorador",
+      "body": "Visite cinco seções diferentes."
+    },
+    "racer": {
+      "title": "Bandeira quadriculada",
+      "body": "Termine uma corrida em Circuito Esmeralda."
+    },
+    "champion": {
+      "title": "Campeão esmeralda",
+      "body": "Vença a corrida."
+    },
+    "pilot": {
+      "title": "Piloto orbital",
+      "body": "Complete um voo em Órbita."
+    },
+    "ace": {
+      "title": "Ás do cinturão",
+      "body": "Faça 1.500 pontos em Órbita."
+    }
+  },
+  "accessories": {
+    "own": "Com seu próprio mapeamento de botões",
+    "standard": "Reconhecido como um controle do Xbox",
+    "unknown": "O navegador não reconhece o layout. Se um botão não corresponder, mapeie-os.",
+    "reset": "Redefinir",
+    "rumble": "Testar a vibração",
+    "test": "Pressione os botões para ver se acendem.",
+    "none": "Não há nenhum controle. Conecte um e pressione qualquer botão para o navegador detectá-lo.",
+    "keyboard": "Com teclado: setas para mover, Enter para selecionar, Esc para voltar, Home para o guia, M para o menu, Y para pesquisar e Page Up ou Page Down para LB ou RB."
+  },
+  "settings": {
+    "pages": {
+      "general": "Geral",
+      "personalization": "Personalização",
+      "accessories": "Acessórios",
+      "network": "Rede",
+      "video": "TV e tela",
+      "power": "Modo de energia e inicialização",
+      "accessibility": "Acessibilidade",
+      "experiences": "Experiências",
+      "about": "Informações do console"
+    },
+    "console": "Nome do console",
+    "account": "Conta",
+    "sounds": "Sons de navegação",
+    "chime": "Som de inicialização",
+    "chimeBody": "Toca ao ligar o console",
+    "color": "Minha cor",
+    "backgrounds": {
+      "impulse": "Impulso (animado)",
+      "emerald": "Esmeralda",
+      "carbon": "Carbono",
+      "pulse": "Pulso"
+    },
+    "resolution": "Resolução e taxa de atualização",
+    "brightness": "Brilho",
+    "video": {
+      "hz50": "Permitir 50 Hz",
+      "hz24": "Permitir 24 Hz",
+      "hdr": "HDR10",
+      "vrr": "Taxa de atualização variável",
+      "lowLatency": "Modo automático de baixa latência",
+      "ycc": "Permitir YCC 4:2:2"
+    },
+    "videoNote": "São opções do console virtual: não mudam sua tela real.",
+    "dim": "Escurecer a tela",
+    "dimBody": "Após 10 minutos sem atividade",
+    "autoOff": "Desligar se não for usado",
+    "never": "Nunca",
+    "hours_one": "Após {{count}} hora",
+    "hours_other": "Após {{count}} horas",
+    "hours_many": "Após {{count}} horas",
+    "control": "Usar o console sem controle",
+    "build": "Compilação",
+    "notice": "Projeto conceitual sem vínculo com a Microsoft. Xbox, seus logotipos e a animação de inicialização pertencem à Microsoft; os jogos e as capas foram inventados para esta demonstração."
+  },
+  "play": {
+    "start": "Começar",
+    "continue": "Continuar",
+    "pause": "Pausa",
+    "paused": "Em pausa",
+    "restart": "Recomeçar",
+    "again": "Jogar novamente",
+    "over": "Fim de jogo",
+    "won": "Você conseguiu!",
+    "score": "Pontuação: {{score}}",
+    "steer": "Virar",
+    "gas": "Acelerar",
+    "brake": "Frear",
+    "fly": "Voar",
+    "fire": "Atirar",
+    "shield": "Escudo",
+    "keys": {
+      "circuit": "Com teclado: setas para acelerar, frear e virar; M para pausar.",
+      "orbit": "Com teclado: setas para voar, barra de espaço para atirar, X para o escudo; M para pausar."
+    }
+  }
+}

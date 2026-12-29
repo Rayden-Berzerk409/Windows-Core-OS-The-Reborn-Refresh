@@ -1,10 +1,12 @@
-import type { OOBEScreenId, OptionalStepId } from './oobe.types'
+import type { ShellId } from '../../../core/types/system.types'
+import { optionalStepsOf, type OOBEScreenId, type OptionalStepId } from './oobe.types'
 
 /* ========================================
    WCOS OOBE Navigation Controller
    ======================================== */
 
 export interface OOBENavigationContext {
+  readonly shell: ShellId | null
   /* Chosen with "I don't have internet" on the network screen. */
   readonly offline: boolean
   /* Organizations skip the personal services. */
@@ -22,21 +24,68 @@ const optionalScreens: Partial<Record<OOBEScreenId, OptionalStepId>> = {
   'phone-link': 'phone-link',
   'edge-data': 'edge-data',
   'game-pass': 'game-pass',
+  onedrive: 'onedrive',
+  'microsoft-365': 'microsoft-365',
+  'additional-keyboard': 'additional-keyboard',
 }
 
 export function resolveNextOOBEScreen(
   currentScreen: OOBEScreenId,
   context: OOBENavigationContext,
 ): OOBEScreenId | null {
-  let next = resolveStep(currentScreen, context)
+  const resolve = context.shell === 'scarlett' ? resolveConsoleStep : resolveStep
+  const offered = context.shell && optionalStepsOf[context.shell]
+  let next = resolve(currentScreen, context)
 
   while (next && context.optionalSteps) {
     const step = optionalScreens[next]
-    if (!step || context.optionalSteps.includes(step)) break
-    next = resolveStep(next, context)
+    if (!step || !offered?.includes(step) || context.optionalSteps.includes(step)) break
+    next = resolve(next, context)
   }
 
   return next
+}
+
+/* The first setup of Xbox Series X|S, with the account of this OOBE. */
+function resolveConsoleStep(
+  currentScreen: OOBEScreenId,
+  context: OOBENavigationContext,
+): OOBEScreenId | null {
+  const { offline } = context
+
+  switch (currentScreen) {
+    case 'keyboard':
+      return 'network'
+    case 'network':
+      return offline ? 'local-account' : 'xbox-app'
+    case 'xbox-app':
+      return 'updates'
+    case 'device-name':
+      return 'account-benefits'
+    case 'pin-setup':
+      return 'feature-updates'
+    case 'feature-updates':
+    case 'local-password':
+      return 'controller'
+    case 'controller':
+      return 'controller-update'
+    case 'controller-update':
+      return 'privacy'
+    case 'privacy':
+      return offline ? 'console-ready' : 'game-pass'
+    case 'game-pass':
+      return 'optional-steps'
+    case 'microsoft-365':
+      return 'additional-keyboard'
+    case 'additional-keyboard':
+      return 'final-updates'
+    case 'final-updates':
+      return 'console-ready'
+    case 'console-ready':
+      return 'checkpoint'
+    default:
+      return resolveStep(currentScreen, context)
+  }
 }
 
 function resolveStep(
@@ -106,7 +155,7 @@ function resolveStep(
       return 'final-updates'
     case 'final-updates':
       return 'checkpoint'
-    case 'checkpoint':
+    default:
       return null
   }
 }

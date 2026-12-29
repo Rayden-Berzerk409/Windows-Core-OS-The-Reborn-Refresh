@@ -1,0 +1,53 @@
+/* Controllers: focus, buttons, drawing, keyboard and notices. */
+:root { --x-font: Bahnschrift, 'DIN Alternate', 'Barlow', 'Segoe UI', sans-serif; --x-green: #107c10; }
+html[data-input="pad"], html[data-input="pad"] * { cursor: none !important; }
+html[data-input="pad"] .wcos-oobe-layout :is(button, a):focus { outline: 3px solid #107c10 !important; outline-offset: 3px; }
+html[data-input="pad"] .wcos-oobe-layout label:focus-within, html[data-input="pad"] .wcos-oobe-layout input:not([type="radio"], [type="checkbox"]):focus { outline: 3px solid #107c10 !important; outline-offset: 2px; }
+
+.pad-glyph { min-width: 1.75em; height: 1.75em; padding: 0 .3em; display: inline-grid; place-items: center; vertical-align: middle; border: 1.500px solid currentColor; border-radius: 1em; font: 600 .8em / 1 var(--x-font); }
+.pad-glyph svg { width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.pad-glyph:is([data-button="lb"], [data-button="rb"], [data-button="lt"], [data-button="rt"]) { border-radius: .45em; }
+.pad-glyph .pad-arrow { stroke-width: 3; }
+.pad-glyph[data-button="a"] { color: #6cc24a; } .pad-glyph[data-button="b"] { color: #f0525f; }
+.pad-glyph[data-button="x"] { color: #4aa3ff; } .pad-glyph[data-button="y"] { color: #f7b500; }
+
+.pad-art { width: 100%; display: block; overflow: visible; }
+.pad-art * { fill: none; stroke: currentColor; stroke-width: 2.500; stroke-linejoin: round; stroke-linecap: round; transition: fill .12s, stroke .12s; }
+.pad-art text { stroke: none; fill: currentColor; font: 600 14px var(--x-font); text-anchor: middle; }
+.pad-art :is(g, rect, .pad-plate, path:not(.pad-body)) { opacity: .5; }
+.pad-art [data-state] { opacity: 1 !important; }
+.pad-art [data-state] > *, .pad-art path[data-state] { stroke: #16a516; }
+.pad-art [data-state="wanted"] { animation: pad-ask 1.200s ease-in-out infinite alternate; }
+.pad-art [data-state="held"] > circle:first-child, .pad-art path[data-state="held"] { fill: #16a516; }
+.pad-art [data-state="held"] > :is(path, text) { stroke: #fff; } .pad-art [data-state="held"] > text { stroke: none; fill: #fff; }
+@keyframes pad-ask { from { opacity: .45; } to { opacity: 1; filter: drop-shadow(0 0 7px #16c516); } }
+
+.pad-mapper { width: min(100%, 460px); display: grid; gap: 14px; justify-items: center; text-align: center; }
+.pad-mapper p { margin: 0; font-size: 18px; } .pad-mapper progress { width: 100%; height: 4px; accent-color: var(--x-green); }
+.pad-mapper > div { display: flex; gap: 10px; }
+.pad-mapper button { min-height: 36px; padding: 0 18px; border: 1px solid currentColor; border-radius: 4px; background: none; color: inherit; font: inherit; }
+.pad-mapper small { opacity: .75; }
+
+.pad-toast { position: fixed; z-index: 10000; left: 50%; top: max(24px, 3.500vh); padding: 12px 24px 12px 14px; display: flex; align-items: center; gap: 14px; translate: -50%; border-radius: 40px; background: #1a1a1af2; color: #fff; font: 600 15px var(--x-font); box-shadow: 0 10px 34px #0007; animation: pad-toast 4.200s cubic-bezier(.1, .8, .2, 1) both; pointer-events: none; }
+.pad-toast svg { padding: 5px; box-sizing: content-box; border-radius: 50%; background: var(--x-green); }
+@keyframes pad-toast { 0% { opacity: 0; transform: translateY(-30px) scale(.9); } 9%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-14px); } }
+
+.pad-keyboard { --k: max(38px, min(4.2vw, 6.800vh)); position: fixed; z-index: 9999; left: 50%; bottom: 3vh; padding: 20px 24px 14px; translate: -50%; display: grid; gap: 14px; border-radius: 12px; background: #202020f7; color: #fff; font-family: var(--x-font); box-shadow: 0 18px 70px #000b; animation: pad-keyboard .25s cubic-bezier(.1, .8, .2, 1); }
+@keyframes pad-keyboard { from { opacity: 0; transform: translateY(50px); } }
+.pad-keyboard output { min-height: 46px; padding: 0 16px; display: flex; align-items: center; overflow: hidden; border-bottom: 2px solid #16a516; border-radius: 4px; background: #111; font-size: 20px; white-space: pre; }
+.pad-keyboard output span { opacity: .5; } .pad-keyboard output i { width: 2px; height: 24px; margin-left: 3px; background: #fff; animation: pad-caret 1s steps(2) infinite; }
+@keyframes pad-caret { to { opacity: 0; } }
+.pad-keyboard > div, .pad-keyboard > div > div { display: grid; gap: 6px; } .pad-keyboard > div > div { grid-template-columns: repeat(10, var(--k)); }
+.pad-keyboard[data-numeric="true"] > div > div { grid-template-columns: repeat(3, calc(var(--k) * 1.600)); justify-content: center; }
+.pad-keyboard button { height: var(--k); display: grid; place-items: center; border: 0; border-radius: 4px; background: #383838; color: inherit; font: 500 19px var(--x-font); }
+.pad-keyboard button:hover { background: #4a4a4a; } .pad-keyboard button[aria-pressed="true"] { background: var(--x-green); }
+.pad-keyboard button:focus { outline: 3px solid #fff; background: #5a5a5a; } .pad-keyboard button:active { background: var(--x-green); }
+.pad-keyboard:not([data-numeric="true"]) > div > div:last-child { grid-template-columns: 1.500fr 1.500fr 4fr 1.500fr 1.500fr; }
+.pad-keyboard footer { display: flex; justify-content: center; gap: 24px; font-size: 14px; } .pad-keyboard footer > * { height: auto; display: flex; align-items: center; gap: 8px; background: none; font-size: 14px; }
+.pad-hint { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .pad-keyboard, .pad-toast, .pad-art [data-state="wanted"] { animation-duration: .01s; animation-iteration-count: 1; } .pad-toast { animation: none; } }
+/* Official logo of Xbox: white, or green over the light surfaces of the OOBE. */
+.xbox-logo { display: block; fill: currentColor; stroke: none; }
+.pad-glyph[data-button="guide"] { min-width: 0; height: auto; padding: 0; border: 0; } .pad-glyph .xbox-logo { width: 1.95em; height: 1.95em; fill: currentColor; stroke: none; }
+.wcos-oobe-experience .xbox-logo { color: var(--x-green); }
+.pad-art .xbox-logo path { fill: currentColor; stroke: none; } .pad-art [data-state] .xbox-logo { color: #16a516; } .pad-art [data-state="held"] .xbox-logo { color: #fff; }
