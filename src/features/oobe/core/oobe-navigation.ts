@@ -33,7 +33,8 @@ export function resolveNextOOBEScreen(
   currentScreen: OOBEScreenId,
   context: OOBENavigationContext,
 ): OOBEScreenId | null {
-  const resolve = context.shell === 'scarlett' ? resolveConsoleStep : resolveStep
+  const resolve = context.shell === 'scarlett' ? resolveConsoleStep
+    : context.shell === 'kiosk' ? resolveDeviceStep : resolveStep
   const offered = context.shell && optionalStepsOf[context.shell]
   let next = resolve(currentScreen, context)
 
@@ -83,6 +84,36 @@ function resolveConsoleStep(
       return 'console-ready'
     case 'console-ready':
       return 'checkpoint'
+    default:
+      return resolveStep(currentScreen, context)
+  }
+}
+
+/* The first start of Windows 10 IoT Core: how the device is watched, who may
+   administer it and what it is for. */
+function resolveDeviceStep(
+  currentScreen: OOBEScreenId,
+  context: OOBENavigationContext,
+): OOBEScreenId | null {
+  switch (currentScreen) {
+    case 'keyboard':
+      return 'network'
+    case 'pin-setup':
+    case 'local-password':
+      return 'diagnostics'
+    case 'diagnostics':
+      return 'privacy'
+    case 'privacy':
+      return 'portal-access'
+    case 'portal-access':
+      return 'device-role'
+    case 'device-role':
+      if (context.offline) return 'checkpoint'
+      return context.work ? 'final-updates' : 'optional-steps'
+    case 'game-pass':
+      return 'additional-keyboard'
+    case 'additional-keyboard':
+      return 'final-updates'
     default:
       return resolveStep(currentScreen, context)
   }

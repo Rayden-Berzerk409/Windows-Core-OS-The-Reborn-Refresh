@@ -18,8 +18,11 @@ export function PrivacyScreen() {
   const [learnMore, setLearnMore] = useState(false)
 
   // Find my device needs an online account.
+  // A dedicated device chooses its diagnostic data apart, and nobody types on it.
+  const dedicated = useSystemStore(state => state.setupEdition.installationTarget === 'kiosk')
   const visible = privacySettingIds.filter(
-    id => !(local && id === 'find-device'),
+    id => !(local && id === 'find-device') &&
+      (!dedicated || id === 'location' || id === 'find-device'),
   )
 
   return (

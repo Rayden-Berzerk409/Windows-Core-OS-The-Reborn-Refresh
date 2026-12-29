@@ -33,6 +33,10 @@
   background: radial-gradient(ellipse at 28% 20%, #0f5a16, transparent 62%), #041207;
 }
 
+.wcos-post-oobe[data-shell="kiosk"] .wcos-post-oobe-art {
+  background: radial-gradient(ellipse at 28% 20%, #0b4a8c, transparent 62%), #030d1f;
+}
+
 .wcos-post-oobe-art video {
   position: absolute;
   inset: 0;
@@ -90,6 +94,33 @@
 /* The light of the tunnel of Scarlett shines right below the phrases. */
 .wcos-post-oobe[data-shell="scarlett"][data-stage="focus"] .wcos-post-oobe-copy {
   text-shadow: 0 0 calc(18 * var(--u)) #000c, 0 1px 3px #0009;
+}
+
+/* The lattice of Kiosk gets lighter while it is revealed: its own shadow
+   first, navy letters over a local light at the end. */
+.wcos-post-oobe[data-shell="kiosk"]:not([data-stage="intro"]) .wcos-post-oobe-copy {
+  text-shadow: 0 0 calc(20 * var(--u)) #03183ce6, 0 0 calc(50 * var(--u)) #03183ccc, 0 1px 4px #03183c99;
+}
+
+.wcos-post-oobe[data-shell="kiosk"] .wcos-post-oobe-copy[data-cue="enjoy"] {
+  color: #062456;
+  text-shadow: 0 0 calc(12 * var(--u)) #fff;
+}
+
+.wcos-post-oobe[data-shell="kiosk"] .wcos-post-oobe-copy[data-cue="enjoy"] .wcos-post-oobe-cue p {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.wcos-post-oobe[data-shell="kiosk"] .wcos-post-oobe-copy[data-cue="enjoy"] .wcos-post-oobe-cue p::before {
+  content: '';
+  position: absolute;
+  inset: calc(-26 * var(--u)) calc(-60 * var(--u));
+  z-index: -1;
+  border-radius: calc(60 * var(--u));
+  background: #e8f6ffeb;
+  filter: blur(calc(30 * var(--u)));
 }
 
 /* "JUST A MOMENT" */

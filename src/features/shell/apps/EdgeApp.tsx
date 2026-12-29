@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { Fragment, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   Add16Regular, ArrowClockwise20Regular, ArrowLeft20Regular, ArrowRight20Regular,
@@ -51,10 +51,19 @@ export function EdgeApp({ window: win }: { window: ShellWindow }) {
     frame={(tabs, page) => <><TitleBar window={win}>{tabs}</TitleBar>{page}</>} />
 }
 
+/* A page that the virtual device serves by itself. */
+export interface LocalSite {
+  /* The canonical address, or null if the site is another one. */
+  readonly match: (value: string) => string | null
+  readonly title: string
+  readonly page: ReactNode
+}
+
 /* The browser without its window: each shell gives it a frame. */
-export function EdgeBrowser({ address: first, wallpaper = shellAssets.wallpaper, onClose, onNetwork, frame }: {
+export function EdgeBrowser({ address: first, wallpaper = shellAssets.wallpaper, site, onClose, onNetwork, frame }: {
   address?: string | null
   wallpaper?: string
+  site?: LocalSite
   onClose: () => void
   onNetwork: () => void
   frame: (tabs: ReactNode, page: ReactNode) => ReactNode
@@ -62,7 +71,8 @@ export function EdgeBrowser({ address: first, wallpaper = shellAssets.wallpaper,
   const { t } = useTranslation('desktop')
   const language = useSystemStore(state => state.preferences.displayLanguage.slice(0, 2))
   const { connection } = useShellNetwork()
-  const [list, setList] = useState<readonly Tab[]>(() => [createTab(first ? resolve(first) : NEW_TAB)])
+  const locate = (value: string) => site?.match(value) ?? resolve(value)
+  const [list, setList] = useState<readonly Tab[]>(() => [createTab(first ? locate(first) : NEW_TAB)])
   const [current, setCurrent] = useState(() => list[0].id)
   const [draft, setDraft] = useState<string | null>(null)
   const [saved, setSaved] = useState<readonly string[]>([])
@@ -72,7 +82,7 @@ export function EdgeBrowser({ address: first, wallpaper = shellAssets.wallpaper,
   const query = queryOf(address)
   const wikipedia = `https://${language}.wikipedia.org/`
   const title = (value: string) => value === NEW_TAB ? t('edge.newTab')
-    : value === WALLPAPER ? t('files.wallpaper') : queryOf(value) ?? hostOf(value)
+    : value === WALLPAPER ? t('files.wallpaper') : site?.match(value) ? site.title : queryOf(value) ?? hostOf(value)
 
   const links = [
     { name: 'Wikipedia', letter: 'W', run: () => visit(wikipedia) },
@@ -87,7 +97,7 @@ export function EdgeBrowser({ address: first, wallpaper = shellAssets.wallpaper,
   }
 
   function visit(value: string) {
-    const next = resolve(value)
+    const next = locate(value)
     change(item => ({
       ...item,
       history: [...item.history.slice(0, item.position + 1), next],
@@ -116,6 +126,7 @@ export function EdgeBrowser({ address: first, wallpaper = shellAssets.wallpaper,
 
   function page() {
     if (address === WALLPAPER) return <div className="x10-edge-image"><img src={shellAssets.wallpaper} alt={t('files.wallpaper')} /></div>
+    if (site?.match(address)) return <Fragment key={`${tab.id}-${tab.visit}`}>{site.page}</Fragment>
     if (!connection) return <div className="x10-edge-message">
       <h2>{t('edge.offline')}</h2><p>{t('edge.offlineBody')}</p>
       <button type="button" onClick={onNetwork}>{t('edge.offlineAction')}</button></div>

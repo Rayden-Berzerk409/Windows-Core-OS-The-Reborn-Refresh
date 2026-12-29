@@ -10,6 +10,8 @@ import { ArubaExperience } from '../aruba/ArubaExperience'
 import { useArubaStore } from '../aruba/core/aruba.store'
 import { useScarlettStore } from '../scarlett/core/scarlett.store'
 import { ScarlettExperience } from '../scarlett/ScarlettExperience'
+import { useKioskStore } from '../kiosk/core/kiosk.store'
+import { KioskExperience } from '../kiosk/KioskExperience'
 import { useDesktopStore } from '../shell/core/desktop.store'
 import { ShellExperience } from '../shell/ShellExperience'
 import { useMShellUI } from './mshell.ui'
@@ -37,14 +39,19 @@ export function MShellHost() {
   const x10 = shell === 'windows-10x'
   const aruba = shell === 'aruba'
   const scarlett = shell === 'scarlett'
+  const kiosk = shell === 'kiosk'
   const x10Theme = useDesktopStore(state => state.theme)
   const x10Covered = useDesktopStore(state => !!state.leaving || state.asleep || !!state.confirming)
   const arubaTheme = useArubaStore(state => state.theme)
   const arubaCovered = useArubaStore(state => state.ending !== null)
   const arubaInUse = useArubaStore(state => state.active || state.guest !== null)
   const scarlettInUse = useScarlettStore(state => state.active)
-  const theme = scarlett ? 'dark' : aruba ? arubaTheme : x10Theme
-  const covered = aruba ? arubaCovered : x10Covered
+  const kioskTheme = useKioskStore(state => state.theme)
+  const kioskInUse = useKioskStore(state => state.active)
+  // Whoever uses an assigned app cannot leave it for another shell.
+  const confined = useKioskStore(state => state.confined)
+  const theme = kiosk ? kioskTheme : scarlett ? 'dark' : aruba ? arubaTheme : x10Theme
+  const covered = kiosk ? confined && phase === 'desktop' : aruba ? arubaCovered : x10Covered
   const { view: requested, target } = useMShellUI()
   const { reducedMotion } = useSystemEnvironment()
   const opener = useRef<HTMLElement | null>(null)
@@ -126,7 +133,10 @@ export function MShellHost() {
       {(scarlett || scarlettInUse) && <div className="mshell-retained" hidden={!scarlett || switching} inert={blocked || !scarlett || switching}>
         <ScarlettExperience suspended={!scarlett || switching} />
       </div>}
-      {shell && !x10 && !aruba && !scarlett && !switching && <div inert={blocked}><StandbyWorkspace shell={shell} /></div>}
+      {(kiosk || kioskInUse) && <div className="mshell-retained" hidden={!kiosk || switching} inert={blocked || !kiosk || switching}>
+        <KioskExperience suspended={!kiosk || switching} />
+      </div>}
+      {shell && !x10 && !aruba && !scarlett && !kiosk && !switching && <div inert={blocked}><StandbyWorkspace shell={shell} /></div>}
       {view === 'overview' && !own && <div className="mshell-panel" role="dialog" aria-modal="true" aria-label={t('mshell.title')}
         onClick={() => useMShellUI.getState().close()}>
         {locked && <p><LockClosed20Regular />{t('mshell.locked')}</p>}

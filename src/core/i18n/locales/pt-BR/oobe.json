@@ -292,7 +292,8 @@
         "description": "Outro layout para digitar"
       }
     },
-    "description_console": "O Scarlett foi pensado para jogar, então estas etapas de um computador pessoal são opcionais. Marque as que quiser configurar agora."
+    "description_console": "O Scarlett foi pensado para jogar, então estas etapas de um computador pessoal são opcionais. Marque as que quiser configurar agora.",
+    "description_device": "O Kiosk é pensado para uma única tarefa, então estas etapas de um computador pessoal são opcionais. Marque as que quiser configurar agora."
   },
   "phoneLink": {
     "title": "Use seu telefone Android™ no seu PC",

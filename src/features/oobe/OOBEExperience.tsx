@@ -79,6 +79,12 @@ import {
   XboxAppScreen,
 } from './screens/console/ConsoleScreens'
 
+import {
+  DeviceRoleScreen,
+  DiagnosticsScreen,
+  PortalAccessScreen,
+} from './screens/kiosk/KioskScreens'
+
 import { PadHost } from '../gamepad/PadHost'
 
 import { OptionalStepsScreen } from './screens/services/OptionalStepsScreen'
@@ -346,8 +352,17 @@ export function OOBEExperience() {
       case 'local-password':
         return <LocalPasswordScreen />
 
+      case 'diagnostics':
+        return <DiagnosticsScreen />
+
       case 'privacy':
         return <PrivacyScreen />
+
+      case 'portal-access':
+        return <PortalAccessScreen />
+
+      case 'device-role':
+        return <DeviceRoleScreen />
 
       case 'optional-steps':
         return <OptionalStepsScreen />

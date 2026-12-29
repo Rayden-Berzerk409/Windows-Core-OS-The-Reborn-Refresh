@@ -39,7 +39,10 @@ export type OOBEScreenId =
   | 'local-password'
   | 'controller'
   | 'controller-update'
+  | 'diagnostics'
   | 'privacy'
+  | 'portal-access'
+  | 'device-role'
   | 'optional-steps'
   | 'restore-welcome'
   | 'restore-device'
@@ -113,6 +116,8 @@ export const optionalStepsOf: Partial<Record<ShellId, readonly OptionalStepId[]>
   aruba: ['restore', 'personalization', 'phone-link', 'edge-data', 'game-pass'],
   // Game Pass belongs to a console; the office of the family does not.
   scarlett: ['restore', 'personalization', 'phone-link', 'onedrive', 'edge-data', 'microsoft-365', 'additional-keyboard'],
+  // A dedicated device has no owner to please.
+  kiosk: ['restore', 'personalization', 'phone-link', 'onedrive', 'edge-data', 'microsoft-365', 'game-pass', 'additional-keyboard'],
 }
 
 export interface OOBESession {

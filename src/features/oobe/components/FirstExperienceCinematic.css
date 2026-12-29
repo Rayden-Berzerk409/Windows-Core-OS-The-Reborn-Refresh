@@ -32,6 +32,11 @@
   mask: radial-gradient(closest-side, #000 42%, transparent);
 }
 
+/* The logo of Kiosk stands on two whites that are almost the same: one. */
+.wcos-first-experience-video[data-shell="kiosk"][data-enlarged="false"] {
+  filter: brightness(1.012);
+}
+
 @media (max-aspect-ratio: 11 / 10) {
   .wcos-first-experience-video[data-shell="scarlett"][data-enlarged="false"] {
     width: 100%;

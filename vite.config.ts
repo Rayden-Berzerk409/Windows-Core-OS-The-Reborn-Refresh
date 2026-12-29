@@ -123,6 +123,16 @@ export default defineConfig({
     privateBootFont(),
   ],
 
+  build: {
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL('index.html', import.meta.url)),
+        // Portal of the Kiosk device, in its own page.
+        portal: fileURLToPath(new URL('device-portal.html', import.meta.url)),
+      },
+    },
+  },
+
   server: {
     host: 'localhost',
   },

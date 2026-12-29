@@ -50,8 +50,11 @@ const screenNames: Record<OOBEScreenId, string> = {
   'pin-setup': 'PIN: configuración',
   controller: 'Mando',
   'controller-update': 'Actualización del mando',
+  diagnostics: 'Datos de diagnóstico (Kiosk)',
   privacy: 'Privacidad',
-  'optional-steps': 'Pasos opcionales (Aruba y Scarlett)',
+  'portal-access': 'Acceso al portal (Kiosk)',
+  'device-role': 'Función del dispositivo (Kiosk)',
+  'optional-steps': 'Pasos opcionales',
   'restore-welcome': 'Restauración: bienvenida',
   'restore-device': 'Restauración: elegir equipo',
   'restore-confirm': 'Restauración: equipo nuevo',
@@ -198,6 +201,7 @@ export function OOBELaboratory() {
                 <option value="windows-10x">Windows 10X</option>
                 <option value="aruba">Aruba</option>
                 <option value="scarlett">Scarlett</option>
+                <option value="kiosk">Kiosk</option>
               </select>
             </label>
 

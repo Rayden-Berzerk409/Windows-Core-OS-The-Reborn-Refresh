@@ -2,10 +2,16 @@ import { useDesktopStore } from './desktop.store'
 import { shellAssets } from './shell.assets'
 
 let player: HTMLAudioElement | null = null
+let playing = ''
 
-/* Startup sound of the concept, at the volume of the virtual computer. */
-export function playStartupSound(): void {
-  player ??= new Audio(shellAssets.startupSound)
+/* Startup sound of the concept or of a shell, at the volume of the virtual
+   computer. */
+export function playStartupSound(source: string = shellAssets.startupSound): void {
+  if (!player || playing !== source) {
+    player?.pause()
+    player = new Audio(source)
+    playing = source
+  }
   player.volume = useDesktopStore.getState().volume / 100
   player.currentTime = 0
   // Browsers may refuse sound before the first click on the page.
