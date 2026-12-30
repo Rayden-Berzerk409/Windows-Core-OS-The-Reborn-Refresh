@@ -3,58 +3,51 @@ import type {
   OOBEIllustrationAsset,
 } from '../../features/oobe/components/OOBEIllustrationHost'
 
-function privateLottie(
-  fileName: string,
-): OOBEIllustrationAsset | undefined {
-  if (!import.meta.env.DEV) {
-    return undefined
-  }
+/* The animations of the setup of Windows 11, property of Microsoft. */
+const files = import.meta.glob<string>('./illustrations/*Lottie.json', { eager: true, query: '?url', import: 'default' })
 
-  return {
-    type: 'lottie',
-    src: `/__wcos-reference/oobe/${fileName}`,
-    animated: true,
-  }
+function windowsLottie(fileName: string): OOBEIllustrationAsset {
+  return { type: 'lottie', src: files[`./illustrations/${fileName}`], animated: true }
 }
 
 export const oobeAssets = {
   illustrations: {
-    region: privateLottie(
+    region: windowsLottie(
       'regionLottie.json',
     ),
 
-    keyboard: privateLottie(
+    keyboard: windowsLottie(
       'keyboardLottie.json',
     ),
 
-    additionalKeyboard: privateLottie(
+    additionalKeyboard: windowsLottie(
       'secondaryKeyboardLottie.json',
     ),
 
-    network: privateLottie(
+    network: windowsLottie(
   'wifiLottie.json',
 ),
 
-updateDiscovery: privateLottie(
+updateDiscovery: windowsLottie(
   'zdpLottie.json',
 ),
 
-    deviceName: privateLottie('deviceNamingLottie.json'),
+    deviceName: windowsLottie('deviceNamingLottie.json'),
 
-    usageType: privateLottie('chooseSignInLottie.json'),
-    account: privateLottie('msaBenefitsLottie.json'),
-    featureUpdate: privateLottie('expeditedUpdateLottie.json'),
-    workAccount: privateLottie('aadSigninLottie.json'),
-    localAccount: privateLottie('localaccountLottie.json'),
-    pin: privateLottie('lockandpinLottie.json'),
-    privacy: privateLottie('privacysettingsLottie.json'),
-    restoreWelcome: privateLottie('cloudBackupRestoreLottie.json'),
-    restoreConfirm: privateLottie('cloudRestoreReconfirmationLottie.json'),
-    personalization: privateLottie('userIntentLottie.json'),
-    phoneLink: privateLottie('phonePairingLottie.json'),
-    oneDrive: privateLottie('oneDriveLottie.json'),
-    edgeData: privateLottie('edgeSyncConsentLottie.json'),
-    microsoft365: privateLottie('microsoft365Lottie.json'),
-    gamePass: privateLottie('gamepassLottie.json'),
+    usageType: windowsLottie('chooseSignInLottie.json'),
+    account: windowsLottie('msaBenefitsLottie.json'),
+    featureUpdate: windowsLottie('expeditedUpdateLottie.json'),
+    workAccount: windowsLottie('aadSigninLottie.json'),
+    localAccount: windowsLottie('localaccountLottie.json'),
+    pin: windowsLottie('lockandpinLottie.json'),
+    privacy: windowsLottie('privacysettingsLottie.json'),
+    restoreWelcome: windowsLottie('cloudBackupRestoreLottie.json'),
+    restoreConfirm: windowsLottie('cloudRestoreReconfirmationLottie.json'),
+    personalization: windowsLottie('userIntentLottie.json'),
+    phoneLink: windowsLottie('phonePairingLottie.json'),
+    oneDrive: windowsLottie('oneDriveLottie.json'),
+    edgeData: windowsLottie('edgeSyncConsentLottie.json'),
+    microsoft365: windowsLottie('microsoft365Lottie.json'),
+    gamePass: windowsLottie('gamepassLottie.json'),
   },
 } as const

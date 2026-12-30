@@ -8,91 +8,6 @@ import tailwindcss from '@tailwindcss/vite'
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
-function privateOOBEReferenceAssets(): Plugin {
-  const allowedFiles = new Set([
-  'regionLottie.json',
-  'keyboardLottie.json',
-  'secondaryKeyboardLottie.json',
-  'wifiLottie.json',
-  'zdpLottie.json',
-  'deviceNamingLottie.json',
-  'chooseSignInLottie.json',
-  'msaBenefitsLottie.json',
-  'expeditedUpdateLottie.json',
-  'aadSigninLottie.json',
-  'localaccountLottie.json',
-  'lockandpinLottie.json',
-  'privacysettingsLottie.json',
-  'userIntentLottie.json',
-  'phonePairingLottie.json',
-  'oneDriveLottie.json',
-  'gamepassLottie.json',
-  'cloudBackupRestoreLottie.json',
-  'cloudRestoreReconfirmationLottie.json',
-  'edgeSyncConsentLottie.json',
-  'microsoft365Lottie.json',
-])
-
-  const referenceDirectory = new URL(
-    '../wcos-private-reference-assets/oobe/',
-    import.meta.url,
-  )
-
-  return {
-    name: 'wcos-private-oobe-reference-assets',
-
-    apply: 'serve',
-
-    configureServer(server) {
-      server.middlewares.use(
-        '/__wcos-reference/oobe',
-        async (req, res) => {
-          if (req.method !== 'GET') {
-            res.statusCode = 405
-            res.end()
-            return
-          }
-
-          const fileName = (req.url ?? '')
-            .split('?')[0]
-            .replace(/^\//, '')
-
-          if (!allowedFiles.has(fileName)) {
-            res.statusCode = 404
-            res.end()
-            return
-          }
-
-          try {
-            const filePath = fileURLToPath(
-              new URL(fileName, referenceDirectory),
-            )
-
-            const content = await readFile(filePath)
-
-            res.statusCode = 200
-
-            res.setHeader(
-              'Content-Type',
-              'application/json; charset=utf-8',
-            )
-
-            res.setHeader(
-              'Cache-Control',
-              'no-store',
-            )
-
-            res.end(content)
-          } catch {
-            res.statusCode = 404
-            res.end()
-          }
-        },
-      )
-    },
-  }
-}
-
 /* Windows 11 loading ring: private, development only. */
 function privateBootFont(): Plugin {
   return {
@@ -122,7 +37,6 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    privateOOBEReferenceAssets(),
     privateBootFont(),
   ],
 

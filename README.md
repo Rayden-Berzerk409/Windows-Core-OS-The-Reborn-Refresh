@@ -7,6 +7,8 @@
 
 # Windows Core OS - The Reborn: Refresh
 
+**[Abrir la simulación](https://rayden-berzerk409.github.io/Windows-Core-OS-The-Reborn-Refresh/)**
+
 Simulador web interactivo de un concepto creado por **Rayden_Berzerk409**: qué habría sido de Windows Core OS y Windows 10X si hubieran llegado al público. Nació en 2023 como una presentación de PowerPoint de 92 diapositivas y se reconstruyó para la web en 2026.
 
 > [!IMPORTANT]
@@ -77,4 +79,4 @@ Hecho con React, TypeScript, Vite, Zustand, Tailwind CSS, i18next, Motion, Lotti
 
 ## Derechos
 
-Microsoft, Windows, Xbox, HoloLens, Surface y los demás nombres, logotipos, iconos, sonidos y animaciones de sus productos son propiedad de Microsoft Corporation. Las marcas de los fabricantes de equipos, los fondos de pantalla y el resto del material de terceros pertenecen a sus respectivos dueños. Se usan únicamente para ilustrar un concepto sin ánimo de lucro.
+Microsoft, Windows, Xbox, HoloLens, Surface y los demás nombres, logotipos, iconos, sonidos y animaciones de sus productos son propiedad de Microsoft Corporation. Las marcas de los fabricantes de equipos, los fondos de pantalla y el resto del material de terceros pertenecen a sus respectivos dueños. Las animaciones del OOBE son las de la configuración de Windows 11. Se usan únicamente para ilustrar un concepto sin ánimo de lucro.
