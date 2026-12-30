@@ -98,7 +98,7 @@
       "placeholder": "Password"
     },
     "mismatch": "The passwords don't match.",
-    "notice": "This is a simulation: make one up and don't use a real password. It never leaves this tab.",
+    "notice": "This is a simulation: make one up and don't use a real password. It never leaves your browser.",
     "optional": "You can leave it blank."
   },
   "pin": {

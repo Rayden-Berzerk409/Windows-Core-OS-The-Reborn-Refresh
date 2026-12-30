@@ -98,7 +98,7 @@
       "placeholder": "Contraseña"
     },
     "mismatch": "Las contraseñas no coinciden.",
-    "notice": "Esto es una simulación: inventa una y no uses ninguna contraseña real. No sale de esta pestaña.",
+    "notice": "Esto es una simulación: inventa una y no uses ninguna contraseña real. No sale de tu navegador.",
     "optional": "Puedes dejarla en blanco."
   },
   "pin": {

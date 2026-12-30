@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 
 import { useVirtualNetworkStore } from '../../../core/network'
+import { keep, seal, unseal } from '../../../core/state/keep'
 import { useSystemStore } from '../../../core/state/system.store'
 import { useDesktopStore } from '../../shell/core/desktop.store'
 import { systemInfo } from '../../shell/core/system-info'
@@ -80,7 +81,8 @@ interface Actions {
   reset: () => void
 }
 
-let counter = 0
+/* It goes on after a reload without repeating the numbers it already gave. */
+let counter = Date.now()
 export const nextId = () => ++counter
 
 const newSession = (): SessionData => ({
@@ -90,7 +92,7 @@ const newSession = (): SessionData => ({
 
 const welcomeFile = (): DeviceFile => ({
   name: 'welcome.txt', at: Date.now(),
-  text: 'Windows Core OS - The Reborn\r\nThis device is a simulation: its files live in this tab only.',
+  text: 'Windows Core OS - The Reborn\r\nThis device is a simulation: its files live in this browser only.',
 })
 
 function newDevice(): DeviceData {
@@ -123,7 +125,7 @@ export function availableUpdates(batch: boolean): readonly UpdateItem[] {
   ]
 }
 
-/* The virtual device. It is never persisted. */
+/* The virtual device. See what is kept at the end. */
 export const useKioskStore = create<SessionData & DeviceData & Actions>()((set, get) => ({
   ...newSession(),
   ...newDevice(),
@@ -277,4 +279,15 @@ useSystemStore.subscribe((state, previous) => {
   if (previous.mshellSwap && !state.mshellSwap && state.installedShellSession) return
   if (previous.phase === 'recovery' && state.installedShellSession) return
   useKioskStore.getState().reset()
+})
+
+/* An update that was half done is looked for again; one that waited for the
+   restart is applied by it. */
+keep('kiosk', useKioskStore, ({ theme, wallpaper, notice, startup, assigned, confined, portalPassword, portalOpen, remote, diagnostics, build, led, repositories, files, batch, update }) =>
+  ({ theme, wallpaper, notice, startup, assigned, confined, portalPassword, portalOpen, remote, diagnostics, build, led, repositories, files, batch, update }), {
+  pack: saved => ({ ...saved, portalPassword: seal(saved.portalPassword ?? '') }),
+  unpack: ({ update, ...saved }) => ({
+    ...saved, portalPassword: unseal(saved.portalPassword ?? ''),
+    ...(update && { update: update.stage === 'restart' ? update : { ...update, stage: 'idle' as const, progress: 0, items: [] } }),
+  }),
 })

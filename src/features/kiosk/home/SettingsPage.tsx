@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import { useSystemStore } from '../../../core/state/system.store'
 import { ExperiencesPage } from '../../mshell/ExperiencesPage'
+import { EndingPage } from '../../ending/EndingPage'
 import { RecoveryPage } from '../../recovery/RecoveryPage'
 import { Card } from '../../shell/apps/SettingsCard'
 import { useDesktopStore } from '../../shell/core/desktop.store'
@@ -14,7 +15,7 @@ import { kioskWallpaper, kioskWallpaperIds } from '../core/kiosk.assets'
 import { useKioskStore } from '../core/kiosk.store'
 import { startupAppIds, type StartupAppId } from '../core/kiosk.types'
 
-const sections = ['device', 'startup', 'network', 'portal', 'privacy', 'experiences', 'recovery', 'about'] as const
+const sections = ['device', 'startup', 'network', 'portal', 'privacy', 'experiences', 'recovery', 'about', 'ending'] as const
 type Section = typeof sections[number]
 
 function PortalPassword() {
@@ -48,7 +49,7 @@ export function SettingsPage() {
 
   return <div className="ki-settings">
     <nav aria-label={t('pages.settings')}>{sections.map(id => <button key={id} type="button" aria-current={section === id ? 'page' : undefined} onClick={() => setSection(id)}>
-      {id === 'experiences' ? t('desktop:mshell.title') : id === 'recovery' ? t('desktop:settings.pages.recovery') : t(`settings.sections.${id}`)}</button>)}</nav>
+      {id === 'experiences' ? t('desktop:mshell.title') : id === 'recovery' || id === 'ending' ? t(`desktop:settings.pages.${id}`) : t(`settings.sections.${id}`)}</button>)}</nav>
     <section key={section}>
       <h1>{id(section)}</h1>
       {section === 'device' && <>
@@ -84,12 +85,13 @@ export function SettingsPage() {
       </>}
       {section === 'experiences' && <ExperiencesPage />}
       {section === 'recovery' && <RecoveryPage />}
+      {section === 'ending' && <EndingPage />}
       {section === 'about' && <>
         <Card title={t('desktop:settings.edition')} body={`${systemInfo.product} · Kiosk`} /><Card title={t('device.version')} body={device.build} />
-        <p>{t('settings.notice')}</p><p>{t('desktop:winver.about')}</p>
+        <p>{t('settings.notice')}</p><p>{t('desktop:winver.about')}</p><p>{t('desktop:winver.trademark')}</p>
       </>}
     </section>
   </div>
 
-  function id(value: Section) { return value === 'experiences' || value === 'recovery' ? t(`desktop:settings.pages.${value}`) : t(`settings.sections.${value}`) }
+  function id(value: Section) { return value === 'experiences' || value === 'recovery' || value === 'ending' ? t(`desktop:settings.pages.${value}`) : t(`settings.sections.${value}`) }
 }

@@ -31,14 +31,22 @@ export function FirstExperienceCinematic({
 
     let cancelled = false
 
+    // Right after a reload the browser only allows it muted; the first
+    // interaction brings the sound back.
+    const unmute = () => { video.muted = false }
+
     video.play().catch(() => {
-      if (!cancelled) {
-        setRequiresInteraction(true)
-      }
+      if (cancelled) return
+      video.muted = true
+      window.addEventListener('pointerdown', unmute, { once: true })
+      video.play().catch(() => {
+        if (!cancelled) setRequiresInteraction(true)
+      })
     })
 
     return () => {
       cancelled = true
+      window.removeEventListener('pointerdown', unmute)
     }
   }, [])
 

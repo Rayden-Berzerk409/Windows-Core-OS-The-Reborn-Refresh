@@ -189,7 +189,7 @@
       "image": "Imagem",
       "welcome": "Documento do Word"
     },
-    "readme": "Tudo o que você salvar aqui existe apenas neste computador virtual e desaparece ao reinstalá-lo ou recarregar a página. Nada sai do seu navegador."
+    "readme": "Tudo o que você salvar aqui existe apenas neste computador virtual e desaparece ao reinstalá-lo ou encerrar a experiência. Recarregar a página o reinicia. Nada sai do seu navegador."
   },
   "edge": {
     "newTab": "Nova guia",
@@ -252,7 +252,8 @@
       "notifications": "Notificações",
       "about": "Sobre",
       "experiences": "Gerenciar suas experiências do Windows",
-      "recovery": "Recuperação"
+      "recovery": "Recuperação",
+      "ending": "Encerrar a experiência"
     },
     "hints": {
       "display": "Brilho, luz noturna",
@@ -260,7 +261,8 @@
       "notifications": "Assistente de foco",
       "about": "Especificações do computador virtual",
       "experiences": "Mudar, ocultar ou desinstalar shells",
-      "recovery": "Core Recovery, inicialização avançada"
+      "recovery": "Core Recovery, inicialização avançada",
+      "ending": "Créditos e começar do zero"
     },
     "battery": "Bateria",
     "batteryBody": "100%, conectado à energia",

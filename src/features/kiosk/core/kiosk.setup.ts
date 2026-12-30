@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 
+import { keep, seal, unseal } from '../../../core/state/keep'
 import { useSystemStore } from '../../../core/state/system.store'
 import type { DiagnosticLevel, StartupAppId } from './kiosk.types'
 
@@ -29,4 +30,10 @@ export const useKioskSetup = create<KioskSetup & { choose: (patch: Partial<Kiosk
 /* A new installation forgets them. */
 useSystemStore.subscribe((state, previous) => {
   if (state.phase !== previous.phase && state.phase === 'setup') useKioskSetup.setState(initial)
+})
+
+keep('kiosk-setup', useKioskSetup, ({ startup, assigned, diagnostics, remote, password }) =>
+  ({ startup, assigned, diagnostics, remote, password }), {
+  pack: saved => ({ ...saved, password: seal(saved.password ?? '') }),
+  unpack: saved => ({ ...saved, password: unseal(saved.password ?? '') }),
 })

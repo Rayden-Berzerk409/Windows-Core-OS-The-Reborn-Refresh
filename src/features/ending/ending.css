@@ -1,0 +1,45 @@
+/* The credits: white over black, as in the presentation of 2023. */
+.wcos-ending { position: fixed; inset: 0; overflow: auto; scrollbar-width: none; background: #000; color: #fff; font: 600 clamp(15px, min(2.4vw, 3.9vh), 46px)/1.5 var(--wcos-font-display); text-align: center; }
+.wcos-ending section { box-sizing: border-box; min-height: 100%; padding: 9vh 6vw; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5em; transition: opacity 700ms ease; }
+.wcos-ending[data-leaving='true'] section { opacity: 0; }
+.wcos-ending p { margin: 0; text-wrap: balance; }
+.wcos-ending section p { opacity: 0; animation: wcos-credit 500ms ease forwards; }
+.wcos-ending section > small { position: absolute; top: 5vh; left: 0; right: 0; font-size: .62em; font-weight: 400; color: #9a9a9a; animation: wcos-credit 500ms ease; }
+/* The first line of a group names what the others are. */
+.wcos-ending [data-group]:not([data-group='author'], [data-group='tool'], [data-group='notice'], [data-group='thanks'], [data-group='signature']) p:first-child { color: #a8a8a8; font-size: .8em; }
+.wcos-ending [data-group='computer'] p:nth-child(2), .wcos-ending [data-group='refresh'] p:nth-child(2), .wcos-ending[data-scene='computers'] p:nth-child(2) { font-size: 1.4em; }
+/* The longest pages. */
+.wcos-ending:is([data-scene='tools'], [data-scene='computers']) section > div { font-size: .8em; }
+.wcos-ending[data-scene='notice'] section div { max-width: 46em; }
+
+.wcos-ending[data-scene='thanks'] section { min-height: 78%; }
+@media (max-height: 480px) { .wcos-ending[data-scene="thanks"] section { min-height: 66%; padding-block: 4vh; } }
+.wcos-ending [data-group='thanks'] p { font-size: 1.5em; line-height: 1.25; }
+.wcos-ending [data-group='signature'] p { font-size: .84em; }
+.wcos-ending [data-group='signature'] p:nth-child(2) { font-size: 1.15em; animation-name: wcos-credit-open; animation-duration: 900ms; }
+.wcos-ending [data-group='signature'] p:nth-child(3) { font-weight: 400; color: #cfcfcf; }
+
+.wcos-ending footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; padding: 0 6vw 7vh; opacity: 0; animation: wcos-credit 700ms ease forwards; }
+.wcos-ending footer p { flex-basis: 100%; font: 400 clamp(12px, 1.7vh, 18px)/1.45 var(--wcos-font-text); color: #a8a8a8; }
+.wcos-ending button { padding: 10px 22px; border: 1px solid #5a5a5a; border-radius: 6px; background: #1c1c1c; color: #fff; font: 400 clamp(14px, 1.9vh, 20px)/1.4 var(--wcos-font-text); }
+.wcos-ending button:hover { background: #2b2b2b; }
+.wcos-ending button[data-primary] { border-color: #fff; background: #fff; color: #000; font-weight: 600; } .wcos-ending button[data-primary]:hover { background: #dcdcdc; }
+.wcos-ending button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.wcos-ending .wcos-ending-skip { position: fixed; right: 3vw; bottom: 4vh; opacity: 0; transition: opacity 300ms ease; }
+.wcos-ending[data-awake='true'] .wcos-ending-skip, .wcos-ending .wcos-ending-skip:focus-visible { opacity: 1; }
+
+.wcos-ending[data-broken] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1em; padding: 0 8vw; } .wcos-ending[data-broken] h1 { margin: 0; font-size: 1.5em; }
+.wcos-ending[data-broken] > p { max-width: 40em; font-size: .8em; font-weight: 400; } .wcos-ending[data-broken] footer { padding: 0; opacity: 1; animation: none; }
+
+/* The author, in bold and as wide as the drawing of the signature. */
+.wcos-ending[data-scene='brand'] { --signature: min(38vw, 72vh, 760px); }
+.wcos-signature { width: var(--signature); height: auto; }
+.wcos-ending [data-group='author'] p { font-size: calc(var(--signature) * .049); font-weight: 700; white-space: nowrap; }
+@media (max-width: 640px) { .wcos-ending[data-scene='brand'] { --signature: 78vw; } .wcos-ending:is([data-scene='tools'], [data-scene='computers']) section > div { font-size: .9em; } }
+
+.wcos-ending-fade { position: fixed; inset: 0; z-index: 2147483000; background: #000; animation: wcos-credit ease-in both; }
+
+@keyframes wcos-credit { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wcos-credit-open { from { opacity: 1; clip-path: inset(0 50%); } to { opacity: 1; clip-path: inset(0 -5%); } }
+
+.wcos-ending[data-reduced='true'] [data-group='signature'] p:nth-child(2) { animation-name: wcos-credit; }

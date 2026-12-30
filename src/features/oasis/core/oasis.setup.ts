@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 
+import { keep } from '../../../core/state/keep'
 import { useSystemStore } from '../../../core/state/system.store'
 import type { PlaceId } from './oasis.assets'
 
@@ -21,3 +22,5 @@ export const useOasisSetup = create<OasisSetup & { choose: (patch: Partial<Oasis
 useSystemStore.subscribe((state, previous) => {
   if (state.phase !== previous.phase && state.phase === 'setup') useOasisSetup.setState(initial)
 })
+
+keep('oasis-setup', useOasisSetup, ({ fit, calibrated, place }) => ({ fit, calibrated, place }))

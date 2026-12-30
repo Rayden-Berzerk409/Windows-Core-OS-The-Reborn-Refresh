@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 
+import { keep } from '../../../core/state/keep'
 import { useSystemStore } from '../../../core/state/system.store'
 import { useDesktopStore } from '../../shell/core/desktop.store'
 import type { Vec3 } from '../world/math'
@@ -9,7 +10,7 @@ import { useOasisSetup } from './oasis.setup'
 
 export const oasisAppIds = ['edge', 'holograms', 'guides', 'photos', 'settings', 'mail', 'calendar', 'feedback', 'tips'] as const
 export type OasisAppId = typeof oasisAppIds[number]
-export type SettingsPage = 'space' | 'system' | 'voice' | 'headset' | 'account' | 'recovery' | 'about'
+export type SettingsPage = 'space' | 'system' | 'voice' | 'headset' | 'account' | 'recovery' | 'about' | 'ending'
 
 /* A window of the world. Its angles are seen from where the visitor stands. */
 export interface Slate {
@@ -84,7 +85,8 @@ interface Actions {
   reset: () => void
 }
 
-let counter = 0
+/* It goes on after a reload without repeating the numbers it already gave. */
+let counter = Date.now()
 const newSession = (): SessionData => ({
   active: false, start: 'closed', slates: [], selected: null, settingsPage: 'space', request: null,
   guide: null, recording: false, notice: null, headset: 'none', listening: false,
@@ -96,7 +98,7 @@ const newDevice = (): DeviceData => ({
 const highest = (slates: readonly Slate[]) => slates.reduce((top, item) => Math.max(top, item.order), 0)
 export const MAX_HOLOGRAMS = 14
 
-/* The virtual headset. It is never persisted. */
+/* The virtual headset. See what is kept at the end. */
 export const useOasisStore = create<SessionData & DeviceData & Actions>()((set, get) => ({
   ...newSession(),
   ...newDevice(),
@@ -168,4 +170,11 @@ useSystemStore.subscribe((state, previous) => {
   if (previous.mshellSwap && !state.mshellSwap && state.installedShellSession) return
   if (previous.phase === 'recovery' && state.installedShellSession) return
   useOasisStore.getState().reset()
+})
+
+/* The holograms stay where they were left. Photos and videos belong to the page
+   that took them and are lost with it. */
+keep('oasis', useOasisStore, ({ space, holograms, appointments, sounds, lean, readMail, hinted }) =>
+  ({ space, holograms, appointments, sounds, lean, readMail, hinted }), {
+  unpack: saved => ({ ...saved, holograms: saved.holograms?.map(item => ({ ...item, bornAt: 0 })) ?? [] }),
 })

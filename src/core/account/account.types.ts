@@ -1,6 +1,6 @@
 /* ========================================
    WCOS Virtual User Account
-   Kept in memory only, never persisted
+   Fictional: kept only in this browser
    ======================================== */
 
 export type OnlineAccountKind = 'microsoft' | 'work'

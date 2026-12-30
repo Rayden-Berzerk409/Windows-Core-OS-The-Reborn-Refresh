@@ -17,7 +17,7 @@ import { blockingFault, FAILED_STARTS_LIMIT } from '../recovery'
 import type { RecoverySlice } from '../recovery'
 
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { createJSONStorage, persist } from 'zustand/middleware'
 
 import type {
   SystemPhase,
@@ -300,6 +300,8 @@ resetRegionalPreferences: () => void
   authenticateShell: (credential: string) => boolean
   finishShellWelcome: () => boolean
   lockShell: () => boolean
+  /* From the settings of any shell to the credits. */
+  finishExperience: () => boolean
   powerShell: (action: 'restart' | 'shutdown' | 'start') => boolean
 
   mshellJob: Job | null
@@ -1117,6 +1119,13 @@ resetRegionalPreferences: () =>
         return true
       },
 
+      finishExperience: () => {
+        const state = get()
+        if (state.phase !== 'desktop' || !state.installedShellSession) return false
+        set({ phase: 'ending' })
+        return true
+      },
+
       powerShell: (action) => {
         const state = get()
         if (!state.installedShellSession) return false
@@ -1303,6 +1312,16 @@ resetRegionalPreferences: () =>
 
     {
       name: 'wcos-refresh-system-state',
+
+      // A full storage must not stop the simulation.
+      storage: createJSONStorage(() => {
+        const storage = localStorage
+        return {
+          getItem: key => storage.getItem(key),
+          setItem: (key, value) => { try { storage.setItem(key, value) } catch { /* It is not saved. */ } },
+          removeItem: key => storage.removeItem(key),
+        }
+      }),
 
       version: 1,
 

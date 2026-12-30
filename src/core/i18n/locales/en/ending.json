@@ -1,0 +1,133 @@
+{
+  "page": {
+    "title": "End the experience",
+    "intro": "Once you have seen everything you wanted, the whole simulation of Windows Core OS - The Reborn ends here.",
+    "credits": "The credits",
+    "creditsBody": "Windows closes and you see who made the concept and how. At the end you can start over.",
+    "reload": "If you just reload the page",
+    "reloadBody": "The computer restarts and goes back to the lock screen. Your account, files and settings are still here.",
+    "finishBody": "Leaves Windows and goes to the credits. Nothing is erased until you press the last button.",
+    "finish": "End",
+    "ask": "Every app will close and you will leave Windows. Do you want to end the experience?",
+    "cancel": "Cancel",
+    "yes": "Yes, end it"
+  },
+  "skip": "Go to the end",
+  "restart": "Start over",
+  "restartBody": "Erases the account, files and settings of the simulation from this browser, and goes back to the experience settings.",
+  "years": {
+    "2023": "The original concept · 2023",
+    "2026": "This version · 2026"
+  },
+  "groups": {
+    "author": [
+      "Concept created by Rayden_Berzerk409"
+    ],
+    "tool": [
+      "Made with Microsoft PowerPoint LTSC 2021"
+    ],
+    "programs": [
+      "Other programs used:",
+      "CyberLink PowerDirector 21 (extracting and creating clips)",
+      "paint.net (graphic editing)"
+    ],
+    "sites": [
+      "Websites used:",
+      "YouTube (videos of sounds and Windows 11 installations for the concept)",
+      "Icons8 (Fluent Design style icons)",
+      "y2mate (video downloads)"
+    ],
+    "slides": [
+      "Slides used for the concept:",
+      "92"
+    ],
+    "time": [
+      "Time spent creating the concept:",
+      "1 week and 1 day"
+    ],
+    "animations": [
+      "Total number of animations used:",
+      "422"
+    ],
+    "computer": [
+      "PC used:",
+      "Toshiba Satellite A205-SP5813 laptop (aka Dynabook)",
+      "CPU: Intel Celeron M 540 at 1.88 GHz",
+      "RAM: 2 GB DDR2",
+      "Hard drive: 120 GB HDD"
+    ],
+    "refresh": [
+      "Three years later, rebuilt for the web:",
+      "Windows Core OS - The Reborn: Refresh"
+    ],
+    "technology": [
+      "Technologies used:",
+      "React, TypeScript and Vite",
+      "Zustand, i18next, Motion, Lottie and Tailwind CSS",
+      "Fluent UI System Icons"
+    ],
+    "shells": [
+      "Five Windows experiences:",
+      "Windows 10X, Aruba, Scarlett, Oasis and Kiosk"
+    ],
+    "games": [
+      "Seven original games for Scarlett:",
+      "Emerald Circuit, Orbit, Deep Tide, The Last Lantern, Cubeland, Last Signal and Ramp 7"
+    ],
+    "languages": [
+      "Three languages:",
+      "Spanish, English and Brazilian Portuguese"
+    ],
+    "thanks": [
+      "Thank you so much for watching this concept!"
+    ],
+    "signature": [
+      "Peace, from",
+      "Rayden_Berzerk409",
+      "Enthusiast visual designer and operating system modder"
+    ],
+    "help": [
+      "With the help of:",
+      "Claude Code (Opus 5.6 Medium model)",
+      "ChatGPT (GPT-6.2 Sol and GPT-6.3 Astra Medium)"
+    ],
+    "software": [
+      "Software used:",
+      "Adobe Photoshop 2026 and Adobe Illustrator 2026",
+      "Adobe After Effects 2026 and Adobe Media Encoder 2026",
+      "Blender 5.3 (renders of some of the OOBE cinematics)",
+      "Resource Hacker (extracting some native Windows icons)",
+      "Visual Studio Code 1.151.0 (in the early stages of development)"
+    ],
+    "web": [
+      "Websites used:",
+      "Wikimedia Commons (some OEM logos)"
+    ],
+    "notice": [
+      "This concept is NOT a real system.",
+      "I am not affiliated with Microsoft or any of its subsidiaries.",
+      "Most of what is used in this concept is entirely the work of Microsoft Corporation.",
+      "All other trademarks, logos, sounds and wallpapers belong to their respective owners."
+    ],
+    "laptop": [
+      "PC used:",
+      "HP Laptop AI 15-fd2351la",
+      "CPU: Intel Core Ultra 5 225U @ 1.50 GHz",
+      "RAM: 8 GB DDR5",
+      "Drive: 512 GB NVMe M.2 SSD"
+    ],
+    "desktop": [
+      "In collaboration with:",
+      "#ApixeladosStudio desktop PC (render assistant)",
+      "CPU: AMD Ryzen 5 3400G (with Radeon Vega 11)",
+      "RAM: 32 GB DDR4",
+      "Drives: 512 GB + 256 GB SATA SSD",
+      "Motherboard: MSI A520M-A PRO"
+    ]
+  },
+  "broken": {
+    "title": "The simulation could not continue",
+    "body": "Something saved in this browser could not be opened. You can try again or start over.",
+    "retry": "Try again"
+  }
+}

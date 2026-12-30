@@ -98,7 +98,7 @@
       "placeholder": "Senha"
     },
     "mismatch": "As senhas não coincidem.",
-    "notice": "Isto é uma simulação: invente uma senha e não use nenhuma real. Ela não sai desta guia.",
+    "notice": "Isto é uma simulação: invente uma senha e não use nenhuma real. Ela não sai do seu navegador.",
     "optional": "Você pode deixá-la em branco."
   },
   "pin": {

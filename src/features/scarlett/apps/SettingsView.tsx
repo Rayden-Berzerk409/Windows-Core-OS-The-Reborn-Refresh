@@ -6,6 +6,7 @@ import { useSystemStore } from '../../../core/state/system.store'
 import { ButtonMapper } from '../../gamepad/ButtonMapper'
 import { ControllerArt } from '../../gamepad/ControllerArt'
 import { ExperiencesPage } from '../../mshell/ExperiencesPage'
+import { EndingPage } from '../../ending/EndingPage'
 import { RecoveryPage } from '../../recovery/RecoveryPage'
 import { Card } from '../../shell/apps/SettingsCard'
 import { useDesktopStore } from '../../shell/core/desktop.store'
@@ -16,7 +17,7 @@ import { background, backgroundIds } from '../core/scarlett.catalog'
 import { useScarlettStore } from '../core/scarlett.store'
 import { Sided } from './Views'
 
-const pages = ['general', 'personalization', 'accessories', 'network', 'video', 'power', 'accessibility', 'experiences', 'recovery', 'about'] as const
+const pages = ['general', 'personalization', 'accessories', 'network', 'video', 'power', 'accessibility', 'experiences', 'recovery', 'about', 'ending'] as const
 type Page = typeof pages[number]
 const accents = ['#107c10', '#0078d4', '#7a43b6', '#c4314b', '#ca5010', '#5d5d5d']
 const videoModes = ['hz50', 'hz24', 'hdr', 'vrr', 'lowLatency', 'ycc'] as const
@@ -50,8 +51,8 @@ export function SettingsView({ page: asked }: { page: string }) {
     <Card title={title} body={body}><Switch label={title} checked={checked} onChange={onChange} /></Card>
 
   return <Sided title={t('views.settings')} tab={page} onTab={id => setPage(id as Page)}
-    tabs={Object.fromEntries(pages.map(id => [id, id === 'experiences' ? t('desktop:mshell.title') : id === 'recovery' ? t('desktop:settings.pages.recovery') : t(`settings.pages.${id}`)]))}>
-    <h2>{page === 'experiences' || page === 'recovery' ? t(`desktop:settings.pages.${page}`) : t(`settings.pages.${page}`)}</h2>
+    tabs={Object.fromEntries(pages.map(id => [id, id === 'experiences' ? t('desktop:mshell.title') : id === 'recovery' || id === 'ending' ? t(`desktop:settings.pages.${id}`) : t(`settings.pages.${id}`)]))}>
+    <h2>{page === 'experiences' || page === 'recovery' || page === 'ending' ? t(`desktop:settings.pages.${page}`) : t(`settings.pages.${page}`)}</h2>
     {page === 'general' && <>
       <Card title={t('settings.console')} body={deviceName} /><Card title={t('settings.account')} body={userAccount?.kind === 'local' ? userAccount.displayName : userAccount?.email} />
       <Card title={t('guide.volume')}><Slider label={t('guide.volume')} value={volume} onChange={value => desktop.update({ volume: value })} /></Card>
@@ -89,9 +90,10 @@ export function SettingsView({ page: asked }: { page: string }) {
     </>}
     {page === 'experiences' && <ExperiencesPage />}
     {page === 'recovery' && <RecoveryPage />}
+    {page === 'ending' && <EndingPage />}
     {page === 'about' && <>
       <Card title={t('desktop:settings.edition')} body={`${systemInfo.product} · Scarlett`} /><Card title={t('settings.build')} body={systemInfo.build} />
-      <p>{t('settings.notice')}</p><p>{t('desktop:winver.about')}</p>
+      <p>{t('settings.notice')}</p><p>{t('desktop:winver.about')}</p><p>{t('desktop:winver.trademark')}</p>
     </>}
   </Sided>
 }

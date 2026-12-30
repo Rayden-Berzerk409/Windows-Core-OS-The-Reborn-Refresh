@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 
+import { keep } from '../../../core/state/keep'
 import { useSystemStore } from '../../../core/state/system.store'
 import { playSound, setPadSounds } from '../../gamepad/sounds'
 import { useDesktopStore } from '../../shell/core/desktop.store'
@@ -75,7 +76,7 @@ const remember = (view: View) => {
 }
 export const rememberedFocus = (view: View) => focused.get(keyOf(view))
 
-/* State of the virtual console. It is never persisted. */
+/* State of the virtual console. See what is kept at the end. */
 export const useScarlettStore = create<SessionData & ConsoleData & Actions>()((set, get) => ({
   ...emptySession(),
   ...newConsole(),
@@ -168,4 +169,13 @@ useSystemStore.subscribe((state, previous) => {
   if (previous.mshellSwap && !state.mshellSwap && state.installedShellSession) return
   if (previous.phase === 'recovery' && state.installedShellSession) return
   useScarlettStore.getState().reset()
+})
+
+/* The console keeps its settings, its achievements and the saved games. */
+keep('scarlett', useScarlettStore, ({ background, accent, sounds, chime, sleep, autoOff, video, unlocked, best, saves }) =>
+  ({ background, accent, sounds, chime, sleep, autoOff, video, unlocked, best, saves }), {
+  unpack: saved => {
+    if (saved.sounds !== undefined) setPadSounds(saved.sounds)
+    return saved
+  },
 })

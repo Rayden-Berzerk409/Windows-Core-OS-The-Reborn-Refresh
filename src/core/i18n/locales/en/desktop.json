@@ -189,7 +189,7 @@
       "image": "Image",
       "welcome": "Word document"
     },
-    "readme": "Everything you save here lives only in this virtual PC and disappears when you reinstall it or reload the page. Nothing leaves your browser."
+    "readme": "Everything you save here lives only in this virtual PC and disappears when you reinstall it or end the experience. Reloading the page restarts it. Nothing leaves your browser."
   },
   "edge": {
     "newTab": "New tab",
@@ -252,7 +252,8 @@
       "notifications": "Notifications",
       "about": "About",
       "experiences": "Manage your Windows experiences",
-      "recovery": "Recovery"
+      "recovery": "Recovery",
+      "ending": "End the experience"
     },
     "hints": {
       "display": "Brightness, night light",
@@ -260,7 +261,8 @@
       "notifications": "Focus assist",
       "about": "Virtual PC specifications",
       "experiences": "Switch, hide or uninstall shells",
-      "recovery": "Core Recovery, advanced startup"
+      "recovery": "Core Recovery, advanced startup",
+      "ending": "Credits and starting over"
     },
     "battery": "Battery",
     "batteryBody": "100%, plugged in",

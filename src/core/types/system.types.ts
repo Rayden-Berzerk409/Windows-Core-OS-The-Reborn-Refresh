@@ -34,6 +34,7 @@ export type SystemPhase =
   | 'shutdown'
   | 'restart'
   | 'shell-transition'
+  | 'ending'
 
 /* SHELL EXPERIENCES */
 

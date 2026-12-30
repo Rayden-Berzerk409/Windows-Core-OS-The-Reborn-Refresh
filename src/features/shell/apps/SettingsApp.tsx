@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import {
   Accessibility20Regular, Alert20Regular, Apps20Regular, ArrowSync24Regular, Battery1020Regular,
   Bluetooth20Regular, BrightnessHigh20Regular, CheckmarkCircle24Filled, ChevronRight16Regular,
-  Clock20Regular, Color20Regular, DarkTheme20Regular, Desktop20Regular, Info20Regular,
+  Clock20Regular, Color20Regular, DarkTheme20Regular, Desktop20Regular, DoorArrowLeft20Regular, Info20Regular,
   Keyboard20Regular, Laptop20Regular, LocalLanguage20Regular, PaintBrush20Regular, Person20Regular,
   Search16Regular, ShieldTask20Regular, Speaker220Regular, Wifi120Regular,
   WindowMultipleSwap20Regular, Wrench20Regular,
@@ -22,6 +22,7 @@ import { NetworkList } from '../desktop/NetworkList'
 import { extraApps, startApps, useInstalledApps } from '../desktop/shell-apps'
 import { systemInfo } from '../core/system-info'
 import { ExperiencesPage } from '../../mshell/ExperiencesPage'
+import { EndingPage } from '../../ending/EndingPage'
 import { RecoveryPage } from '../../recovery/RecoveryPage'
 import { Card } from './SettingsCard'
 import { TitleBar } from '../desktop/TitleBar'
@@ -33,7 +34,7 @@ const sections = [
   ['update', ArrowSync24Regular],
 ] as const
 
-const subpages = ['display', 'sound', 'notifications', 'experiences', 'recovery', 'about'] as const
+const subpages = ['display', 'sound', 'notifications', 'experiences', 'recovery', 'about', 'ending'] as const
 type SectionId = typeof sections[number][0]
 type PageId = SectionId | typeof subpages[number]
 const pageIds: readonly string[] = [...sections.map(([id]) => id), ...subpages]
@@ -118,6 +119,7 @@ export function SettingsApp({ window: win }: { window: ShellWindow }) {
         {card('experiences', <WindowMultipleSwap20Regular />)}
         {card('recovery', <Wrench20Regular />)}
         {card('about', <Info20Regular />)}
+        {card('ending', <DoorArrowLeft20Regular />)}
       </>
       case 'display': return <>
         <Card icon={<BrightnessHigh20Regular />} title={t('quick.brightness')} body={t('settings.brightnessBody')}>
@@ -131,6 +133,7 @@ export function SettingsApp({ window: win }: { window: ShellWindow }) {
         <Switch label={t('quick.focus')} checked={toggles.focus} onChange={() => toggle('focus')} /></Card>
       case 'experiences': return <ExperiencesPage />
       case 'recovery': return <RecoveryPage />
+      case 'ending': return <EndingPage />
       case 'about': return <>
         <Card icon={<Laptop20Regular />} title={deviceName ?? ''} body={t('settings.virtual')} />
         <section className="x10-specs"><h3>{t('settings.specs')}</h3><dl>

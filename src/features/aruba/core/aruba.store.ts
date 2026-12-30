@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 
+import { keep } from '../../../core/state/keep'
 import { useSystemStore } from '../../../core/state/system.store'
 import { useDesktopStore } from '../../shell/core/desktop.store'
 import type { WallpaperId } from './aruba.assets'
@@ -85,12 +86,13 @@ const newRoom = (): RoomData => ({
   theme: 'dark', wallpaper: 'wave', autoEnd: 15, cloud: [], guest: null, pending: null,
 })
 
-let counter = 0
+/* It goes on after a reload without repeating the numbers it already gave. */
+let counter = Date.now()
 export const nextId = (kind: string) => `${kind}-${++counter}`
 
 export const isUnsaved = (item: ArubaDocument) => item.savedAt === null || item.savedAt < item.updatedAt
 
-/* Session of the virtual board. It is never persisted. */
+/* Session of the virtual board. See what is kept at the end. */
 export const useArubaStore = create<SessionData & RoomData & Actions>()((set, get) => ({
   ...emptySession(),
   ...newRoom(),
@@ -201,3 +203,6 @@ useSystemStore.subscribe((state, previous) => {
   if (previous.phase === 'recovery' && state.installedShellSession) return
   useArubaStore.getState().reset()
 })
+
+/* Restarting ends the session; the room and its cloud stay. */
+keep('aruba', useArubaStore, ({ theme, wallpaper, autoEnd, cloud }) => ({ theme, wallpaper, autoEnd, cloud }))

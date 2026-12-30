@@ -1,4 +1,5 @@
 import { ExperienceConfiguration } from './features/boot/ExperienceConfiguration'
+import { EndingExperience } from './features/ending/EndingExperience'
 import { PostInstallationExperience } from './features/boot/PostInstallationExperience'
 import { BootExperience } from './features/boot/BootExperience'
 import SetupExperience from './features/setup/SetupExperience'
@@ -48,6 +49,7 @@ export default function App() {
   )}
     {phase === 'oobe' && <OOBEExperience />}
     {isShellPhase(phase) && (powerOn ? <PowerOn key={`${failedStarts}-${powerOn}`} from={powerOn} onDone={useSystemStore.getState().finishPowerOn} /> : fault ? activeShell === 'scarlett' ? <ScarlettFailure key={failedStarts} fault={fault} /> : <StartupFailure key={failedStarts} fault={fault} /> : <MShellHost />)}
+    {phase === 'ending' && <EndingExperience />}
     <RecoveryHost />
   </>
 }

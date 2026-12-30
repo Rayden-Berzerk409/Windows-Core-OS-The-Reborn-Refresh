@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 
+import { keep } from '../../../core/state/keep'
 import { useSystemStore } from '../../../core/state/system.store'
 import { isDialog } from './desktop.types'
 import type {
@@ -87,12 +88,13 @@ function initialData(): DesktopData {
   }
 }
 
-let counter = 0
+/* It goes on after a reload without repeating the numbers it already gave. */
+let counter = Date.now()
 const nextId = (kind: string) => `${kind}-${++counter}`
 const top = (windows: readonly ShellWindow[]) =>
   windows.reduce((highest, item) => Math.max(highest, item.z), 0)
 
-/* Session state of the virtual desktop. It is never persisted. */
+/* Session state of the virtual desktop. See what is kept at the end. */
 export const useDesktopStore = create<DesktopData & DesktopActions>()((set, get) => ({
   ...initialData(),
 
@@ -222,3 +224,8 @@ useSystemStore.subscribe((state, previous) => {
   useDesktopStore.getState().reset()
 })
 
+/* The settings and the files stay in the computer; the open windows do not. */
+keep('desktop', useDesktopStore, ({ theme, volume, brightness, toggles, notes, files, installs, pinnedSites }) =>
+  ({ theme, volume, brightness, toggles, notes, files, installs, pinnedSites }), {
+  unpack: saved => ({ ...saved, installs: Object.fromEntries(Object.keys(saved.installs ?? {}).map(id => [id, 'installed'])) }),
+})
