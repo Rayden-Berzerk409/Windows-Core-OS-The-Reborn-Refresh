@@ -15,7 +15,7 @@ import { useOOBEStore } from '../../core/oobe.store'
 import { AccountScreenLayout } from '../account/AccountScreenLayout'
 import { AccountPicture } from './AccountPicture'
 import { DisclosureLink } from './DisclosureLink'
-import { formatBackupDate, simulatedBackups } from './simulated-backups'
+import { formatBackupDate, useBackups } from './simulated-backups'
 
 import './services.css'
 
@@ -36,7 +36,7 @@ function useAccountName(): string {
 
 function BackupSummary({ index }: { index: number }) {
   const { t, i18n } = useTranslation('oobe')
-  const { name, daysAgo } = simulatedBackups[index]
+  const { name, daysAgo, shells } = useBackups()[index]
 
   return (
     <>
@@ -51,6 +51,7 @@ function BackupSummary({ index }: { index: number }) {
           {t('restore.lastBackup', {
             date: formatBackupDate(daysAgo, i18n.resolvedLanguage ?? 'en'),
           })}
+          {shells && <><br />{t('restore.shells', { shells })}</>}
         </small>
       </span>
     </>
@@ -124,6 +125,7 @@ export function RestoreDeviceScreen() {
   const { t } = useTranslation('oobe')
   const group = useId()
   const { setServices, next, back } = useOOBEStore.getState()
+  const backups = useBackups()
 
   const [selected, setSelected] = useState(
     () => useOOBEStore.getState().services.backup ?? 0,
@@ -158,7 +160,7 @@ export function RestoreDeviceScreen() {
         role="radiogroup"
         aria-label={t('restore.choose')}
       >
-        {simulatedBackups.map((backup, index) => (
+        {backups.map((backup, index) => (
           <label
             key={backup.name}
             className="wcos-oobe-choice wcos-oobe-backup"

@@ -27,14 +27,17 @@ import ptBRDesktop from './locales/pt-BR/desktop.json'
 import esAruba from './locales/es/aruba.json'
 import esKiosk from './locales/es/kiosk.json'
 import esOasis from './locales/es/oasis.json'
+import esRecovery from './locales/es/recovery.json'
 import esScarlett from './locales/es/scarlett.json'
 import enAruba from './locales/en/aruba.json'
 import enKiosk from './locales/en/kiosk.json'
 import enOasis from './locales/en/oasis.json'
+import enRecovery from './locales/en/recovery.json'
 import enScarlett from './locales/en/scarlett.json'
 import ptBRAruba from './locales/pt-BR/aruba.json'
 import ptBRKiosk from './locales/pt-BR/kiosk.json'
 import ptBROasis from './locales/pt-BR/oasis.json'
+import ptBRRecovery from './locales/pt-BR/recovery.json'
 import ptBRScarlett from './locales/pt-BR/scarlett.json'
 
 export const supportedLanguages = [
@@ -102,6 +105,7 @@ export const i18nReady = i18n
     scarlett: esScarlett,
     kiosk: esKiosk,
     oasis: esOasis,
+    recovery: esRecovery,
   },
 
   en: {
@@ -116,6 +120,7 @@ export const i18nReady = i18n
     scarlett: enScarlett,
     kiosk: enKiosk,
     oasis: enOasis,
+    recovery: enRecovery,
   },
 
   'pt-BR': {
@@ -130,6 +135,7 @@ export const i18nReady = i18n
     scarlett: ptBRScarlett,
     kiosk: ptBRKiosk,
     oasis: ptBROasis,
+    recovery: ptBRRecovery,
   },
 },
 
@@ -151,6 +157,7 @@ export const i18nReady = i18n
   'scarlett',
   'kiosk',
   'oasis',
+  'recovery',
 ],
 
     defaultNS: 'common',

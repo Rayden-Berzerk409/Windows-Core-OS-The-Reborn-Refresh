@@ -72,7 +72,7 @@ export function Kiosk() {
         <div className="ki-power">
           <button type="button" title={t('desktop:access.power')} aria-label={t('desktop:access.power')} aria-expanded={power} onClick={() => setPower(!power)}><Power24Regular /><span>{t('desktop:access.power')}</span></button>
           {power && <div className="ki-flyout">
-            <button type="button" onClick={() => powerShell('restart')}>{t('power.restart')}</button>
+            <button type="button" data-restart="ask" onClick={() => powerShell('restart')}>{t('power.restart')}</button>
             <button type="button" onClick={() => powerShell('shutdown')}>{t('power.off')}</button></div>}
         </div>
       </nav>}

@@ -198,7 +198,9 @@ export default function SetupExperience() {
   }
 
   function handleRecoveryRequest() {
-    console.info('[WCOS Setup] Recovery requested')
+    controller.cancel()
+    if (timer.current !== null) cancelValidation()
+    useSystemStore.getState().enterRecovery('setup')
   }
 
   /* PRODUCT KEY MANAGEMENT */

@@ -122,7 +122,7 @@
       "efi": "System",
       "msr": "MSR (Reserved)",
       "systemReserved": "System Reserved",
-      "recovery": "Recovery",
+      "recovery": "Core Recovery",
       "unallocatedType": "Unallocated",
       "reserved": "Reserved metadata"
     },

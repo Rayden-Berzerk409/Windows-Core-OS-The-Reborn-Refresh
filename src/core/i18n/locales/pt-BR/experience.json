@@ -56,5 +56,6 @@
     "loaded": "Fonte local carregada — 30 FPS.",
     "error": "Não foi possível carregar a fonte; renderizador anterior mantido.",
     "loading": "Carregando fonte local…"
-  }
+  },
+  "bootMenu": "Menu de inicialização"
 }

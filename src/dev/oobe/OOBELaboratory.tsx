@@ -3,16 +3,9 @@ import { useEffect, useState } from 'react'
 import { useSystemEnvironment } from '../../core/services/useSystemEnvironment'
 import { useSystemStore } from '../../core/state/system.store'
 
-import { PostInstallationExperience } from '../../features/boot/PostInstallationExperience'
-import { RestartTransition } from '../../features/lifecycle/RestartTransition'
+import App from '../../App'
 import { loadLocalBootFont } from '../../features/boot/components/boot-font.service'
 import { handoverCompletedOOBE } from '../../features/oobe/core/oobe-handover'
-import { MShellHost } from '../../features/mshell/MShellHost'
-import { isShellPhase } from '../../core/shell-session/shell-session.policy'
-import { OOBEExperience } from '../../features/oobe/OOBEExperience'
-import {
-  initializeOOBESessionLifecycle,
-} from '../../features/oobe/core/oobe-session-lifecycle'
 import { useOOBEStore } from '../../features/oobe/core/oobe.store'
 import type { ShellId } from '../../core/types/system.types'
 import type { OOBEScreenId } from '../../features/oobe/core/oobe.types'
@@ -81,8 +74,6 @@ export function OOBELaboratory() {
   const [visit, setVisit] = useState(0)
   const [collapsed, setCollapsed] = useState(false)
 
-  const phase = useSystemStore(state => state.phase)
-  const bootSession = useSystemStore(state => state.bootSession)
   const preferences = useSystemStore(state => state.preferences)
   const { setPreference, setDisplayLanguage } = useSystemStore.getState()
   const screen = useOOBEStore(state => state.currentScreen)
@@ -100,8 +91,6 @@ export function OOBELaboratory() {
     setVisit(current => current + 1)
   }
 
-  useEffect(() => initializeOOBESessionLifecycle(), [])
-
   // After BypassNRO the OOBE begins again without Internet.
   useEffect(() => useSystemStore.subscribe((state, previous) => {
     if (previous.phase !== 'oobe' || state.phase !== 'restart') return
@@ -110,10 +99,7 @@ export function OOBELaboratory() {
 
   return (
     <>
-      {phase === 'oobe' && <OOBEExperience key={visit} />}
-      {phase === 'restart' && <RestartTransition />}
-      {phase === 'boot' && bootSession && <PostInstallationExperience session={bootSession} />}
-      {isShellPhase(phase) && <MShellHost key={visit} />}
+      <App key={visit} />
 
       <aside className="wcos-lab" aria-label="Laboratorio del OOBE">
         <button

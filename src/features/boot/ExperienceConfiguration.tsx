@@ -97,6 +97,6 @@ export function ExperienceConfiguration() {
         <aside className="wcos-hub-preview"><h2>{t('preview')}</h2><div className="wcos-hub-screen" style={{ '--hub-oem-ratio': oemWidths[preferences.oemProfile] / 10.8 } as CSSProperties}><BootBranding oem={preferences.oemProfile} dellLogoVariant={preferences.dellLogoVariant} /></div><h3>{oemCatalog[preferences.oemProfile]}</h3><p>{t(`profiles.${storage}`)} · {t(`modes.${preferences.experienceMode}`)}</p><p>{t('simulated')}</p></aside>
       </div>
     </div>
-    <footer className="wcos-hub-footer"><button type="button" onClick={restoreDefaults} disabled={loadingFont}>{t('restore')}</button><button type="button" className="wcos-hub-primary" disabled={loadingFont} onClick={() => start(storage)}>{t('power')}</button></footer>
+    <footer className="wcos-hub-footer"><button type="button" onClick={restoreDefaults} disabled={loadingFont}>{t('restore')}</button><button type="button" disabled={loadingFont} onClick={() => useSystemStore.getState().openFirmware(storage)}>{t('bootMenu')}</button><button type="button" className="wcos-hub-primary" disabled={loadingFont} onClick={() => start(storage)}>{t('power')}</button></footer>
   </main>
 }

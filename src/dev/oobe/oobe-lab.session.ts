@@ -63,6 +63,7 @@ export function openLaboratoryScreen(
   useSystemStore.setState({
     installedShellSession: null,
     mshellJob: null, mshellSwap: null, mshellNotices: [], mshellBackups: [], mshellHidden: [],
+    recoveryEntry: null, recoveryRequest: null, faults: [], failedStarts: 0, previousInstallation: null, powerOn: null,
     activeShell: null,
     phase: 'oobe',
     bootSession: null,

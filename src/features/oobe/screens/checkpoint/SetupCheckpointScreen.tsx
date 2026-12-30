@@ -14,12 +14,13 @@ import {
 import { useSystemStore } from '../../../../core/state/system.store'
 import { useOOBEStore } from '../../core/oobe.store'
 
-import { simulatedBackups } from '../services/simulated-backups'
+import { useBackups } from '../services/simulated-backups'
 
 import { OOBELayout } from '../../components/OOBELayout'
 import { OOBEActionBar } from '../../components/OOBEActionBar'
 
 export function SetupCheckpointScreen() {
+  const backups = useBackups()
   const { t, i18n } = useTranslation('oobe')
 
   const configuration = useOOBEStore(
@@ -149,7 +150,7 @@ export function SetupCheckpointScreen() {
             <dd>
               {backup === null
                 ? t('checkpoint.newDevice')
-                : simulatedBackups[backup].name}
+                : backups[backup].name}
             </dd>
           </>
         )}

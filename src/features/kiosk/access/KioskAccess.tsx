@@ -52,7 +52,7 @@ export function KioskLock() {
           <span className="ki-power">
             <button type="button" aria-label={t('desktop:access.power')} aria-expanded={power} onClick={() => setPower(!power)}><Power24Regular /></button>
             {power && <span className="ki-flyout">
-              <button type="button" onClick={() => powerShell('restart')}>{t('power.restart')}</button>
+              <button type="button" data-restart="ask" onClick={() => powerShell('restart')}>{t('power.restart')}</button>
               <button type="button" onClick={() => powerShell('shutdown')}>{t('power.off')}</button></span>}
           </span>
         </span>

@@ -6,7 +6,7 @@ import {
   Clock20Regular, Color20Regular, DarkTheme20Regular, Desktop20Regular, Info20Regular,
   Keyboard20Regular, Laptop20Regular, LocalLanguage20Regular, PaintBrush20Regular, Person20Regular,
   Search16Regular, ShieldTask20Regular, Speaker220Regular, Wifi120Regular,
-  WindowMultipleSwap20Regular,
+  WindowMultipleSwap20Regular, Wrench20Regular,
 } from '@fluentui/react-icons'
 
 import defaultPicture from '../../../assets/oobe/default-account-picture.svg'
@@ -22,6 +22,7 @@ import { NetworkList } from '../desktop/NetworkList'
 import { extraApps, startApps, useInstalledApps } from '../desktop/shell-apps'
 import { systemInfo } from '../core/system-info'
 import { ExperiencesPage } from '../../mshell/ExperiencesPage'
+import { RecoveryPage } from '../../recovery/RecoveryPage'
 import { Card } from './SettingsCard'
 import { TitleBar } from '../desktop/TitleBar'
 
@@ -32,7 +33,7 @@ const sections = [
   ['update', ArrowSync24Regular],
 ] as const
 
-const subpages = ['display', 'sound', 'notifications', 'experiences', 'about'] as const
+const subpages = ['display', 'sound', 'notifications', 'experiences', 'recovery', 'about'] as const
 type SectionId = typeof sections[number][0]
 type PageId = SectionId | typeof subpages[number]
 const pageIds: readonly string[] = [...sections.map(([id]) => id), ...subpages]
@@ -115,6 +116,7 @@ export function SettingsApp({ window: win }: { window: ShellWindow }) {
         {card('notifications', <Alert20Regular />)}
         <Card icon={<Battery1020Regular />} title={t('settings.battery')} body={t('settings.batteryBody')} />
         {card('experiences', <WindowMultipleSwap20Regular />)}
+        {card('recovery', <Wrench20Regular />)}
         {card('about', <Info20Regular />)}
       </>
       case 'display': return <>
@@ -128,6 +130,7 @@ export function SettingsApp({ window: win }: { window: ShellWindow }) {
       case 'notifications': return <Card icon={<Alert20Regular />} title={t('quick.focus')} body={t('settings.focusBody')}>
         <Switch label={t('quick.focus')} checked={toggles.focus} onChange={() => toggle('focus')} /></Card>
       case 'experiences': return <ExperiencesPage />
+      case 'recovery': return <RecoveryPage />
       case 'about': return <>
         <Card icon={<Laptop20Regular />} title={deviceName ?? ''} body={t('settings.virtual')} />
         <section className="x10-specs"><h3>{t('settings.specs')}</h3><dl>

@@ -3,6 +3,7 @@ import { useSystemStore } from '../../core/state/system.store'
 import { useSystemEnvironment } from '../../core/services/useSystemEnvironment'
 import { useBootLifecycle } from './useBootLifecycle'
 import { BootBranding } from './components/BootBranding'
+import { BootHint } from './components/BootHint'
 import { WindowsLoadingRing } from './components/WindowsLoadingRing'
 import { SetupCommandFlash } from './components/SetupCommandFlash'
 import './BootExperience.css'
@@ -16,6 +17,7 @@ export function BootExperience({ session }: { session: BootSession }) {
   const showRing = installation && (stage === 'boot-manager-loading' || stage === 'winpe-initialization')
   return <main className="wcos-boot-surface" data-stage={installation ? stage : session.context}>
     {showLogo && <BootBranding oem={session.oem} dellLogoVariant={session.dellLogoVariant} />}
+    {stage === 'oem-power-on' && <BootHint oem={session.oem} />}
     {showRing && <WindowsLoadingRing reducedMotion={reducedMotion} />}
     {installation && stage === 'setup-command-flash' && <SetupCommandFlash />}
     <span className="wcos-boot-sr" role="status">{installation ? stage : 'Installed system — pending implementation'}</span>

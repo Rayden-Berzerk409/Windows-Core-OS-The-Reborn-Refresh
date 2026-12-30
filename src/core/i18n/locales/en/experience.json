@@ -56,5 +56,6 @@
     "loaded": "Local font loaded — 30 FPS.",
     "error": "Font could not be loaded; previous renderer retained.",
     "loading": "Loading local font…"
-  }
+  },
+  "bootMenu": "Boot menu"
 }

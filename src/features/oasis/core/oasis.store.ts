@@ -9,7 +9,7 @@ import { useOasisSetup } from './oasis.setup'
 
 export const oasisAppIds = ['edge', 'holograms', 'guides', 'photos', 'settings', 'mail', 'calendar', 'feedback', 'tips'] as const
 export type OasisAppId = typeof oasisAppIds[number]
-export type SettingsPage = 'space' | 'system' | 'voice' | 'headset' | 'account' | 'about'
+export type SettingsPage = 'space' | 'system' | 'voice' | 'headset' | 'account' | 'recovery' | 'about'
 
 /* A window of the world. Its angles are seen from where the visitor stands. */
 export interface Slate {
@@ -166,5 +166,6 @@ useSystemStore.subscribe((state, previous) => {
   if (state.installedShellSession === previous.installedShellSession) return
   // Changing the shell keeps the installation; anything else is a new one.
   if (previous.mshellSwap && !state.mshellSwap && state.installedShellSession) return
+  if (previous.phase === 'recovery' && state.installedShellSession) return
   useOasisStore.getState().reset()
 })

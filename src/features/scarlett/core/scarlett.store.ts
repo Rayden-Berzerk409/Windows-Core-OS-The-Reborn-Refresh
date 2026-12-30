@@ -162,5 +162,6 @@ useSystemStore.subscribe((state, previous) => {
   if (state.installedShellSession === previous.installedShellSession) return
   // Changing the shell keeps the installation; anything else is a new one.
   if (previous.mshellSwap && !state.mshellSwap && state.installedShellSession) return
+  if (previous.phase === 'recovery' && state.installedShellSession) return
   useScarlettStore.getState().reset()
 })

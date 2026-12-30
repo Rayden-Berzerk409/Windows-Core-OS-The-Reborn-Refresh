@@ -30,6 +30,7 @@ export type SystemPhase =
   | 'signin'
   | 'desktop'
   | 'recovery'
+  | 'firmware'
   | 'shutdown'
   | 'restart'
   | 'shell-transition'

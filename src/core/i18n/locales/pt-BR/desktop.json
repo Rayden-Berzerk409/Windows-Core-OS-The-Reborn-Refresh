@@ -251,14 +251,16 @@
       "sound": "Som",
       "notifications": "Notificações",
       "about": "Sobre",
-      "experiences": "Gerenciar suas experiências do Windows"
+      "experiences": "Gerenciar suas experiências do Windows",
+      "recovery": "Recuperação"
     },
     "hints": {
       "display": "Brilho, luz noturna",
       "sound": "Nível de volume",
       "notifications": "Assistente de foco",
       "about": "Especificações do computador virtual",
-      "experiences": "Mudar, ocultar ou desinstalar shells"
+      "experiences": "Mudar, ocultar ou desinstalar shells",
+      "recovery": "Core Recovery, inicialização avançada"
     },
     "battery": "Bateria",
     "batteryBody": "100%, conectado à energia",

@@ -221,7 +221,8 @@
       "apps": "Restore your favorite apps",
       "settings": "Use your new PC with your familiar existing settings",
       "passwords": "Your Windows and Edge passwords, remembered"
-    }
+    },
+    "shells": "Experiences: {{shells}}"
   },
   "personalization": {
     "title": "Let's customize your experience",

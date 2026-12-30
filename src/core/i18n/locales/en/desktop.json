@@ -251,14 +251,16 @@
       "sound": "Sound",
       "notifications": "Notifications",
       "about": "About",
-      "experiences": "Manage your Windows experiences"
+      "experiences": "Manage your Windows experiences",
+      "recovery": "Recovery"
     },
     "hints": {
       "display": "Brightness, night light",
       "sound": "Volume level",
       "notifications": "Focus assist",
       "about": "Virtual PC specifications",
-      "experiences": "Switch, hide or uninstall shells"
+      "experiences": "Switch, hide or uninstall shells",
+      "recovery": "Core Recovery, advanced startup"
     },
     "battery": "Battery",
     "batteryBody": "100%, plugged in",

@@ -72,7 +72,7 @@ export function StartMenu() {
         <button type="button" onClick={leave(() => useSystemStore.getState().lockShell())}><LockClosed20Regular />{t('start.lock')}</button>
         <button type="button" aria-expanded={power} onClick={() => setPower(!power)}><Power20Regular />{t('desktop:access.power')}</button>
         {power && <span>
-          <button type="button" onClick={leave(() => useSystemStore.getState().powerShell('restart'))}>{t('desktop:power.restart.label')}</button>
+          <button type="button" data-restart="ask" onClick={leave(() => useSystemStore.getState().powerShell('restart'))}>{t('desktop:power.restart.label')}</button>
           <button type="button" onClick={leave(() => useSystemStore.getState().powerShell('shutdown'))}>{t('desktop:power.shutdown.label')}</button></span>}
       </aside>
     </section>

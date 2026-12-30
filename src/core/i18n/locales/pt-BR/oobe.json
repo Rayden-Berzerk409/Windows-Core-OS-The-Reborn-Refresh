@@ -221,7 +221,8 @@
       "apps": "Restaurar seus aplicativos favoritos",
       "settings": "Usar o novo computador com as configurações que você já conhece",
       "passwords": "Suas senhas do Windows e do Edge, lembradas"
-    }
+    },
+    "shells": "Experiências: {{shells}}"
   },
   "personalization": {
     "title": "Vamos personalizar sua experiência",

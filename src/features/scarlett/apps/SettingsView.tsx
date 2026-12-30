@@ -6,6 +6,7 @@ import { useSystemStore } from '../../../core/state/system.store'
 import { ButtonMapper } from '../../gamepad/ButtonMapper'
 import { ControllerArt } from '../../gamepad/ControllerArt'
 import { ExperiencesPage } from '../../mshell/ExperiencesPage'
+import { RecoveryPage } from '../../recovery/RecoveryPage'
 import { Card } from '../../shell/apps/SettingsCard'
 import { useDesktopStore } from '../../shell/core/desktop.store'
 import { systemInfo } from '../../shell/core/system-info'
@@ -15,7 +16,7 @@ import { background, backgroundIds } from '../core/scarlett.catalog'
 import { useScarlettStore } from '../core/scarlett.store'
 import { Sided } from './Views'
 
-const pages = ['general', 'personalization', 'accessories', 'network', 'video', 'power', 'accessibility', 'experiences', 'about'] as const
+const pages = ['general', 'personalization', 'accessories', 'network', 'video', 'power', 'accessibility', 'experiences', 'recovery', 'about'] as const
 type Page = typeof pages[number]
 const accents = ['#107c10', '#0078d4', '#7a43b6', '#c4314b', '#ca5010', '#5d5d5d']
 const videoModes = ['hz50', 'hz24', 'hdr', 'vrr', 'lowLatency', 'ycc'] as const
@@ -49,8 +50,8 @@ export function SettingsView({ page: asked }: { page: string }) {
     <Card title={title} body={body}><Switch label={title} checked={checked} onChange={onChange} /></Card>
 
   return <Sided title={t('views.settings')} tab={page} onTab={id => setPage(id as Page)}
-    tabs={Object.fromEntries(pages.map(id => [id, id === 'experiences' ? t('desktop:mshell.title') : t(`settings.pages.${id}`)]))}>
-    <h2>{page === 'experiences' ? t('desktop:settings.pages.experiences') : t(`settings.pages.${page}`)}</h2>
+    tabs={Object.fromEntries(pages.map(id => [id, id === 'experiences' ? t('desktop:mshell.title') : id === 'recovery' ? t('desktop:settings.pages.recovery') : t(`settings.pages.${id}`)]))}>
+    <h2>{page === 'experiences' || page === 'recovery' ? t(`desktop:settings.pages.${page}`) : t(`settings.pages.${page}`)}</h2>
     {page === 'general' && <>
       <Card title={t('settings.console')} body={deviceName} /><Card title={t('settings.account')} body={userAccount?.kind === 'local' ? userAccount.displayName : userAccount?.email} />
       <Card title={t('guide.volume')}><Slider label={t('guide.volume')} value={volume} onChange={value => desktop.update({ volume: value })} /></Card>
@@ -80,13 +81,14 @@ export function SettingsView({ page: asked }: { page: string }) {
       {toggle(t('settings.dim'), state.sleep, sleep => state.update({ sleep }), t('settings.dimBody'))}
       <Card title={t('settings.autoOff')}><select value={state.autoOff} aria-label={t('settings.autoOff')} onChange={event => state.update({ autoOff: Number(event.target.value) })}>
         <option value={0}>{t('settings.never')}</option>{[1, 2, 6].map(hours => <option key={hours} value={hours * 60}>{t('settings.hours', { count: hours })}</option>)}</select></Card>
-      <Card title={t('guide.restart')} onClick={() => powerShell('restart')} /><Card title={t('guide.off')} onClick={() => powerShell('shutdown')} />
+      <div data-restart="ask"><Card title={t('guide.restart')} onClick={() => powerShell('restart')} /></div><Card title={t('guide.off')} onClick={() => powerShell('shutdown')} />
     </>}
     {page === 'accessibility' && <>
       {toggle(t('desktop:settings.motion'), preferences.motion !== 'reduced', on => setPreference('motion', on ? 'full' : 'reduced'))}
       <Card title={t('settings.control')} body={t('accessories.keyboard')} />
     </>}
     {page === 'experiences' && <ExperiencesPage />}
+    {page === 'recovery' && <RecoveryPage />}
     {page === 'about' && <>
       <Card title={t('desktop:settings.edition')} body={`${systemInfo.product} · Scarlett`} /><Card title={t('settings.build')} body={systemInfo.build} />
       <p>{t('settings.notice')}</p><p>{t('desktop:winver.about')}</p>

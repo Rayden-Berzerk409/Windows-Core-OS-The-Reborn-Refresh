@@ -48,11 +48,11 @@ export function QuickStatus() {
         <Switch label={t('desktop:settings.motion')} checked={preferences.motion !== 'reduced'} onChange={on => setPreference('motion', on ? 'full' : 'reduced')} />
         <Switch label={t('desktop:settings.transparency')} checked={preferences.transparency} onChange={on => setPreference('transparency', on)} /></>}
       {(page === 'restart' || page === 'shutdown') && <><p>{t(`panel.${page}Body`)}</p>
-        <button type="button" data-primary onClick={() => powerShell(page)}>{t(`desktop:power.${page}.label`)}</button></>}
-      <button type="button" onClick={() => setPage(null)}>{t('desktop:window.back')}</button>
+        <button type="button" data-primary data-restart={page === 'restart' ? 'yes' : undefined} onClick={() => powerShell(page)}>{t(`desktop:power.${page}.label`)}</button></>}
+      <button type="button" data-restart="no" onClick={() => setPage(null)}>{t('desktop:window.back')}</button>
     </div> : <div className="aruba-panel-tiles">
       <button type="button" aria-pressed={quiet} onClick={() => desktop.toggle('focus')}><WeatherMoon24Regular />{t('panel.quiet')}</button>
-      <button type="button" onClick={() => setPage('restart')}><ArrowCounterclockwise24Regular />{t('desktop:power.restart.label')}</button>
+      <button type="button" data-restart="ask" onClick={() => setPage('restart')}><ArrowCounterclockwise24Regular />{t('desktop:power.restart.label')}</button>
       <button type="button" onClick={() => setPage('access')}><Accessibility24Regular />{t('desktop:settings.pages.accessibility')}</button>
       <button type="button" aria-pressed={theme === 'dark'} onClick={() => update({ theme: theme === 'dark' ? 'light' : 'dark' })}><DarkTheme24Regular />{t('panel.dark')}</button>
       <button type="button" onClick={() => setPage('network')}><Cloud24Regular />{t('desktop:settings.pages.network')}</button>

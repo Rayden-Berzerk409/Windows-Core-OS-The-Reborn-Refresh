@@ -12,6 +12,10 @@ import type { StorageProfileId, StorageTopology, StorageOperation, StorageOperat
 import type { SetupStorageState, StorageSelection, StorageSessionError, StorageSessionRejection } from '../types/system.types'
 
 
+import { createRecoverySlice, defaultRecoveryState } from './recovery.slice'
+import { blockingFault, FAILED_STARTS_LIMIT } from '../recovery'
+import type { RecoverySlice } from '../recovery'
+
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
@@ -178,7 +182,7 @@ function restartKeepingOOBE(
   }
 }
 
-interface SystemStore {
+export interface SystemStore extends RecoverySlice {
   userAccount: UserAccount | null
   privacySettings: PrivacySettings
   signInUserAccount: (account: UserAccount) => boolean
@@ -352,6 +356,9 @@ function isOOBEProvisioningAuthorized(
 export const useSystemStore = create<SystemStore>()(
   persist(
     (set, get) => ({
+      /* CORE RECOVERY WINPE */
+      ...createRecoverySlice(set, get),
+
       /* LICENSING & ACTIVATION */
 
       setupStorage: { ...defaultSetupStorage },
@@ -1054,14 +1061,19 @@ resetRegionalPreferences: () =>
         }
         const shells = { ...state.shells }
         if (state.activeShell) shells[state.activeShell] = 'ready'
+        // The first backup of the list is the one of the erased installation.
+        const restored = state.previousInstallation && snapshot.services.backup === 0 && state.userAccount.kind === 'microsoft'
+          ? state.previousInstallation.shells.filter(id => id !== shell) : []
+        for (const id of restored) shells[id] = 'ready'
         shells[shell] = 'active'
         set({
           installedShellSession,
-          mshellJob: null, mshellSwap: null, mshellNotices: [], mshellBackups: [], mshellHidden: [],
+          previousInstallation: null, faults: [], failedStarts: 0, recoveryRequest: null,
+          mshellJob: null, mshellSwap: null, mshellNotices: restored, mshellBackups: [], mshellHidden: [],
           preferences: { ...state.preferences, ...snapshot.regional },
           activeShell: shell,
           shells,
-          oobeResume: null,
+          oobeResume: null, powerOn: null,
           phase: 'shell-startup',
         })
         return true
@@ -1069,8 +1081,9 @@ resetRegionalPreferences: () =>
 
       finishShellStartup: () => {
         const state = get()
-        if (state.phase !== 'shell-startup' || !state.installedShellSession) return false
-        set({ phase: 'lockscreen' })
+        if (state.phase !== 'shell-startup' || state.powerOn || !state.installedShellSession ||
+            blockingFault(state.faults, state.activeShell)) return false
+        set({ phase: 'lockscreen', failedStarts: 0 })
         return true
       },
 
@@ -1111,7 +1124,9 @@ resetRegionalPreferences: () =>
           if (state.phase !== 'shutdown') return false
         } else if (state.phase !== 'desktop' && state.phase !== 'signin' &&
                    state.phase !== 'lockscreen') return false
-        set({ phase: action === 'shutdown' ? 'shutdown' : 'shell-startup' })
+        if (action === 'restart' && state.recoveryRequest) return get().enterRecovery(state.recoveryRequest)
+        if (action === 'start' && state.failedStarts >= FAILED_STARTS_LIMIT) return get().enterRecovery('failures')
+        set({ phase: action === 'shutdown' ? 'shutdown' : 'shell-startup', powerOn: action === 'shutdown' ? null : 'post', recoveryRequest: null })
         return true
       },
 
@@ -1203,7 +1218,9 @@ resetRegionalPreferences: () =>
         if (state.phase !== 'shell-transition' || state.mshellSwap !== expected ||
             !state.installedShellSession || state.activeShell !== expected.from ||
             state.shells[expected.target] !== 'ready') return false
-        set({ phase: expected.returnPhase, mshellSwap: null,
+        // A damaged shell has to start, and fail, before anyone can use it.
+        const blocked = !!blockingFault(state.faults, expected.target)
+        set({ phase: blocked ? 'shell-startup' : expected.returnPhase, powerOn: blocked ? 'post' : null, mshellSwap: null,
           installedShellSession: { ...state.installedShellSession, shell: expected.target },
           activeShell: expected.target,
           shells: { ...state.shells, [expected.from]: 'ready', [expected.target]: 'active' },
@@ -1262,6 +1279,7 @@ resetRegionalPreferences: () =>
 
       resetSystem: () =>
         set({
+          ...defaultRecoveryState,
           oobeProvisioningPolicy:
       createOOBEProvisioningPolicy(),
           userAccount: null,

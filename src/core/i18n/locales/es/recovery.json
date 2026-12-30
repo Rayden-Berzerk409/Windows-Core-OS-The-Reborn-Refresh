@@ -1,0 +1,692 @@
+{
+  "language": "Idioma",
+  "version": "versión {{version}}",
+  "close": "Cerrar",
+  "cancel": "Cancelar",
+  "continue": "Continuar",
+  "back": "Atrás",
+  "refresh": "Actualizar",
+  "delete": "Eliminar",
+  "restartNow": "Reiniciar ahora",
+  "boot": {
+    "loading": "Iniciando Core Recovery WinPE",
+    "memory": "Iniciando Core Recovery desde la memoria",
+    "preparing": "Preparando la reparación automática",
+    "diagnosing": "Diagnosticando el equipo"
+  },
+  "stop": {
+    "title": "Windows Core OS tuvo un problema al iniciar y necesita reiniciarse. Volveremos a intentarlo.",
+    "progress": "{{percent}} % completado",
+    "code": "Código de detención:",
+    "source": "Componente:"
+  },
+  "firmware": {
+    "title": "Menú de arranque",
+    "body": "Elige desde dónde iniciar este equipo.",
+    "empty": "No se encontró ningún sistema operativo en los discos de este equipo.",
+    "partition": "Partición de recuperación protegida",
+    "media": "Medio de instalación",
+    "usb": "Entorno de rescate independiente, en una unidad USB",
+    "cloud": "Recuperación por Internet",
+    "cloudHint": "{{oem}} descarga Core Recovery y lo inicia en la memoria",
+    "cloudBody": "Conéctate a una red. Core Recovery se descargará y se iniciará en la memoria, sin usar los discos.",
+    "start": "Descargar e iniciar",
+    "size": "{{percent}} % de 512 MB",
+    "steps": {
+      "connect": "Conectando con el servicio de recuperación",
+      "download": "Descargando Core Recovery",
+      "verify": "Comprobando la firma",
+      "memory": "Cargando en la memoria"
+    },
+    "mediaAsk": "¿Iniciar el programa de instalación?",
+    "mediaBody": "Este equipo tiene Windows Core OS. Al iniciar desde el medio de instalación, la simulación abandona la instalación actual.",
+    "mediaGo": "Iniciar la instalación",
+    "exit": "Salir y continuar",
+    "help": "↑ ↓ Mover   ·   Entrar: seleccionar   ·   Esc: volver",
+    "setup": "Configuración de UEFI",
+    "setupBody": "Información y arranque de este equipo.",
+    "interrupt": "Menú de inicio",
+    "interruptBody": "El inicio se ha detenido. Elige cómo continuar.",
+    "exitSetup": "Salir y reiniciar",
+    "facts": {
+      "computer": "Equipo",
+      "processor": "Procesador",
+      "memory": "Memoria",
+      "mode": "Modo de arranque",
+      "secure": "Arranque seguro",
+      "on": "Activado",
+      "order": "Orden de arranque"
+    }
+  },
+  "status": {
+    "empty": "No hay ninguna instalación de Windows Core OS en este equipo.",
+    "good": "No se detectaron problemas en Windows Core OS.",
+    "shell": "{{shell}} no puede iniciarse.",
+    "core": "El núcleo de Windows Core OS está dañado.",
+    "fix": "Reparar"
+  },
+  "health": {
+    "good": "Sin problemas",
+    "bad": "Dañado"
+  },
+  "power": {
+    "title": "Energía",
+    "restart": "Reiniciar",
+    "continue": "Continuar en {{shell}}",
+    "other": "Iniciar con {{shell}}",
+    "firmware": "Menú de arranque UEFI",
+    "off": "Apagar"
+  },
+  "center": {
+    "title": "Centro de recuperación",
+    "body": "Repara, restaura o reinstala tu experiencia Windows.",
+    "actions": "Opciones de recuperación",
+    "utilities": "Herramientas",
+    "windows": "Ventanas abiertas"
+  },
+  "origin": {
+    "settings": "Iniciado desde Configuración",
+    "shift": "Iniciado con Mayús + Reiniciar",
+    "f8": "Iniciado con F8",
+    "failures": "Iniciado tras varios arranques fallidos",
+    "setup": "Iniciado desde el programa de instalación",
+    "usb": "Iniciado desde una unidad USB",
+    "cloud": "Iniciado por Internet, en la memoria",
+    "partition": "Iniciado desde la partición de recuperación"
+  },
+  "window": {
+    "minimize": "Minimizar",
+    "maximize": "Maximizar",
+    "restore": "Restaurar"
+  },
+  "unlock": {
+    "title": "Confirma que eres tú",
+    "body": "Esta herramienta accede a la instalación de Windows Core OS de este equipo."
+  },
+  "tools": {
+    "startup": {
+      "title": "Reparación de inicio",
+      "body": "Busca y corrige lo que impide que Windows Core OS se inicie."
+    },
+    "shells": {
+      "title": "Recuperación de shells",
+      "body": "Repara una sola experiencia, sin tocar las demás ni tus archivos."
+    },
+    "restore": {
+      "title": "Restaurar sistema",
+      "body": "Vuelve a un punto anterior a una actualización o a un controlador."
+    },
+    "reinstall": {
+      "title": "Reinstalar Windows",
+      "body": "Carga una imagen de recuperación y reinstala Windows Core OS."
+    },
+    "edge": {
+      "title": "Microsoft Edge",
+      "body": "Descarga imágenes y busca ayuda"
+    },
+    "disks": {
+      "title": "Administración de discos",
+      "body": "Discos, particiones y volúmenes"
+    },
+    "devices": {
+      "title": "Administrador de dispositivos",
+      "body": "Hardware y controladores"
+    },
+    "console": {
+      "title": "Símbolo del sistema",
+      "body": "DISM, SFC, Diskpart y bootrec"
+    },
+    "updates": {
+      "title": "Instalar actualización",
+      "body": "Paquetes MSU y CAB sin conexión"
+    },
+    "files": {
+      "title": "Rescatar archivos",
+      "body": "Copia tus carpetas a una unidad USB"
+    },
+    "logs": {
+      "title": "Registros",
+      "body": "Errores y acciones de recuperación"
+    },
+    "firmware": {
+      "title": "Firmware UEFI",
+      "body": "Elegir otro dispositivo de arranque"
+    }
+  },
+  "empty": {
+    "title": "No se encontró Windows Core OS",
+    "body": "Este equipo no tiene ninguna instalación que reparar. Puedes instalar Windows con una imagen de recuperación."
+  },
+  "startup": {
+    "intro": "Reparación de inicio comprueba el equipo desde el disco hasta los shells.",
+    "start": "Comenzar",
+    "steps": {
+      "disk": "Comprobar los discos",
+      "boot": "Comprobar el arranque",
+      "core": "Comprobar el núcleo",
+      "shells": "Comprobar los shells instalados",
+      "drivers": "Comprobar los controladores"
+    },
+    "found": "Se encontró la causa",
+    "shell": "Los archivos de {{shell}} están dañados. El resto de Windows Core OS funciona, así que basta con recuperar ese shell.",
+    "core": "Los componentes compartidos del núcleo están dañados. Ningún shell podrá iniciarse hasta repararlos.",
+    "repair": "Ver cómo repararlo",
+    "good": "No se encontraron problemas",
+    "goodBody": "Windows Core OS puede iniciarse con normalidad.",
+    "interrupted": "El arranque se interrumpió varias veces, pero la instalación está en buen estado."
+  },
+  "shells": {
+    "core": "Núcleo de Windows",
+    "targets": "Qué quieres recuperar",
+    "intro": "No se detectaron problemas aquí. Aun así, puedes ejecutar una reparación.",
+    "introBad": "Empieza por el nivel sugerido. Si no basta, continúa con el siguiente.",
+    "level": "Nivel {{level}}",
+    "suggested": "Sugerido",
+    "run": "Ejecutar",
+    "onlyCore": "Solo para el núcleo",
+    "onlyShell": "Solo para shells",
+    "levels": {
+      "1": {
+        "title": "Reparar el shell",
+        "body": "Comprueba la integridad de sus archivos y repara su configuración. Conserva todo."
+      },
+      "2": {
+        "title": "Reaprovisionar el shell",
+        "body": "Vuelve a crear el shell con la base local y sus paquetes. Conserva tu cuenta y tus archivos."
+      },
+      "3": {
+        "title": "Reparar el núcleo",
+        "body": "Repara los componentes compartidos, los servicios y los archivos del sistema con DISM y SFC."
+      },
+      "4": {
+        "title": "Reinstalar el núcleo",
+        "body": "Reemplaza el núcleo con una imagen de recuperación. Conserva cuenta, archivos y shells."
+      },
+      "5": {
+        "title": "Instalación limpia",
+        "body": "Borra el sistema y ejecuta el programa de instalación desde la imagen de recuperación."
+      }
+    },
+    "steps": {
+      "1": [
+        "Comprobar la integridad",
+        "Reparar los archivos dañados",
+        "Restablecer la configuración"
+      ],
+      "2": [
+        "Guardar la configuración",
+        "Leer la base local",
+        "Instalar los paquetes del shell",
+        "Registrar el shell"
+      ],
+      "3": [
+        "Examinar los componentes",
+        "DISM: restaurar la imagen",
+        "SFC: reparar los archivos del sistema",
+        "Reiniciar los servicios"
+      ]
+    },
+    "fixed": "{{name}} está reparado",
+    "fixedBody": "Al reiniciar tendrás que iniciar sesión, como siempre.",
+    "failed": "Este nivel no pudo reparar {{name}}",
+    "failedBody": "El daño es más profundo. Continúa con el siguiente nivel.",
+    "healthy": "{{name}} no tenía problemas",
+    "healthyBody": "Se comprobaron todos los archivos y no hizo falta cambiar ninguno.",
+    "askTitle": "¿Reaprovisionar {{name}}?",
+    "askBody": "El shell se creará de nuevo y volverá a su configuración inicial. Tu cuenta, tus archivos y los demás shells no cambian."
+  },
+  "restore": {
+    "intro": "Restaura los archivos y la configuración del sistema a un momento anterior. Tus documentos no cambian.",
+    "points": {
+      "batch": "Antes de la actualización por lotes",
+      "driver": "Instalación de un controlador",
+      "setup": "Primer inicio de Windows Core OS"
+    },
+    "kinds": {
+      "batch": "Punto crítico, automático",
+      "driver": "Instalación",
+      "setup": "Sistema"
+    },
+    "affected": "Qué se verá afectado",
+    "affectedBody": "El núcleo y estos shells: {{shells}}. Quizá debas instalar de nuevo las actualizaciones posteriores.",
+    "start": "Restaurar",
+    "askTitle": "¿Restaurar el sistema?",
+    "askBody": "Una vez iniciada, la restauración no se puede interrumpir.",
+    "working": "Restaurando el sistema. No apagues el equipo.",
+    "steps": {
+      "files": "Restaurar los archivos del sistema",
+      "registry": "Restaurar el registro",
+      "shells": "Restaurar los shells",
+      "finish": "Finalizar"
+    },
+    "done": "Sistema restaurado",
+    "doneBody": "Reinicia para volver a Windows Core OS.",
+    "failed": "No se pudo restaurar el sistema",
+    "failedBody": "El núcleo está demasiado dañado para usar un punto de restauración. Prueba con un nivel superior."
+  },
+  "reinstall": {
+    "intro": "Carga una imagen de recuperación desde una unidad USB. No hace falta que la unidad sea de arranque.",
+    "usb": "Almacenamiento extraíble",
+    "image": "Imagen de recuperación",
+    "none": "No hay ninguna imagen en la unidad USB.",
+    "edge": "Descargar con Microsoft Edge",
+    "direct": "Descargar directamente",
+    "offline": "Conéctate a una red para descargar la imagen.",
+    "verify": "Comprobar imagen de recuperación",
+    "steps": {
+      "verify": "Comprobar la integridad y la firma de la imagen",
+      "mount": "Montar la ISO como unidad virtual",
+      "locate": "Buscar el programa de instalación",
+      "environment": "Preparar el entorno de instalación"
+    },
+    "wrong": "La imagen no es compatible",
+    "wrongBody": "Es para equipos ARM64 y este equipo usa x64. Descarga la imagen x64.",
+    "mounted": "La imagen está montada en la unidad H:",
+    "how": "Cómo reinstalar",
+    "keep": "Reinstalar el núcleo",
+    "keepBody": "Conserva tu cuenta, tus archivos y tus shells.",
+    "clean": "Instalación limpia",
+    "cleanBody": "Abre el programa de instalación. Después podrás recuperar tus shells desde tu cuenta Microsoft.",
+    "sure": "Entiendo que la instalación actual y sus archivos se borrarán.",
+    "rescue": "Rescatar mis archivos antes",
+    "keepGo": "Reinstalar",
+    "cleanGo": "Abrir el programa de instalación",
+    "apply": {
+      "image": "Aplicar la imagen del núcleo",
+      "files": "Conservar cuentas y archivos",
+      "shells": "Volver a registrar los shells",
+      "boot": "Reparar el arranque"
+    },
+    "done": "El núcleo se reinstaló",
+    "doneBody": "Tu cuenta, tus archivos y tus shells siguen aquí.",
+    "starting": "Iniciando el programa de instalación"
+  },
+  "drives": {
+    "E": "USB Recovery",
+    "X": "Memoria (WinPE)",
+    "free": "{{free}} disponibles"
+  },
+  "edge": {
+    "simulated": "Página simulada",
+    "download": "Descargar",
+    "home": "Inicio",
+    "forward": "Adelante",
+    "address": "Buscar o escribir una dirección web",
+    "downloads": "Descargas",
+    "offline": "Elige una red para navegar.",
+    "homeBody": "Una versión mínima de Edge para descargar imágenes, actualizaciones y controladores.",
+    "insecure": "Conexión no segura bloqueada",
+    "insecureBody": "Core Recovery solo permite conexiones HTTPS. {{host}} usa HTTP.",
+    "useHttps": "Probar con HTTPS",
+    "next": "Guarda la ISO en la unidad USB. Después, ábrela con Reinstalar Windows.",
+    "downloadBody": "Elige la imagen que corresponde al procesador de tu equipo. Este equipo usa x64.",
+    "catalogBody": "Paquetes para instalar sin conexión con Instalar actualización.",
+    "supportBody": "Artículos de ayuda para recuperar tu equipo.",
+    "search": "Buscar",
+    "nothing": "No hay resultados para “{{query}}”.",
+    "signIn": "Continuar como {{name}}",
+    "accountAsk": "Inicia sesión para ver las copias de seguridad de tus shells.",
+    "accountBody": "Este equipo está asociado a tu cuenta.",
+    "accountNone": "No hay ninguna cuenta Microsoft asociada a este equipo.",
+    "backups": "Copias de tus experiencias Windows",
+    "backupsNone": "Todavía no hay copias de seguridad.",
+    "backupsBody": "Tras una instalación limpia, la configuración inicial te permitirá restaurarlas.",
+    "saveTo": "Guardar en",
+    "taken": "Ya está en esta unidad",
+    "full": "Sin espacio suficiente: {{free}} disponibles",
+    "empty": "Las descargas aparecerán aquí.",
+    "paused": "En pausa · {{done}} de {{total}}",
+    "progress": "{{done}} de {{total}} · {{drive}}",
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "load": "Cargar imagen",
+    "use": "Instalar",
+    "images": {
+      "x64": "Imagen de recuperación x64",
+      "arm64": "Imagen de recuperación ARM64"
+    },
+    "packages": {
+      "batch": "Actualización acumulativa de Windows Core OS (KB5099001)",
+      "recovery": "Actualización de Core Recovery WinPE (KB5099014)",
+      "scarlett": "Actualización del shell Scarlett (KB5099020)",
+      "fingerprint": "Controlador del lector de huellas 1.8.40"
+    },
+    "sites": {
+      "download": {
+        "title": "Descargar Windows Core OS",
+        "body": "Imágenes de recuperación"
+      },
+      "support": {
+        "title": "Soporte técnico de Microsoft",
+        "body": "Guías de recuperación"
+      },
+      "catalog": {
+        "title": "Catálogo de Microsoft Update",
+        "body": "Actualizaciones y controladores"
+      },
+      "account": {
+        "title": "Cuenta Microsoft",
+        "body": "Dispositivos y copias de seguridad"
+      }
+    },
+    "articles": {
+      "start": {
+        "title": "Mi equipo no se inicia",
+        "body": "Ejecuta Reparación de inicio. Te dirá si el problema está en un shell o en el núcleo de Windows."
+      },
+      "shell": {
+        "title": "Un shell falla después de una actualización",
+        "body": "Inicia con otro shell desde el menú de energía, o usa Recuperación de shells y empieza por el nivel 1."
+      },
+      "image": {
+        "title": "Usar una imagen de recuperación",
+        "body": "Descarga la ISO en una unidad USB y ábrela con Reinstalar Windows. Core Recovery la comprueba y la monta sin necesidad de otro equipo."
+      }
+    }
+  },
+  "updates": {
+    "intro": "Instala paquetes en Windows Core OS aunque no pueda iniciarse.",
+    "steps": {
+      "read": "Comprobar la firma del paquete",
+      "apply": "Aplicar el paquete",
+      "check": "Comprobar el resultado"
+    },
+    "applied": "El paquete se instaló",
+    "appliedBody": "El cambio se aplicará al reiniciar.",
+    "recoveryBody": "Core Recovery es ahora la versión {{version}}.",
+    "nowhere": "No se encontró Windows Core OS",
+    "kinds": {
+      "msu": "Actualización",
+      "cab": "Paquete",
+      "driver": "Controlador"
+    },
+    "installed": "Instalado",
+    "install": "Instalar",
+    "none": "No hay paquetes en las unidades.",
+    "catalog": "Buscar en el Catálogo de Microsoft Update"
+  },
+  "files": {
+    "intro": "Elige las carpetas de {{name}} que quieres guardar en la unidad USB.",
+    "none": "No hay archivos que rescatar.",
+    "copying": "Copiando a la unidad USB",
+    "done": "Tus archivos están a salvo",
+    "doneBody": "Los encontrarás en la carpeta Core Recovery de la unidad USB.",
+    "full": "La unidad USB no tiene espacio suficiente. Quita alguna carpeta o elimina descargas.",
+    "copy": "Copiar {{size}}",
+    "folders": {
+      "desktop": "Escritorio",
+      "documents": "Documentos",
+      "downloads": "Descargas",
+      "pictures": "Imágenes",
+      "music": "Música",
+      "videos": "Vídeos"
+    }
+  },
+  "logs": {
+    "intro": "Lo ocurrido desde que se inició Core Recovery.",
+    "time": "Hora",
+    "source": "Origen",
+    "event": "Evento",
+    "lines": {
+      "ready": "Core Recovery {{version}} iniciado",
+      "opened": "Abierto: {{tool}}",
+      "unlocked": "Acceso a la instalación confirmado",
+      "startup": "Reparación de inicio finalizada",
+      "repaired": "{{name}} reparado (nivel {{level}})",
+      "notRepaired": "{{name}}: el nivel {{level}} no fue suficiente",
+      "healthy": "{{name}} comprobado, sin problemas",
+      "restored": "Sistema restaurado: {{name}}",
+      "restoreFailed": "Error al restaurar: {{name}}",
+      "mounted": "Imagen montada en H: {{name}}",
+      "wrongImage": "Imagen no compatible: {{name}}",
+      "reinstalled": "Núcleo reinstalado",
+      "setup": "Programa de instalación iniciado",
+      "downloaded": "Descargado en {{drive}} {{name}}",
+      "installed": "Instalado: {{name}}",
+      "disk": "Discos: {{action}}",
+      "diskFailed": "Discos: no se pudo completar {{action}}",
+      "rescued": "Archivos copiados a E: ({{size}})"
+    }
+  },
+  "disks": {
+    "disk": "Disco {{number}}",
+    "removable": "Extraíble",
+    "working": "Aplicando…",
+    "protected": "Partición protegida: el sistema la necesita y no se puede cambiar.",
+    "failed": "No se pudo completar la operación.",
+    "size": "Tamaño (MB)",
+    "eraseWindows": "Aquí está Windows Core OS. Se borrarán el sistema, las cuentas y los archivos. No se puede deshacer.",
+    "actions": {
+      "create": "Nuevo volumen",
+      "extend": "Extender",
+      "format": "Formatear",
+      "delete": "Eliminar"
+    },
+    "done": {
+      "create": "Volumen creado. Formatéalo para usarlo.",
+      "extend": "Volumen extendido.",
+      "format": "Volumen formateado.",
+      "delete": "Volumen eliminado."
+    },
+    "ask": {
+      "create": "Se creará un volumen en el espacio sin asignar.",
+      "extend": "El volumen usará el espacio libre que tiene a continuación.",
+      "format": "Se borrarán todos los archivos de este volumen. No se puede deshacer.",
+      "delete": "Se eliminará el volumen con todos sus archivos. No se puede deshacer."
+    },
+    "columns": {
+      "volume": "Volumen",
+      "layout": "Distribución",
+      "type": "Tipo",
+      "system": "Sistema de archivos",
+      "state": "Estado",
+      "capacity": "Capacidad",
+      "free": "Espacio disponible",
+      "percent": "% disponible"
+    },
+    "simple": "Simple",
+    "basic": "Básico",
+    "online": "En línea",
+    "primary": "Partición primaria",
+    "partition": "(Disco {{disk}} partición {{number}})",
+    "refresh": "Actualizar",
+    "refreshed": "La lista de discos está al día.",
+    "states": {
+      "free": "No asignado",
+      "primary": "Correcto (Partición de datos básicos)",
+      "windows": "Correcto (Arranque, Archivo de paginación, Volcado, Partición de datos básicos)",
+      "efi": "Correcto (Partición de sistema EFI)",
+      "recovery": "Correcto (Partición de recuperación)",
+      "msr": "Correcto (Partición reservada)",
+      "system-reserved": "Correcto (Sistema, Activo, Partición primaria)"
+    }
+  },
+  "devices": {
+    "groups": {
+      "display": "Adaptadores de pantalla",
+      "network": "Adaptadores de red",
+      "connectors": "Administradores de conector USB",
+      "battery": "Baterías",
+      "bluetooth": "Bluetooth",
+      "camera": "Cámaras",
+      "queues": "Colas de impresión",
+      "components": "Componentes de software",
+      "storage": "Controladoras de almacenamiento",
+      "usb": "Controladoras de bus serie universal",
+      "hid": "Dispositivos de interfaz de usuario (HID)",
+      "sound": "Dispositivos de juego, sonido y video",
+      "security": "Dispositivos de seguridad",
+      "biometric": "Dispositivos biométricos",
+      "software": "Dispositivos de software",
+      "system": "Dispositivos del sistema",
+      "endpoints": "Entradas y salidas de audio",
+      "computer": "Equipo",
+      "firmware": "Firmware",
+      "monitor": "Monitores",
+      "mouse": "Mouse y otros dispositivos señaladores",
+      "neural": "Procesadores neuronales",
+      "other": "Otros dispositivos",
+      "processor": "Procesadores",
+      "keyboard": "Teclados",
+      "disks": "Unidades de disco",
+      "volumes": "Volúmenes de almacenamiento"
+    },
+    "type": "Tipo",
+    "maker": "Fabricante",
+    "state": "Estado",
+    "good": "Este dispositivo funciona correctamente.",
+    "missing": "No están instalados los controladores para este dispositivo. (Código 28)",
+    "install": "Instalar desde la unidad",
+    "search": "Buscar controlador",
+    "off": "Este dispositivo está deshabilitado. (Código 22)",
+    "provider": "Proveedor",
+    "version": "Versión",
+    "signer": "Firmante digital",
+    "hardware": "Id. de hardware",
+    "className": "Nombre de clase",
+    "searching": "Buscando controladores…",
+    "best": "Los mejores controladores para el dispositivo ya están instalados.",
+    "scanning": "Buscando cambios de hardware…",
+    "scanned": "No hay cambios de hardware.",
+    "enabled": "{{name}} está habilitado.",
+    "disabled": "{{name}} está deshabilitado.",
+    "properties": "Propiedades: {{name}}",
+    "tabs": {
+      "general": "General",
+      "driver": "Controlador",
+      "details": "Detalles"
+    },
+    "actions": {
+      "update": "Actualizar controlador",
+      "enable": "Habilitar dispositivo",
+      "disable": "Deshabilitar dispositivo",
+      "scan": "Buscar cambios de hardware",
+      "properties": "Propiedades",
+      "expand": "Expandir todo",
+      "collapse": "Contraer todo",
+      "hidden": "Mostrar dispositivos ocultos"
+    }
+  },
+  "console": {
+    "noWindows": "No se encontró ninguna instalación de Windows Core OS.",
+    "done": "La operación se completó correctamente.",
+    "progress": "Comprobación completada:",
+    "help": "BCDEDIT    Muestra la configuración de arranque\nBOOTREC    Repara el arranque\nCD, DIR    Recorre las carpetas\nCHKDSK     Comprueba el disco\nCLS        Borra la pantalla\nDISKPART   Muestra discos y particiones\nDISM       Repara la imagen de Windows\nIPCONFIG   Muestra la red\nPING       Prueba la conexión\nREAGENTC   Muestra el estado de Core Recovery\nSFC        Repara los archivos del sistema\nWPEUTIL    Reinicia o apaga el equipo\nEXIT       Cierra la ventana\n\nAplicaciones: msedge, diskmgmt.msc, devmgmt.msc, rstrui, wusa, eventvwr",
+    "sfc": {
+      "start": "Iniciando el examen del sistema. Este proceso tardará algún tiempo.",
+      "help": "sfc /scannow | /verifyonly",
+      "clean": "Protección de recursos de Windows no encontró ninguna infracción de integridad.",
+      "fixed": "Protección de recursos de Windows encontró archivos dañados y los reparó correctamente.",
+      "failed": "Protección de recursos de Windows encontró archivos dañados, pero no pudo repararlos. Usa una imagen de recuperación."
+    },
+    "dism": {
+      "help": "dism /image:C:\\ /cleanup-image /checkhealth | /scanhealth | /restorehealth\ndism /image:C:\\ /get-packages",
+      "packages": "No hay paquetes adicionales instalados.",
+      "image": "Versión de imagen: 10.0.26337.1200",
+      "damaged": "El almacén de componentes se puede reparar.",
+      "clean": "No se detectaron daños en el almacén de componentes.",
+      "fixed": "La operación de restauración se completó correctamente.",
+      "failed": "Error: 0x800f081f. No se encontraron los archivos de origen. Usa una imagen de recuperación."
+    },
+    "bootrec": {
+      "scan": "Buscando instalaciones de Windows en todos los discos…",
+      "found": "Instalaciones de Windows identificadas: 1\n[1]  {{path}}",
+      "none": "Instalaciones de Windows identificadas: 0",
+      "help": "bootrec /fixmbr | /fixboot | /scanos | /rebuildbcd"
+    },
+    "chkdsk": {
+      "start": "El tipo del sistema de archivos es NTFS. Comprobando los archivos…",
+      "clean": "Windows examinó el sistema de archivos y no encontró problemas."
+    },
+    "reagentc": "Core Recovery WinPE\n    Estado: {{state}}\n    Versión: {{version}}\n    Ubicación: partición de recuperación",
+    "adapter": "Adaptador de red activo:",
+    "mask": "Máscara de subred",
+    "gateway": "Puerta de enlace",
+    "offline": "No hay ninguna red conectada.",
+    "pingFailed": "No se pudo encontrar el host {{host}}. Comprueba la conexión.",
+    "reply": "Respuesta de {{host}}: bytes=32 tiempo={{time}}ms TTL=56",
+    "noImage": "No hay ninguna imagen montada en H:. Usa Reinstalar Windows.",
+    "unknown": "“{{command}}” no se reconoce como un comando interno o externo. Escribe help.",
+    "noPath": "El sistema no puede encontrar la ruta especificada.",
+    "directory": "Directorio de {{path}}",
+    "items": "{{count}} elementos",
+    "diskpart": {
+      "computer": "En el equipo: {{name}}",
+      "bye": "Saliendo de DiskPart…",
+      "disk": "Disco",
+      "state": "Estado",
+      "size": "Tamaño",
+      "online": "En línea",
+      "volume": "Volumen",
+      "label": "Etiqueta",
+      "partition": "Partición",
+      "type": "Tipo",
+      "selected": "El disco {{number}} es ahora el disco seleccionado.",
+      "noDisk": "El disco especificado no es válido.",
+      "choose": "No hay ningún disco seleccionado. Usa: select disk 0",
+      "graphic": "Los cambios en los discos se confirman en Administración de discos.",
+      "help": "list disk | list volume | select disk N | list partition | exit",
+      "kinds": {
+        "primary": "Principal",
+        "efi": "Sistema",
+        "recovery": "Recuperación",
+        "msr": "Reservada",
+        "system-reserved": "Sistema"
+      }
+    }
+  },
+  "page": {
+    "intro": "Si tu equipo tiene problemas, Core Recovery puede repararlo sin depender de ningún shell.",
+    "state": "Partición de recuperación",
+    "stateBody": "Protegida · 2 GB · versión {{version}}",
+    "update": "Actualizaciones de Core Recovery",
+    "search": "Buscar",
+    "check": {
+      "idle": "Se mantiene por separado, con sus propios certificados y componentes de red.",
+      "busy": "Buscando actualizaciones…",
+      "done": "Core Recovery está actualizado.",
+      "offline": "Conéctate a una red para buscar actualizaciones."
+    },
+    "options": "Opciones de recuperación",
+    "advanced": "Inicio avanzado",
+    "advancedBody": "Reinicia el equipo en Core Recovery WinPE.",
+    "reinstall": "Reinstalar Windows",
+    "reinstallBody": "Carga una imagen de recuperación y elige si conservas tus archivos.",
+    "open": "Empezar",
+    "keys": "Otras formas de entrar",
+    "keysBody": "Mantén Mayús al elegir Reiniciar, o presiona F8 durante el arranque.",
+    "simulation": "Probar la recuperación",
+    "simulationBody": "Solo existe en esta simulación: daña el equipo virtual para que puedas repararlo.",
+    "fault": "Problema que quieres provocar",
+    "faults": {
+      "1": "{{shell}}: archivos dañados",
+      "2": "{{shell}}: faltan paquetes",
+      "3": "Núcleo: componentes dañados",
+      "4": "Núcleo: la imagen no arranca"
+    },
+    "simulate": "Provocar",
+    "sure": "Confirmar",
+    "ask": {
+      "restart": "El equipo se reiniciará en Core Recovery. Guarda tu trabajo.",
+      "reinstall": "El equipo se reiniciará en Core Recovery. No se borrará nada hasta que lo confirmes allí.",
+      "fault": "El equipo se reiniciará y no podrá arrancar. Tras tres intentos fallidos se abrirá Core Recovery."
+    }
+  },
+  "mmc": {
+    "file": "Archivo",
+    "action": "Acción",
+    "view": "Ver",
+    "help": "Ayuda",
+    "exit": "Salir",
+    "support": "Ayuda de recuperación"
+  },
+  "terminal": {
+    "tabs": "Pestañas",
+    "new": "Nueva pestaña",
+    "close": "Cerrar pestaña",
+    "options": "Perfiles y apariencia",
+    "larger": "Aumentar el texto",
+    "smaller": "Reducir el texto",
+    "usual": "Restablecer el tamaño del texto"
+  }
+}

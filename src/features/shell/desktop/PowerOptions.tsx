@@ -23,7 +23,7 @@ export function PowerOptions({ onChoose, onExperience }: {
       </button>
       <hr />
       {options.map(([action, Icon]) => (
-        <button key={action} type="button" role="menuitem" onClick={() => onChoose(action)}>
+        <button key={action} type="button" role="menuitem" data-restart={action === 'restart' ? 'ask' : undefined} onClick={() => onChoose(action)}>
           <Icon />{t(`power.${action}.label`)}
         </button>
       ))}

@@ -85,7 +85,7 @@ export function Guide({ tab }: { tab: GuideTab }) {
           {tab === 'power' && <>
             <p className="sc-guide-me"><img src={picture ?? defaultPicture} alt="" /><strong>{name}</strong></p>
             {item(<LockClosed24Regular />, t('guide.lock'), () => lockShell())}
-            {item(<ArrowCounterclockwise24Regular />, t('guide.restart'), () => powerShell('restart'))}
+            <div data-restart="ask">{item(<ArrowCounterclockwise24Regular />, t('guide.restart'), () => powerShell('restart'))}</div>
             {item(<Power24Regular />, t('guide.off'), () => powerShell('shutdown'))}
             {item(<Settings24Regular />, t('settings.pages.personalization'), () => go('settings', 'personalization'))}
           </>}

@@ -1,0 +1,692 @@
+{
+  "language": "Language",
+  "version": "version {{version}}",
+  "close": "Close",
+  "cancel": "Cancel",
+  "continue": "Continue",
+  "back": "Back",
+  "refresh": "Refresh",
+  "delete": "Delete",
+  "restartNow": "Restart now",
+  "boot": {
+    "loading": "Starting Core Recovery WinPE",
+    "memory": "Starting Core Recovery from memory",
+    "preparing": "Preparing Automatic Repair",
+    "diagnosing": "Diagnosing your PC"
+  },
+  "stop": {
+    "title": "Windows Core OS ran into a problem while starting and needs to restart. We'll try again.",
+    "progress": "{{percent}}% complete",
+    "code": "Stop code:",
+    "source": "Component:"
+  },
+  "firmware": {
+    "title": "Boot menu",
+    "body": "Choose what this PC starts from.",
+    "empty": "No operating system was found on the disks of this PC.",
+    "partition": "Protected recovery partition",
+    "media": "Installation media",
+    "usb": "Standalone rescue environment on a USB drive",
+    "cloud": "Internet Recovery",
+    "cloudHint": "{{oem}} downloads Core Recovery and starts it in memory",
+    "cloudBody": "Connect to a network. Core Recovery will be downloaded and started in memory, without using the disks.",
+    "start": "Download and start",
+    "size": "{{percent}}% of 512 MB",
+    "steps": {
+      "connect": "Connecting to the recovery service",
+      "download": "Downloading Core Recovery",
+      "verify": "Checking the signature",
+      "memory": "Loading into memory"
+    },
+    "mediaAsk": "Start Setup?",
+    "mediaBody": "This PC has Windows Core OS. Starting from the installation media makes the simulation leave the current installation.",
+    "mediaGo": "Start Setup",
+    "exit": "Exit and continue",
+    "help": "↑ ↓ Move   ·   Enter: select   ·   Esc: back",
+    "setup": "UEFI settings",
+    "setupBody": "Information and startup of this computer.",
+    "interrupt": "Startup menu",
+    "interruptBody": "Startup has stopped. Choose how to continue.",
+    "exitSetup": "Exit and restart",
+    "facts": {
+      "computer": "Computer",
+      "processor": "Processor",
+      "memory": "Memory",
+      "mode": "Boot mode",
+      "secure": "Secure Boot",
+      "on": "Enabled",
+      "order": "Boot order"
+    }
+  },
+  "status": {
+    "empty": "There is no Windows Core OS installation on this PC.",
+    "good": "No problems were detected in Windows Core OS.",
+    "shell": "{{shell}} can't start.",
+    "core": "The core of Windows Core OS is damaged.",
+    "fix": "Repair"
+  },
+  "health": {
+    "good": "No problems",
+    "bad": "Damaged"
+  },
+  "power": {
+    "title": "Power",
+    "restart": "Restart",
+    "continue": "Continue to {{shell}}",
+    "other": "Start with {{shell}}",
+    "firmware": "UEFI boot menu",
+    "off": "Shut down"
+  },
+  "center": {
+    "title": "Recovery Center",
+    "body": "Repair, restore or reinstall your Windows experience.",
+    "actions": "Recovery options",
+    "utilities": "Tools",
+    "windows": "Open windows"
+  },
+  "origin": {
+    "settings": "Started from Settings",
+    "shift": "Started with Shift + Restart",
+    "f8": "Started with F8",
+    "failures": "Started after several failed starts",
+    "setup": "Started from Setup",
+    "usb": "Started from a USB drive",
+    "cloud": "Started over the Internet, in memory",
+    "partition": "Started from the recovery partition"
+  },
+  "window": {
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "restore": "Restore"
+  },
+  "unlock": {
+    "title": "Confirm it's you",
+    "body": "This tool accesses the Windows Core OS installation on this PC."
+  },
+  "tools": {
+    "startup": {
+      "title": "Startup Repair",
+      "body": "Find and fix what keeps Windows Core OS from starting."
+    },
+    "shells": {
+      "title": "Shell Recovery",
+      "body": "Repair a single experience, without touching the others or your files."
+    },
+    "restore": {
+      "title": "System Restore",
+      "body": "Go back to a point before an update or a driver."
+    },
+    "reinstall": {
+      "title": "Reinstall Windows",
+      "body": "Load a recovery image and reinstall Windows Core OS."
+    },
+    "edge": {
+      "title": "Microsoft Edge",
+      "body": "Download images and find help"
+    },
+    "disks": {
+      "title": "Disk Management",
+      "body": "Disks, partitions and volumes"
+    },
+    "devices": {
+      "title": "Device Manager",
+      "body": "Hardware and drivers"
+    },
+    "console": {
+      "title": "Command Prompt",
+      "body": "DISM, SFC, Diskpart and bootrec"
+    },
+    "updates": {
+      "title": "Install Update",
+      "body": "Offline MSU and CAB packages"
+    },
+    "files": {
+      "title": "Rescue files",
+      "body": "Copy your folders to a USB drive"
+    },
+    "logs": {
+      "title": "Logs",
+      "body": "Errors and recovery actions"
+    },
+    "firmware": {
+      "title": "UEFI firmware",
+      "body": "Choose another boot device"
+    }
+  },
+  "empty": {
+    "title": "Windows Core OS was not found",
+    "body": "This PC has no installation to repair. You can install Windows with a recovery image."
+  },
+  "startup": {
+    "intro": "Startup Repair checks the PC from its disks to its shells.",
+    "start": "Start",
+    "steps": {
+      "disk": "Check the disks",
+      "boot": "Check the boot files",
+      "core": "Check the core",
+      "shells": "Check the installed shells",
+      "drivers": "Check the drivers"
+    },
+    "found": "The cause was found",
+    "shell": "The files of {{shell}} are damaged. The rest of Windows Core OS works, so only that shell needs recovery.",
+    "core": "The shared components of the core are damaged. No shell can start until they are repaired.",
+    "repair": "See how to repair it",
+    "good": "No problems were found",
+    "goodBody": "Windows Core OS can start normally.",
+    "interrupted": "Startup was interrupted several times, but the installation is in good condition."
+  },
+  "shells": {
+    "core": "Windows core",
+    "targets": "What to recover",
+    "intro": "No problems were detected here. You can still run a repair.",
+    "introBad": "Start with the suggested level. If it isn't enough, continue with the next one.",
+    "level": "Level {{level}}",
+    "suggested": "Suggested",
+    "run": "Run",
+    "onlyCore": "Core only",
+    "onlyShell": "Shells only",
+    "levels": {
+      "1": {
+        "title": "Shell Repair",
+        "body": "Checks the integrity of its files and repairs its settings. Keeps everything."
+      },
+      "2": {
+        "title": "Shell Reprovisioning",
+        "body": "Creates the shell again from the local base and its packages. Keeps your account and files."
+      },
+      "3": {
+        "title": "Core Repair",
+        "body": "Repairs shared components, services and system files with DISM and SFC."
+      },
+      "4": {
+        "title": "Core Reinstallation",
+        "body": "Replaces the core with a recovery image. Keeps account, files and shells."
+      },
+      "5": {
+        "title": "Clean Installation",
+        "body": "Erases the system and runs Setup from the recovery image."
+      }
+    },
+    "steps": {
+      "1": [
+        "Check the integrity",
+        "Repair the damaged files",
+        "Reset the settings"
+      ],
+      "2": [
+        "Save the settings",
+        "Read the local base",
+        "Install the shell packages",
+        "Register the shell"
+      ],
+      "3": [
+        "Scan the components",
+        "DISM: restore the image",
+        "SFC: repair the system files",
+        "Restart the services"
+      ]
+    },
+    "fixed": "{{name}} is repaired",
+    "fixedBody": "After the restart you will sign in, as always.",
+    "failed": "This level could not repair {{name}}",
+    "failedBody": "The damage goes deeper. Continue with the next level.",
+    "healthy": "{{name}} had no problems",
+    "healthyBody": "Every file was checked and none had to be changed.",
+    "askTitle": "Reprovision {{name}}?",
+    "askBody": "The shell will be created again with its initial settings. Your account, files and other shells don't change."
+  },
+  "restore": {
+    "intro": "Restores system files and settings to an earlier moment. Your documents don't change.",
+    "points": {
+      "batch": "Before the Batch Update",
+      "driver": "Driver installation",
+      "setup": "First start of Windows Core OS"
+    },
+    "kinds": {
+      "batch": "Critical point, automatic",
+      "driver": "Installation",
+      "setup": "System"
+    },
+    "affected": "What will be affected",
+    "affectedBody": "The core and these shells: {{shells}}. You may have to install later updates again.",
+    "start": "Restore",
+    "askTitle": "Restore the system?",
+    "askBody": "Once started, System Restore can't be interrupted.",
+    "working": "Restoring the system. Don't turn off your PC.",
+    "steps": {
+      "files": "Restore system files",
+      "registry": "Restore the registry",
+      "shells": "Restore the shells",
+      "finish": "Finish"
+    },
+    "done": "System restored",
+    "doneBody": "Restart to go back to Windows Core OS.",
+    "failed": "The system could not be restored",
+    "failedBody": "The core is too damaged for a restore point. Try a higher level."
+  },
+  "reinstall": {
+    "intro": "Load a recovery image from a USB drive. The drive doesn't have to be bootable.",
+    "usb": "Removable storage",
+    "image": "Recovery image",
+    "none": "There is no image on the USB drive.",
+    "edge": "Download with Microsoft Edge",
+    "direct": "Download directly",
+    "offline": "Connect to a network to download the image.",
+    "verify": "Verify recovery image",
+    "steps": {
+      "verify": "Verify image integrity and signature",
+      "mount": "Mount ISO as virtual drive",
+      "locate": "Locate Windows Setup",
+      "environment": "Prepare installation environment"
+    },
+    "wrong": "The image is not compatible",
+    "wrongBody": "It is for ARM64 PCs and this PC uses x64. Download the x64 image.",
+    "mounted": "The image is mounted on drive H:",
+    "how": "How to reinstall",
+    "keep": "Core Reinstallation",
+    "keepBody": "Keeps your account, files and shells.",
+    "clean": "Clean Installation",
+    "cleanBody": "Opens Setup. Afterwards you can get your shells back from your Microsoft account.",
+    "sure": "I understand that the current installation and its files will be erased.",
+    "rescue": "Rescue my files first",
+    "keepGo": "Reinstall",
+    "cleanGo": "Open Setup",
+    "apply": {
+      "image": "Apply the core image",
+      "files": "Keep accounts and files",
+      "shells": "Register the shells again",
+      "boot": "Repair the boot files"
+    },
+    "done": "The core was reinstalled",
+    "doneBody": "Your account, files and shells are still here.",
+    "starting": "Starting Setup"
+  },
+  "drives": {
+    "E": "USB Recovery",
+    "X": "Memory (WinPE)",
+    "free": "{{free}} available"
+  },
+  "edge": {
+    "simulated": "Simulated page",
+    "download": "Download",
+    "home": "Home",
+    "forward": "Forward",
+    "address": "Search or enter web address",
+    "downloads": "Downloads",
+    "offline": "Choose a network to browse.",
+    "homeBody": "A minimal Edge to download images, updates and drivers.",
+    "insecure": "Insecure connection blocked",
+    "insecureBody": "Core Recovery only allows HTTPS connections. {{host}} uses HTTP.",
+    "useHttps": "Try with HTTPS",
+    "next": "Save the ISO on the USB drive. Then open it with Reinstall Windows.",
+    "downloadBody": "Choose the image for the processor of your PC. This PC uses x64.",
+    "catalogBody": "Packages to install offline with Install Update.",
+    "supportBody": "Help articles to recover your PC.",
+    "search": "Search",
+    "nothing": "No results for “{{query}}”.",
+    "signIn": "Continue as {{name}}",
+    "accountAsk": "Sign in to see the backups of your shells.",
+    "accountBody": "This PC is linked to your account.",
+    "accountNone": "No Microsoft account is linked to this PC.",
+    "backups": "Backups of your Windows experiences",
+    "backupsNone": "There are no backups yet.",
+    "backupsBody": "After a clean installation, the first-time setup lets you restore them.",
+    "saveTo": "Save to",
+    "taken": "Already on this drive",
+    "full": "Not enough space: {{free}} available",
+    "empty": "Downloads will appear here.",
+    "paused": "Paused · {{done}} of {{total}}",
+    "progress": "{{done}} of {{total}} · {{drive}}",
+    "pause": "Pause",
+    "resume": "Resume",
+    "load": "Load image",
+    "use": "Install",
+    "images": {
+      "x64": "x64 recovery image",
+      "arm64": "ARM64 recovery image"
+    },
+    "packages": {
+      "batch": "Cumulative update for Windows Core OS (KB5099001)",
+      "recovery": "Update for Core Recovery WinPE (KB5099014)",
+      "scarlett": "Update for the Scarlett shell (KB5099020)",
+      "fingerprint": "Fingerprint sensor driver 1.8.40"
+    },
+    "sites": {
+      "download": {
+        "title": "Download Windows Core OS",
+        "body": "Recovery images"
+      },
+      "support": {
+        "title": "Microsoft Support",
+        "body": "Recovery guides"
+      },
+      "catalog": {
+        "title": "Microsoft Update Catalog",
+        "body": "Updates and drivers"
+      },
+      "account": {
+        "title": "Microsoft account",
+        "body": "Devices and backups"
+      }
+    },
+    "articles": {
+      "start": {
+        "title": "My PC doesn't start",
+        "body": "Run Startup Repair. It tells you if the problem is in a shell or in the Windows core."
+      },
+      "shell": {
+        "title": "A shell fails after an update",
+        "body": "Start with another shell from the power menu, or use Shell Recovery and begin with level 1."
+      },
+      "image": {
+        "title": "Use a recovery image",
+        "body": "Download the ISO to a USB drive and open it with Reinstall Windows. Core Recovery verifies and mounts it, with no need for another PC."
+      }
+    }
+  },
+  "updates": {
+    "intro": "Install packages in Windows Core OS even if it can't start.",
+    "steps": {
+      "read": "Check the package signature",
+      "apply": "Apply the package",
+      "check": "Check the result"
+    },
+    "applied": "The package was installed",
+    "appliedBody": "The change takes effect after a restart.",
+    "recoveryBody": "Core Recovery is now version {{version}}.",
+    "nowhere": "Windows Core OS was not found",
+    "kinds": {
+      "msu": "Update",
+      "cab": "Package",
+      "driver": "Driver"
+    },
+    "installed": "Installed",
+    "install": "Install",
+    "none": "There are no packages on the drives.",
+    "catalog": "Search the Microsoft Update Catalog"
+  },
+  "files": {
+    "intro": "Choose the folders of {{name}} to save on the USB drive.",
+    "none": "There are no files to rescue.",
+    "copying": "Copying to the USB drive",
+    "done": "Your files are safe",
+    "doneBody": "You will find them in the Core Recovery folder of the USB drive.",
+    "full": "The USB drive doesn't have enough space. Leave out a folder or delete downloads.",
+    "copy": "Copy {{size}}",
+    "folders": {
+      "desktop": "Desktop",
+      "documents": "Documents",
+      "downloads": "Downloads",
+      "pictures": "Pictures",
+      "music": "Music",
+      "videos": "Videos"
+    }
+  },
+  "logs": {
+    "intro": "What happened since Core Recovery started.",
+    "time": "Time",
+    "source": "Source",
+    "event": "Event",
+    "lines": {
+      "ready": "Core Recovery {{version}} started",
+      "opened": "Opened: {{tool}}",
+      "unlocked": "Access to the installation confirmed",
+      "startup": "Startup Repair finished",
+      "repaired": "{{name}} repaired (level {{level}})",
+      "notRepaired": "{{name}}: level {{level}} was not enough",
+      "healthy": "{{name}} checked, no problems",
+      "restored": "System restored: {{name}}",
+      "restoreFailed": "Restore failed: {{name}}",
+      "mounted": "Image mounted on H: {{name}}",
+      "wrongImage": "Image not compatible: {{name}}",
+      "reinstalled": "Core reinstalled",
+      "setup": "Setup started",
+      "downloaded": "Downloaded to {{drive}} {{name}}",
+      "installed": "Installed: {{name}}",
+      "disk": "Disks: {{action}}",
+      "diskFailed": "Disks: could not complete {{action}}",
+      "rescued": "Files copied to E: ({{size}})"
+    }
+  },
+  "disks": {
+    "disk": "Disk {{number}}",
+    "removable": "Removable",
+    "working": "Applying…",
+    "protected": "Protected partition: the system needs it and it can't be changed.",
+    "failed": "The operation could not be completed.",
+    "size": "Size (MB)",
+    "eraseWindows": "Windows Core OS is here. The system, accounts and files will be erased. This can't be undone.",
+    "actions": {
+      "create": "New volume",
+      "extend": "Extend",
+      "format": "Format",
+      "delete": "Delete"
+    },
+    "done": {
+      "create": "Volume created. Format it to use it.",
+      "extend": "Volume extended.",
+      "format": "Volume formatted.",
+      "delete": "Volume deleted."
+    },
+    "ask": {
+      "create": "A volume will be created in the unallocated space.",
+      "extend": "The volume will use the free space that follows it.",
+      "format": "All the files on this volume will be erased. This can't be undone.",
+      "delete": "The volume and all its files will be deleted. This can't be undone."
+    },
+    "columns": {
+      "volume": "Volume",
+      "layout": "Layout",
+      "type": "Type",
+      "system": "File System",
+      "state": "Status",
+      "capacity": "Capacity",
+      "free": "Free Space",
+      "percent": "% Free"
+    },
+    "simple": "Simple",
+    "basic": "Basic",
+    "online": "Online",
+    "primary": "Primary partition",
+    "partition": "(Disk {{disk}} partition {{number}})",
+    "refresh": "Refresh",
+    "refreshed": "The disk list is up to date.",
+    "states": {
+      "free": "Unallocated",
+      "primary": "Healthy (Basic Data Partition)",
+      "windows": "Healthy (Boot, Page File, Crash Dump, Basic Data Partition)",
+      "efi": "Healthy (EFI System Partition)",
+      "recovery": "Healthy (Recovery Partition)",
+      "msr": "Healthy (Reserved Partition)",
+      "system-reserved": "Healthy (System, Active, Primary Partition)"
+    }
+  },
+  "devices": {
+    "groups": {
+      "display": "Display adapters",
+      "network": "Network adapters",
+      "connectors": "USB Connector Managers",
+      "battery": "Batteries",
+      "bluetooth": "Bluetooth",
+      "camera": "Cameras",
+      "queues": "Print queues",
+      "components": "Software components",
+      "storage": "Storage controllers",
+      "usb": "Universal Serial Bus controllers",
+      "hid": "Human Interface Devices",
+      "sound": "Sound, video and game controllers",
+      "security": "Security devices",
+      "biometric": "Biometric devices",
+      "software": "Software devices",
+      "system": "System devices",
+      "endpoints": "Audio inputs and outputs",
+      "computer": "Computer",
+      "firmware": "Firmware",
+      "monitor": "Monitors",
+      "mouse": "Mice and other pointing devices",
+      "neural": "Neural processors",
+      "other": "Other devices",
+      "processor": "Processors",
+      "keyboard": "Keyboards",
+      "disks": "Disk drives",
+      "volumes": "Storage volumes"
+    },
+    "type": "Type",
+    "maker": "Manufacturer",
+    "state": "Status",
+    "good": "This device is working properly.",
+    "missing": "The drivers for this device are not installed. (Code 28)",
+    "install": "Install from the drive",
+    "search": "Find driver",
+    "off": "This device is disabled. (Code 22)",
+    "provider": "Provider",
+    "version": "Version",
+    "signer": "Digital signer",
+    "hardware": "Hardware Id",
+    "className": "Class name",
+    "searching": "Searching for drivers…",
+    "best": "The best drivers for your device are already installed.",
+    "scanning": "Scanning for hardware changes…",
+    "scanned": "There are no hardware changes.",
+    "enabled": "{{name}} is enabled.",
+    "disabled": "{{name}} is disabled.",
+    "properties": "{{name}} Properties",
+    "tabs": {
+      "general": "General",
+      "driver": "Driver",
+      "details": "Details"
+    },
+    "actions": {
+      "update": "Update driver",
+      "enable": "Enable device",
+      "disable": "Disable device",
+      "scan": "Scan for hardware changes",
+      "properties": "Properties",
+      "expand": "Expand all",
+      "collapse": "Collapse all",
+      "hidden": "Show hidden devices"
+    }
+  },
+  "console": {
+    "noWindows": "No Windows Core OS installation was found.",
+    "done": "The operation completed successfully.",
+    "progress": "Verification complete:",
+    "help": "BCDEDIT    Shows the boot configuration\nBOOTREC    Repairs the boot files\nCD, DIR    Browse the folders\nCHKDSK     Checks the disk\nCLS        Clears the screen\nDISKPART   Shows disks and partitions\nDISM       Repairs the Windows image\nIPCONFIG   Shows the network\nPING       Tests the connection\nREAGENTC   Shows the state of Core Recovery\nSFC        Repairs system files\nWPEUTIL    Restarts or shuts down the PC\nEXIT       Closes the window\n\nApplications: msedge, diskmgmt.msc, devmgmt.msc, rstrui, wusa, eventvwr",
+    "sfc": {
+      "start": "Beginning system scan. This process will take some time.",
+      "help": "sfc /scannow | /verifyonly",
+      "clean": "Windows Resource Protection did not find any integrity violations.",
+      "fixed": "Windows Resource Protection found corrupt files and successfully repaired them.",
+      "failed": "Windows Resource Protection found corrupt files but was unable to fix them. Use a recovery image."
+    },
+    "dism": {
+      "help": "dism /image:C:\\ /cleanup-image /checkhealth | /scanhealth | /restorehealth\ndism /image:C:\\ /get-packages",
+      "packages": "No additional packages are installed.",
+      "image": "Image Version: 10.0.26337.1200",
+      "damaged": "The component store is repairable.",
+      "clean": "No component store corruption detected.",
+      "fixed": "The restore operation completed successfully.",
+      "failed": "Error: 0x800f081f. The source files could not be found. Use a recovery image."
+    },
+    "bootrec": {
+      "scan": "Scanning all disks for Windows installations…",
+      "found": "Total identified Windows installations: 1\n[1]  {{path}}",
+      "none": "Total identified Windows installations: 0",
+      "help": "bootrec /fixmbr | /fixboot | /scanos | /rebuildbcd"
+    },
+    "chkdsk": {
+      "start": "The type of the file system is NTFS. Verifying files…",
+      "clean": "Windows has scanned the file system and found no problems."
+    },
+    "reagentc": "Core Recovery WinPE\n    Status: {{state}}\n    Version: {{version}}\n    Location: recovery partition",
+    "adapter": "Active network adapter:",
+    "mask": "Subnet Mask",
+    "gateway": "Default Gateway",
+    "offline": "No network is connected.",
+    "pingFailed": "Ping request could not find host {{host}}. Check the connection.",
+    "reply": "Reply from {{host}}: bytes=32 time={{time}}ms TTL=56",
+    "noImage": "No image is mounted on H:. Use Reinstall Windows.",
+    "unknown": "'{{command}}' is not recognized as an internal or external command. Type help.",
+    "noPath": "The system cannot find the path specified.",
+    "directory": "Directory of {{path}}",
+    "items": "{{count}} items",
+    "diskpart": {
+      "computer": "On computer: {{name}}",
+      "bye": "Leaving DiskPart…",
+      "disk": "Disk",
+      "state": "Status",
+      "size": "Size",
+      "online": "Online",
+      "volume": "Volume",
+      "label": "Label",
+      "partition": "Partition",
+      "type": "Type",
+      "selected": "Disk {{number}} is now the selected disk.",
+      "noDisk": "The disk you specified is not valid.",
+      "choose": "There is no disk selected. Use: select disk 0",
+      "graphic": "Changes to disks are confirmed in Disk Management.",
+      "help": "list disk | list volume | select disk N | list partition | exit",
+      "kinds": {
+        "primary": "Primary",
+        "efi": "System",
+        "recovery": "Recovery",
+        "msr": "Reserved",
+        "system-reserved": "System"
+      }
+    }
+  },
+  "page": {
+    "intro": "If your PC has problems, Core Recovery can repair it without depending on any shell.",
+    "state": "Recovery partition",
+    "stateBody": "Protected · 2 GB · version {{version}}",
+    "update": "Core Recovery updates",
+    "search": "Check",
+    "check": {
+      "idle": "Maintained separately, with its own certificates and network components.",
+      "busy": "Checking for updates…",
+      "done": "Core Recovery is up to date.",
+      "offline": "Connect to a network to check for updates."
+    },
+    "options": "Recovery options",
+    "advanced": "Advanced startup",
+    "advancedBody": "Restart the PC into Core Recovery WinPE.",
+    "reinstall": "Reinstall Windows",
+    "reinstallBody": "Load a recovery image and choose whether to keep your files.",
+    "open": "Get started",
+    "keys": "Other ways to get there",
+    "keysBody": "Hold Shift while choosing Restart, or press F8 during startup.",
+    "simulation": "Try the recovery",
+    "simulationBody": "Only exists in this simulation: it damages the virtual PC so that you can repair it.",
+    "fault": "Problem to cause",
+    "faults": {
+      "1": "{{shell}}: damaged files",
+      "2": "{{shell}}: missing packages",
+      "3": "Core: damaged components",
+      "4": "Core: the image doesn't boot"
+    },
+    "simulate": "Cause it",
+    "sure": "Confirm",
+    "ask": {
+      "restart": "The PC will restart into Core Recovery. Save your work.",
+      "reinstall": "The PC will restart into Core Recovery. Nothing is erased until you confirm it there.",
+      "fault": "The PC will restart and won't be able to start. After three failed attempts, Core Recovery opens."
+    }
+  },
+  "mmc": {
+    "file": "File",
+    "action": "Action",
+    "view": "View",
+    "help": "Help",
+    "exit": "Exit",
+    "support": "Recovery help"
+  },
+  "terminal": {
+    "tabs": "Tabs",
+    "new": "New tab",
+    "close": "Close tab",
+    "options": "Profiles and appearance",
+    "larger": "Increase text size",
+    "smaller": "Decrease text size",
+    "usual": "Reset text size"
+  }
+}

@@ -32,7 +32,7 @@ export function UpdateApp() {
           : stage === 'restart' ? t('update.restartBody') : stage === 'searching' ? '' : t('update.total', { count: items.length, size: total })}</p></div>
       {stage === 'idle' && <button type="button" className="ki-button" data-primary disabled={!online} onClick={checkUpdates}>{t('update.check')}</button>}
       {stage === 'available' && <button type="button" className="ki-button" data-primary disabled={!online} onClick={installUpdates}>{t('update.install')}</button>}
-      {stage === 'restart' && <button type="button" className="ki-button" data-primary onClick={() => useSystemStore.getState().powerShell('restart')}>{t('update.now')}</button>}
+      {stage === 'restart' && <button type="button" className="ki-button" data-primary data-restart="ask" onClick={() => useSystemStore.getState().powerShell('restart')}>{t('update.now')}</button>}
     </header>
     {items.length > 0 && <ul>{items.map((item, index) => {
       const value = stage === 'restart' ? 1 : stage === 'downloading' || stage === 'installing' ? Math.max(0, Math.min(1, progress * items.length - index)) : 0

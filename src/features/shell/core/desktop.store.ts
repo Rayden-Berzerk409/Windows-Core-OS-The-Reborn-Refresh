@@ -208,12 +208,17 @@ export const useDesktopStore = create<DesktopData & DesktopActions>()((set, get)
 
 /* A new installation starts with a clean desktop. */
 useSystemStore.subscribe((state, previous) => {
+  // Core Recovery restarts the computer: the files stay, the session does not.
+  if (previous.phase === 'recovery' && state.phase !== 'recovery' && state.installedShellSession) {
+    useDesktopStore.getState().endSession()
+    return
+  }
   if (state.installedShellSession === previous.installedShellSession) return
   // An atomic MShell handover replaces only the shell selector, not the installation.
   const swap = previous.mshellSwap
   if (previous.phase === 'shell-transition' && swap && state.mshellSwap === null &&
       state.installedShellSession?.shell === swap.target &&
-      previous.installedShellSession?.shell === swap.from && state.phase === swap.returnPhase) return
+      previous.installedShellSession?.shell === swap.from && (state.phase === swap.returnPhase || state.phase === 'shell-startup')) return
   useDesktopStore.getState().reset()
 })
 

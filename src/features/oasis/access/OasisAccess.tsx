@@ -40,7 +40,7 @@ export function OasisLock() {
     <footer>
       <button type="button" onClick={() => { stage.leave(); useMShellUI.getState().open('overview') }}><WindowMultipleSwap20Regular />{t('desktop:mshell.title')}</button>
       <button type="button" aria-expanded={power} onClick={() => setPower(!power)}><Power20Regular />{t('desktop:access.power')}</button>
-      {power && <><button type="button" onClick={() => powerShell('restart')}>{t('desktop:power.restart.label')}</button><button type="button" onClick={() => powerShell('shutdown')}>{t('desktop:power.shutdown.label')}</button></>}
+      {power && <><button type="button" data-restart="ask" onClick={() => powerShell('restart')}>{t('desktop:power.restart.label')}</button><button type="button" onClick={() => powerShell('shutdown')}>{t('desktop:power.shutdown.label')}</button></>}
     </footer>
   </section>
 }

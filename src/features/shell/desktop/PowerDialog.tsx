@@ -22,8 +22,8 @@ export function PowerDialog({ action, onLeave }: { action: LeaveAction; onLeave:
         <h2>{t(`power.${action}.title`)}</h2>
         <p>{t(`power.${action}.question`)}</p>
         <footer>
-          <button type="button" autoFocus onClick={() => update({ confirming: null })}>{t('power.no')}</button>
-          <button type="button" data-primary onClick={() => { onLeave(); update({ confirming: null, leaving: action }) }}>
+          <button type="button" autoFocus data-restart="no" onClick={() => update({ confirming: null })}>{t('power.no')}</button>
+          <button type="button" data-primary data-restart={action === 'restart' ? 'yes' : undefined} onClick={() => { onLeave(); update({ confirming: null, leaving: action }) }}>
             {t('power.yes')}
           </button>
         </footer>

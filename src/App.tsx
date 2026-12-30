@@ -2,6 +2,7 @@ import { ExperienceConfiguration } from './features/boot/ExperienceConfiguration
 import { PostInstallationExperience } from './features/boot/PostInstallationExperience'
 import { BootExperience } from './features/boot/BootExperience'
 import SetupExperience from './features/setup/SetupExperience'
+import { PowerOn } from './features/boot/PowerOn'
 import { BootToSetupEntrance } from './features/boot/BootToSetupEntrance'
 import { useSystemStore } from './core/state/system.store'
 import { RestartTransition } from './features/lifecycle/RestartTransition'
@@ -9,6 +10,9 @@ import { OOBEExperience } from './features/oobe/OOBEExperience'
 import { useEffect } from 'react'
 import { MShellHost } from './features/mshell/MShellHost'
 import { isShellPhase } from './core/shell-session/shell-session.policy'
+import { blockingFault } from './core/recovery'
+import { RecoveryHost } from './features/recovery/RecoveryHost'
+import { StartupFailure } from './features/recovery/StartupFailure'
 
 import {
   initializeOOBESessionLifecycle,
@@ -16,6 +20,9 @@ import {
 export default function App() {
   const phase = useSystemStore(state => state.phase)
   const session = useSystemStore(state => state.bootSession)
+  const fault = useSystemStore(state => state.phase === 'shell-startup' ? blockingFault(state.faults, state.activeShell) : null)
+  const powerOn = useSystemStore(state => state.phase === 'shell-startup' ? state.powerOn : null)
+  const failedStarts = useSystemStore(state => state.failedStarts)
   useEffect(() => {
   return initializeOOBESessionLifecycle()
 }, [])
@@ -38,6 +45,7 @@ export default function App() {
     />
   )}
     {phase === 'oobe' && <OOBEExperience />}
-    {isShellPhase(phase) && <MShellHost />}
+    {isShellPhase(phase) && (powerOn ? <PowerOn key={`${failedStarts}-${powerOn}`} from={powerOn} onDone={useSystemStore.getState().finishPowerOn} /> : fault ? <StartupFailure key={failedStarts} fault={fault} /> : <MShellHost />)}
+    <RecoveryHost />
   </>
 }

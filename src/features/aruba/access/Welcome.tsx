@@ -85,7 +85,7 @@ export function Welcome() {
               <p><ArrowCounterclockwise20Regular />{t('help.end')}</p></>
               : <>
                 <button type="button" role="menuitem" onClick={() => { setOpen(null); useMShellUI.getState().open('overview') }}><WindowMultipleSwap20Regular />{t('desktop:mshell.title')}</button>
-                <button type="button" role="menuitem" onClick={() => useSystemStore.getState().powerShell('restart')}><ArrowCounterclockwise20Regular />{t('desktop:power.restart.label')}</button>
+                <button type="button" role="menuitem" data-restart="ask" onClick={() => useSystemStore.getState().powerShell('restart')}><ArrowCounterclockwise20Regular />{t('desktop:power.restart.label')}</button>
                 <button type="button" role="menuitem" onClick={() => useSystemStore.getState().powerShell('shutdown')}><Power20Regular />{t('desktop:power.shutdown.label')}</button>
               </>}
           </div>}

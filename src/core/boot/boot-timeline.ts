@@ -6,7 +6,7 @@ export const installationBootStages = [
 export type InstallationBootStage = typeof installationBootStages[number]
 const durations = {
   authentic: [2000, 5000, 4000, 200, 150, 650, 1819],
-  express: [500, 1500, 1000, 200, 150, 150, 1819],
+  express: [1500, 1500, 1000, 200, 150, 150, 1819],
 } as const
 export function getInstallationBootProgress(mode: BootSession['mode'], elapsedMs: number) {
   const times = durations[mode]
