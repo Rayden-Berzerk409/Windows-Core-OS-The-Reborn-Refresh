@@ -116,6 +116,9 @@ function privateBootFont(): Plugin {
 }
 
 export default defineConfig({
+  // Relative, so that the build works in any folder, as GitHub Pages needs.
+  base: './',
+
   plugins: [
     react(),
     tailwindcss(),
