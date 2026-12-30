@@ -33,6 +33,18 @@ Simulador web interactivo de un concepto creado por **Rayden_Berzerk409**: qué 
 - **Dos ritmos:** Auténtica, con tiempos cercanos a los reales, y Exprés, con los mismos pasos en menos tiempo.
 - **Tres idiomas:** español, inglés y portugués de Brasil.
 
+## Licencias para usar en el Setup de Windows Core OS - The Reborn: Refresh
+
+> [!IMPORTANT]
+> Estas licencias NO son reales, son licencias ficticias y colocadas meramente con fines ilustrativos.
+
+Windows Core OS - The Reborn: Refresh utiliza 2 modelos de licenciamiento conceptual: una licencia **omniversal**, que te da acceso a los 5 shells de Windows Core OS - The Reborn, y las **licencias individuales**, que dependiendo de la experiencia particular que quieras experimentar, hará que Windows Setup instale únicamente el shell que escojas. Estas son las licencias que puedes utilizar dentro del concepto:
+
+| Tipo de licencia                             | Clave de producto conceptual (licencia)         |
+| -------------------------------------------- | ----------------------------------------------- |
+| Omniversal (5 shells)                        | DEMO0-WCOS0-OMNIV-ERSAL-00001                   |
+| Individuales                                 | **Windows 10X solo:** DEMO0-WCOS0-WIN10-SHELL-00001 </br> <br> **Aruba solo:** DEMO0-WCOS0-ARUBA-SHELL-00001 </br> <br> **Scarlett solo:** DEMO0-WCOS0-SCARL-SHELL-00001 </br> <br> **Oasis solo:** DEMO0-WCOS0-OASIS-SHELL-00001  </br> <br> **Kiosk solo:** DEMO0-WCOS0-KIOSK-SHELL-00001 </br>|
+
 ## Teclas de arranque
 
 En la pantalla no se anuncian, salvo en las marcas cuyos equipos reales lo hacen. Funcionan mientras se ve el logo del fabricante:
@@ -57,6 +69,13 @@ En la pantalla no se anuncian, salvo en las marcas cuyos equipos reales lo hacen
 ### Durante el OOBE
 
 **Mayús + F10** abre el símbolo del sistema. Con `OOBE\BypassNRO` se puede continuar sin conexión y crear una cuenta local.
+
+## Soporte de periféricos específicos
+
+Un easter egg cool: 
+
+- En el shell **Scarlett**, si tienes cualquier mando conectable vía USB o Bluetooth, sea un mando genérico, o un mando de Xbox One o de Series S / X o uno de PlayStation (cualquiera sirve), conéctalo a tu PC, ¡y podrás manejar el shell con tu mando! Hasta podrás completar la configuración del shell y vivir la experiencia de Xbox manejado con mando directamente en el propio proyecto y en el shell directamente. (¡También hay varios juegos simples variados integrados en la interfaz que puedes jugar sin problemas, y si es con tu mando, ganas puntos!)
+- En el shell **Oasis**, si tienes cualquier tipo de gafas o headsets VR 360° compatibles con Windows, sean Meta Quest, HTC Vive u otro compatible, conéctalo, y la experiencia del shell está adaptada para funcionar con las gafas. Como creador no tengo de este tipo de gafas para probarlo yo directamente, pero si las tienes, conéctalas al PC y explora el concepto. Si algo está mal, puedes reportarlo en la pestaña **Issues**.
 
 ## Tus datos
 
