@@ -10,6 +10,16 @@
     "skipNote": "Para proteger tus juegos y archivos, esta consola siempre pide iniciar sesión. Elige tu perfil para continuar.",
     "hello": "¡Hola de nuevo, {{name}}!"
   },
+  "failure": {
+    "title": "Algo salió mal",
+    "body": "Esta Xbox no pudo iniciarse. Tus juegos, partidas guardadas y archivos siguen en la consola.",
+    "restart": "Reiniciar esta Xbox",
+    "restartNote": "Vuelve a intentar el inicio",
+    "troubleshoot": "Solucionar problemas",
+    "troubleshootNote": "Restablece o repara esta Xbox",
+    "code": "Error del sistema",
+    "more": "Más información:"
+  },
   "hint": {
     "select": "Seleccionar",
     "resume": "Continuar",

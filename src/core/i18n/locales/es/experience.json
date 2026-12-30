@@ -8,6 +8,8 @@
   "blue": "Azul corporativo",
   "storage": "Almacenamiento virtual",
   "account": "Cuenta",
+  "name": "Tu nombre",
+  "nameDescription": "Aparecerá en toda la experiencia: inicio de sesión, menús y aplicaciones. Usa el nombre o apodo que quieras; se guarda solo en este navegador. Si lo dejas vacío, verás «{{name}}».",
   "pictureDescription": "Foto de perfil opcional para la cuenta del simulador. Se guarda solo en este navegador; no se envía a ningún lugar.",
   "pictureChoose": "Elegir foto",
   "pictureChange": "Cambiar foto",

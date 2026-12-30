@@ -10,7 +10,7 @@ import type {
   KeyboardLayout,
 } from '../../../core/regional'
 
-import { defaultIdentity } from '../../../core/account'
+import { identityOf, localNameOf } from '../../../core/account'
 
 import {
   optionalStepsOf,
@@ -64,7 +64,8 @@ function createConfiguration(): OOBEConfiguration {
 }
 
 function createInitialSession(): OOBESession {
-  const shell = useSystemStore.getState().setupEdition.installationTarget
+  const { setupEdition, preferences: { userName, displayLanguage } } = useSystemStore.getState()
+  const shell = setupEdition.installationTarget
 
   return {
     status: 'idle',
@@ -76,8 +77,8 @@ function createInitialSession(): OOBESession {
     configuration: createConfiguration(),
     account: {
       kind: 'microsoft',
-      identity: defaultIdentity,
-      localName: '',
+      identity: identityOf(userName, displayLanguage),
+      localName: localNameOf(userName),
     },
     services: {
       backup: 0,

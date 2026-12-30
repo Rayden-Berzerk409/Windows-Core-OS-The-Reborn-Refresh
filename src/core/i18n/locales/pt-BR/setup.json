@@ -20,7 +20,11 @@
     "description": "Insira a chave do produto para continuar a instalação do Windows Core OS.",
     "productKey": "Chave do produto",
     "hint": "A chave do produto contém 25 caracteres.",
-    "invalidKey": "Insira uma chave do produto de 25 caracteres.",
+    "validation": {
+      "empty": "Digite a chave do produto para continuar.",
+      "invalid-format": "A chave está incompleta ou tem caracteres inválidos. Verifique e tente novamente.",
+      "unknown-key": "Essa chave do produto não funcionou. Verifique e tente novamente ou digite outra."
+    },
     "skip": "Não tenho uma chave do produto",
     "validating": "Verificando a chave do produto..."
   },

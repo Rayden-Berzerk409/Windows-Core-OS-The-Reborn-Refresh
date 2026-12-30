@@ -8,6 +8,8 @@
   "blue": "Corporate Blue",
   "storage": "Virtual storage",
   "account": "Account",
+  "name": "Your name",
+  "nameDescription": "It appears across the whole experience: sign-in, menus and apps. Use any name or nickname you like; it is saved only in this browser. If you leave it empty, you will see “{{name}}”.",
   "pictureDescription": "Optional profile picture for the simulator account. It is saved only in this browser and is not sent anywhere.",
   "pictureChoose": "Choose picture",
   "pictureChange": "Change picture",

@@ -9,7 +9,7 @@ import {
 import { useTranslation } from 'react-i18next'
 
 import { setupAssets } from '../../../../assets/setup.assets'
-import { defaultIdentity } from '../../../../core/account'
+import { identityOf } from '../../../../core/account'
 import { useSystemStore } from '../../../../core/state/system.store'
 import { useOOBEStore } from '../../core/oobe.store'
 import { AccountScreenLayout } from '../account/AccountScreenLayout'
@@ -30,7 +30,7 @@ const reasons = ['files', 'apps', 'settings', 'passwords'] as const
 
 function useAccountName(): string {
   return useSystemStore(
-    state => state.userAccount?.displayName ?? defaultIdentity.displayName,
+    state => state.userAccount?.displayName ?? identityOf(state.preferences.userName, state.preferences.displayLanguage).displayName,
   )
 }
 

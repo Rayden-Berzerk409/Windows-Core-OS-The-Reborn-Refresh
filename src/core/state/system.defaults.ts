@@ -38,6 +38,7 @@ export const defaultPreferences: UserPreferences = {
   oemProfile: 'dynabook',
   dellLogoVariant: 'white',
   accountPicture: null,
+  userName: '',
 
   ...detectRegionalPreferences(),
 }

@@ -10,6 +10,16 @@
     "skipNote": "To protect your games and files, this console always asks you to sign in. Choose your profile to continue.",
     "hello": "Welcome back, {{name}}!"
   },
+  "failure": {
+    "title": "Something went wrong",
+    "body": "This Xbox couldn't start. Your games, saves and files are still on the console.",
+    "restart": "Restart this Xbox",
+    "restartNote": "Try to start again",
+    "troubleshoot": "Troubleshoot",
+    "troubleshootNote": "Reset or repair this Xbox",
+    "code": "System error",
+    "more": "More information:"
+  },
   "hint": {
     "select": "Select",
     "resume": "Resume",

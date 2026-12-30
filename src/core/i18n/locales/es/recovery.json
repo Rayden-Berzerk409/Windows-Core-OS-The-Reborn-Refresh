@@ -15,13 +15,13 @@
     "diagnosing": "Diagnosticando el equipo"
   },
   "stop": {
-    "title": "Windows Core OS tuvo un problema al iniciar y necesita reiniciarse. Volveremos a intentarlo.",
+    "title": "El dispositivo tuvo un problema y debe reiniciarse.",
     "progress": "{{percent}} % completado",
     "code": "Código de detención:",
-    "source": "Componente:"
+    "source": "Qué falló:"
   },
   "firmware": {
-    "title": "Menú de arranque",
+    "title": "El dispositivo tuvo un problema y debe reiniciarse.",
     "body": "Elige desde dónde iniciar este equipo.",
     "empty": "No se encontró ningún sistema operativo en los discos de este equipo.",
     "partition": "Partición de recuperación protegida",

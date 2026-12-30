@@ -15,13 +15,13 @@
     "diagnosing": "Diagnosticando o computador"
   },
   "stop": {
-    "title": "O Windows Core OS teve um problema ao iniciar e precisa ser reiniciado. Vamos tentar novamente.",
+    "title": "Seu dispositivo teve um problema e precisa ser reiniciado.",
     "progress": "{{percent}}% concluído",
     "code": "Código de parada:",
-    "source": "Componente:"
+    "source": "O que falhou:"
   },
   "firmware": {
-    "title": "Menu de inicialização",
+    "title": "Seu dispositivo teve um problema e precisa ser reiniciado.",
     "body": "Escolha por onde iniciar este computador.",
     "empty": "Nenhum sistema operacional foi encontrado nos discos deste computador.",
     "partition": "Partição de recuperação protegida",

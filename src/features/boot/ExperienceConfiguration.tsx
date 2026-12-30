@@ -5,7 +5,7 @@ import { useSystemEnvironment } from '../../core/services/useSystemEnvironment'
 import { oemCatalog, oemWidths } from '../../core/boot/oem.catalog'
 import { oemProfileIds, type OEMProfileId } from '../../core/boot/boot.types'
 import type { StorageProfileId } from '../../core/storage'
-import { accountPictureTypes, readAccountPicture } from '../../core/account'
+import { accountPictureTypes, displayNameMaxLength, neutralName, readAccountPicture } from '../../core/account'
 import defaultAccountPicture from '../../assets/oobe/default-account-picture.svg'
 import { setupAssets } from '../../assets/setup.assets'
 import { BootBranding } from './components/BootBranding'
@@ -42,6 +42,7 @@ export function ExperienceConfiguration() {
   }
   function restoreDefaults() {
     removePicture()
+    setPreference('userName', '')
     setPreference('oemProfile', 'dynabook')
     setPreference('dellLogoVariant', 'white')
     setPreference('experienceMode', 'authentic')
@@ -62,6 +63,9 @@ export function ExperienceConfiguration() {
             <label>{t('storage')}<select value={storage} onChange={e => setStorage(e.target.value as StorageProfileId)}>{profiles.map(id => <option key={id} value={id}>{t(`profiles.${id}`)}</option>)}</select></label>
           </section>
           <section><h2>{t('account')}</h2>
+            <label>{t('name')}<input type="text" value={preferences.userName} maxLength={displayNameMaxLength} placeholder={neutralName(preferences.displayLanguage)}
+              autoComplete="off" spellCheck={false} aria-describedby="wcos-hub-name-note" onChange={e => setPreference('userName', e.target.value)} /></label>
+            <p id="wcos-hub-name-note" className="wcos-hub-note">{t('nameDescription', { name: neutralName(preferences.displayLanguage) })}</p>
             <div className="wcos-hub-account">
               <img src={preferences.accountPicture ?? defaultAccountPicture} alt="" />
               <div>

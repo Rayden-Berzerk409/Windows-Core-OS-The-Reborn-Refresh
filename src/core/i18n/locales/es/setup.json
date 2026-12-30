@@ -20,7 +20,11 @@
     "description": "Introduce tu clave de producto para continuar con la instalación de Windows Core OS.",
     "productKey": "Clave de producto",
     "hint": "La clave de producto contiene 25 caracteres.",
-    "invalidKey": "Introduce una clave de producto de 25 caracteres.",
+    "validation": {
+      "empty": "Escribe tu clave de producto para continuar.",
+      "invalid-format": "La clave no está completa o tiene caracteres no válidos. Revísala e inténtalo de nuevo.",
+      "unknown-key": "Esa clave de producto no funcionó. Compruébala e inténtalo de nuevo, o escribe otra."
+    },
     "skip": "No tengo una clave de producto",
     "validating": "Comprobando la clave de producto..."
   },

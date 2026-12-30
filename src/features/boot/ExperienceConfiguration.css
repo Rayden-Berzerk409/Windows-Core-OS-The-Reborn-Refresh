@@ -11,8 +11,10 @@
 .wcos-hub-settings { display:grid; gap:12px; min-width:0; }
 .wcos-hub section,.wcos-hub details,.wcos-hub-preview { background:var(--hub-card); border:1px solid var(--hub-border); border-radius:8px; padding:16px; min-width:0; }
 .wcos-hub label { display:grid; gap:8px; margin:12px 0; }
-.wcos-hub select,.wcos-hub button,.wcos-hub input[type=file] { background:var(--hub-control); color:var(--hub-text); border:1px solid var(--hub-border); border-radius:4px; padding:8px 12px; font:inherit; max-width:100%; min-height:36px; }
-.wcos-hub select { width:100%; }
+.wcos-hub select,.wcos-hub button,.wcos-hub input:is([type=file],[type=text]) { background:var(--hub-control); color:var(--hub-text); border:1px solid var(--hub-border); border-radius:4px; padding:8px 12px; font:inherit; max-width:100%; min-height:36px; }
+.wcos-hub select,.wcos-hub input[type=text] { width:100%; }
+.wcos-hub input::placeholder { color:var(--hub-muted); opacity:1; }
+.wcos-hub .wcos-hub-note { margin:-4px 0 20px; }
 .wcos-hub fieldset { border:0; padding:0; margin:0; min-width:0; }
 .wcos-hub .wcos-hub-radio { display:flex; align-items:flex-start; gap:12px; border:1px solid var(--hub-border); border-radius:6px; padding:12px; cursor:pointer; }
 .wcos-hub-radio input { accent-color:var(--hub-accent); margin-top:4px; }

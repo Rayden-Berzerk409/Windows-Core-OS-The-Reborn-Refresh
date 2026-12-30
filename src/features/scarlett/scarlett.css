@@ -22,6 +22,18 @@
 .sc-button:hover { background: #ffffff38; } .sc-button[data-primary] { background: var(--accent); } .sc-button[aria-disabled="true"] { opacity: .7; }
 .sc-link { color: #b9f0b9 !important; text-decoration: underline; }
 
+/* THE CONSOLE CANNOT START */
+.sc-failure { z-index: 100; padding: calc(96 * var(--u)) calc(120 * var(--u)); display: grid; grid-template-rows: auto 1fr auto; gap: calc(40 * var(--u)); overflow: auto; background: radial-gradient(ellipse 60% 70% at 100% 100%, #107c1059, transparent 70%), #080a08; animation: sc-in .5s; }
+.sc-failure h1 { font-size: max(28px, 68 * var(--u)); } .sc-failure header p { max-width: 34em; margin-top: calc(14 * var(--u)); color: var(--muted); font-size: max(15px, 27 * var(--u)); }
+.sc-failure-choices { display: grid; align-content: center; justify-items: start; gap: calc(26 * var(--u)); }
+.scarlett .sc-failure-choices button { width: min(100%, max(320px, 860 * var(--u))); display: grid; grid-template: auto auto / auto 1fr; align-content: center; column-gap: calc(34 * var(--u)); border-radius: calc(12 * var(--u)); outline: none; box-shadow: none; }
+.sc-failure-choices span { grid-row: 1 / 3; width: max(78px, 168 * var(--u)); aspect-ratio: 1; display: grid; place-items: center; border-radius: calc(12 * var(--u)); background: #2b2e2b; transition: background .14s, box-shadow .14s; }
+.sc-failure-choices svg { width: 40%; height: 40%; }
+.sc-failure-choices button[data-selected="true"] span { background: #107c10; box-shadow: 0 0 0 calc(5 * var(--u)) #080a08, 0 0 0 calc(9 * var(--u)) #fff, 0 0 calc(50 * var(--u)) #16c51666; }
+.sc-failure-choices strong { align-self: end; font-size: max(20px, 40 * var(--u)); } .sc-failure-choices small { align-self: start; margin-top: calc(6 * var(--u)); font-size: max(14px, 23 * var(--u)); }
+.sc-failure footer { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 16px; } .sc-failure footer strong { font-size: max(17px, 34 * var(--u)); font-variant-numeric: tabular-nums; } .sc-failure footer b { color: #7bd67b; font-weight: 600; } .sc-failure footer small { margin-top: calc(6 * var(--u)); }
+.sc-failure > .xbox-logo { position: absolute; top: calc(100 * var(--u)); right: calc(120 * var(--u)); width: max(34px, 72 * var(--u)); height: auto; }
+
 /* STARTUP, PROFILES, WELCOME, OFF */
 .sc-startup, .sc-off, .sc-asleep { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: #000; } /* Smaller than the screen; the edge of its glow melts into the black. */
 .sc-startup video { position: absolute; inset: 0; width: 78%; height: 78%; margin: auto; object-fit: contain; -webkit-mask: radial-gradient(closest-side, #000 42%, transparent); mask: radial-gradient(closest-side, #000 42%, transparent); transition: opacity .45s; } .sc-startup[data-ended="true"] video { opacity: 0; }

@@ -6,8 +6,8 @@ import { stopCodes, type SystemFault } from '../../core/recovery'
 import { useSystemStore } from '../../core/state/system.store'
 import { isExpress } from './core/recovery.hooks'
 
-/* A shell, or the core, that cannot start: the screen that Windows shows
-   before trying again. */
+/* A shell, or the core, that cannot start: the black screen that
+   Windows 11 shows before trying again. Scarlett has its own. */
 export function StartupFailure({ fault }: { fault: SystemFault }) {
   const { t } = useTranslation('recovery')
   const [progress, setProgress] = useState(0)
@@ -26,7 +26,6 @@ export function StartupFailure({ fault }: { fault: SystemFault }) {
   }, [])
 
   return <main className="rc-stop" role="alert">
-    <b aria-hidden="true">:(</b>
     <h1>{t('stop.title')}</h1>
     <p>{t('stop.progress', { percent: progress })}</p>
     <small>{t('stop.code')} {stopCodes[fault.level]}<br />{t('stop.source')} {fault.shell ? mshellNames[fault.shell] : 'Windows Core OS'}</small>

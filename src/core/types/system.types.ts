@@ -100,6 +100,8 @@ export interface UserPreferences
   dellLogoVariant: DellLogoVariant
   /* Data URL kept in this browser; null shows the default picture. */
   accountPicture: string | null
+  /* The name of the visitor; empty uses a neutral one. */
+  userName: string
 }
 
 /* WCOS LICENSING & ACTIVATION */

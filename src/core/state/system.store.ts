@@ -4,7 +4,7 @@ import type { InstalledShellSession, ShellHandover } from '../shell-session/shel
 import { matchDemoCredential } from '../shell-session/shell-session.policy'
 import { isOEMProfileId } from '../boot/boot.types'
 import type { BootRestartReason, BootSession } from '../boot/boot.types'
-import { defaultPrivacySettings, isAccountPicture } from '../account'
+import { defaultPrivacySettings, displayNameMaxLength, isAccountPicture } from '../account'
 import type { PrivacySettingId, PrivacySettings, UserAccount } from '../account'
 import { generateDeviceName, isValidDeviceName } from '../device'
 import { createStorageTopology, storageProfileCatalog, executeStorageOperation, validateStorageTopology, validateInstallationStorage, prepareInstallationStorage } from '../storage'
@@ -1335,6 +1335,7 @@ merge: (persistedState, currentState) => {
       ...validatedRegionalPreferences,
       dellLogoVariant: mergedPreferences.dellLogoVariant === 'blue' ? 'blue' : 'white',
       accountPicture: isAccountPicture(mergedPreferences.accountPicture) ? mergedPreferences.accountPicture : null,
+      userName: typeof mergedPreferences.userName === 'string' ? mergedPreferences.userName.slice(0, displayNameMaxLength) : '',
       oemProfile: isOEMProfileId(mergedPreferences.oemProfile) ? mergedPreferences.oemProfile : defaultPreferences.oemProfile,
     },
   }

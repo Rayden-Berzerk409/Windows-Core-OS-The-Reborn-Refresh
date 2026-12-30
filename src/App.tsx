@@ -13,12 +13,14 @@ import { isShellPhase } from './core/shell-session/shell-session.policy'
 import { blockingFault } from './core/recovery'
 import { RecoveryHost } from './features/recovery/RecoveryHost'
 import { StartupFailure } from './features/recovery/StartupFailure'
+import { ScarlettFailure } from './features/scarlett/access/ScarlettFailure'
 
 import {
   initializeOOBESessionLifecycle,
 } from './features/oobe/core/oobe-session-lifecycle'
 export default function App() {
   const phase = useSystemStore(state => state.phase)
+  const activeShell = useSystemStore(state => state.activeShell)
   const session = useSystemStore(state => state.bootSession)
   const fault = useSystemStore(state => state.phase === 'shell-startup' ? blockingFault(state.faults, state.activeShell) : null)
   const powerOn = useSystemStore(state => state.phase === 'shell-startup' ? state.powerOn : null)
@@ -45,7 +47,7 @@ export default function App() {
     />
   )}
     {phase === 'oobe' && <OOBEExperience />}
-    {isShellPhase(phase) && (powerOn ? <PowerOn key={`${failedStarts}-${powerOn}`} from={powerOn} onDone={useSystemStore.getState().finishPowerOn} /> : fault ? <StartupFailure key={failedStarts} fault={fault} /> : <MShellHost />)}
+    {isShellPhase(phase) && (powerOn ? <PowerOn key={`${failedStarts}-${powerOn}`} from={powerOn} onDone={useSystemStore.getState().finishPowerOn} /> : fault ? activeShell === 'scarlett' ? <ScarlettFailure key={failedStarts} fault={fault} /> : <StartupFailure key={failedStarts} fault={fault} /> : <MShellHost />)}
     <RecoveryHost />
   </>
 }

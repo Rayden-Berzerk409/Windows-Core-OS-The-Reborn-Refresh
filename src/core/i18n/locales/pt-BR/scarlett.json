@@ -10,6 +10,16 @@
     "skipNote": "Para proteger seus jogos e arquivos, este console sempre pede para entrar. Escolha seu perfil para continuar.",
     "hello": "Bem-vindo de volta, {{name}}!"
   },
+  "failure": {
+    "title": "Algo deu errado",
+    "body": "Este Xbox não pôde ser iniciado. Seus jogos, jogos salvos e arquivos continuam no console.",
+    "restart": "Reiniciar este Xbox",
+    "restartNote": "Tenta iniciar novamente",
+    "troubleshoot": "Solucionar problemas",
+    "troubleshootNote": "Restaura ou repara este Xbox",
+    "code": "Erro do sistema",
+    "more": "Mais informações:"
+  },
   "hint": {
     "select": "Selecionar",
     "resume": "Continuar",

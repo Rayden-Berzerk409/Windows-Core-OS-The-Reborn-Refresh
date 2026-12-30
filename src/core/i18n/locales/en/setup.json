@@ -20,7 +20,11 @@
     "description": "Enter your product key to continue installing Windows Core OS.",
     "productKey": "Product key",
     "hint": "The product key contains 25 characters.",
-    "invalidKey": "Enter a 25-character product key.",
+    "validation": {
+      "empty": "Enter your product key to continue.",
+      "invalid-format": "The key is incomplete or has invalid characters. Check it and try again.",
+      "unknown-key": "That product key didn’t work. Check it and try again, or enter a different one."
+    },
     "skip": "I don’t have a product key",
     "validating": "Checking your product key..."
   },

@@ -1,4 +1,4 @@
-import { accountEmail, defaultIdentity } from '../../core/account'
+import { accountEmail, identityOf, localNameOf } from '../../core/account'
 import {
   createOOBEProvisioningPolicy,
   resolveOfflineProvisioningPolicy,
@@ -60,6 +60,8 @@ export function openLaboratoryScreen(
       route === 'offline' ? 'local-password' : 'account-password',
     )
 
+  const identity = identityOf(system.preferences.userName, system.preferences.displayLanguage)
+
   useSystemStore.setState({
     installedShellSession: null,
     mshellJob: null, mshellSwap: null, mshellNotices: [], mshellBackups: [], mshellHidden: [],
@@ -87,11 +89,11 @@ export function openLaboratoryScreen(
     userAccount: !hasAccount
       ? null
       : route === 'offline'
-        ? { kind: 'local', displayName: 'Phantom', password: null }
+        ? { kind: 'local', displayName: localNameOf(identity.displayName), password: null }
         : {
             kind: 'microsoft',
-            displayName: defaultIdentity.displayName,
-            email: accountEmail('microsoft', defaultIdentity.alias),
+            displayName: identity.displayName,
+            email: accountEmail('microsoft', identity.alias),
             pin: target === 'checkpoint' ? '1978' : null,
           },
   })
@@ -121,7 +123,7 @@ export function openLaboratoryScreen(
       })
     }
   }
-  oobe.setAccountDraft({ localName: 'Phantom' })
+  oobe.setAccountDraft({ localName: localNameOf(identity.displayName) })
   oobe.setServices({
     backup: target === 'restore-confirm' ? null : 0,
   })

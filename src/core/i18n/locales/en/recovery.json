@@ -15,13 +15,13 @@
     "diagnosing": "Diagnosing your PC"
   },
   "stop": {
-    "title": "Windows Core OS ran into a problem while starting and needs to restart. We'll try again.",
+    "title": "Your device ran into a problem and needs to restart.",
     "progress": "{{percent}}% complete",
     "code": "Stop code:",
-    "source": "Component:"
+    "source": "What failed:"
   },
   "firmware": {
-    "title": "Boot menu",
+    "title": "Your device ran into a problem and needs to restart.",
     "body": "Choose what this PC starts from.",
     "empty": "No operating system was found on the disks of this PC.",
     "partition": "Protected recovery partition",

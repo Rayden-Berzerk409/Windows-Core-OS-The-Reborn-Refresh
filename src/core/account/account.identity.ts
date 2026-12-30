@@ -1,4 +1,6 @@
+import type { WCOSLanguage } from '../i18n'
 import type { OnlineAccountKind } from './account.types'
+import { aliasMaxLength, displayNameMaxLength, localNameMaxLength } from './account.validation'
 
 /* ========================================
    WCOS Fictional Identities
@@ -16,9 +18,32 @@ export interface AccountIdentity {
   readonly alias: string
 }
 
-export const defaultIdentity: AccountIdentity = {
-  displayName: 'Phantom Shadow77',
-  alias: 'phantomshadow77',
+/* The name of whoever has not chosen one. */
+const neutralNames: Record<WCOSLanguage, string> = {
+  en: 'User',
+  es: 'Usuario',
+  'pt-BR': 'Usuário',
+}
+
+export function neutralName(language: WCOSLanguage): string {
+  return neutralNames[language]
+}
+
+/* The visitor may choose the name that the whole simulator uses. The address
+   comes from it, and names without Latin letters get a neutral one. */
+export function identityOf(chosenName: string, language: WCOSLanguage): AccountIdentity {
+  const displayName = chosenName.trim().slice(0, displayNameMaxLength).trim()
+    || neutralName(language)
+  const alias = displayName.normalize('NFD').toLowerCase()
+    .replace(/[^a-z0-9._-]/g, '')
+    .slice(0, aliasMaxLength)
+    .replace(/^[._-]+|[._-]+$/g, '')
+  return { displayName, alias: alias || 'user' }
+}
+
+/* Local accounts accept fewer characters. Without a chosen name, it is empty. */
+export function localNameOf(chosenName: string): string {
+  return chosenName.replace(/["/\\[\]:;|=,+*?<>@]/g, '').trim().slice(0, localNameMaxLength).trim()
 }
 
 export function accountDomain(kind: OnlineAccountKind): string {
