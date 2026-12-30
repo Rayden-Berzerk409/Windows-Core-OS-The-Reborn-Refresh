@@ -33,6 +33,8 @@ interface ConsoleData {
   unlocked: readonly AchievementId[]
   toasts: readonly AchievementId[]
   best: Readonly<Partial<Record<GameId, number>>>
+  /* Games without an end go on where they were left. */
+  saves: Readonly<Partial<Record<GameId, string>>>
 }
 
 interface Actions {
@@ -43,10 +45,10 @@ interface Actions {
   launch: (id: string) => void
   play: (id: GameId) => void
   quit: () => void
-  update: (patch: Partial<Pick<SessionData, 'guide' | 'menu'> & Omit<ConsoleData, 'unlocked' | 'toasts' | 'best'>>) => void
+  update: (patch: Partial<Pick<SessionData, 'guide' | 'menu'> & Omit<ConsoleData, 'unlocked' | 'toasts' | 'best' | 'saves'>>) => void
   unlock: (id: AchievementId) => void
   dismiss: () => void
-  record: (game: GameId, score: number) => void
+  record: (game: GameId, score: number, save?: string) => void
   endSession: () => void
   reset: () => void
 }
@@ -61,7 +63,7 @@ const emptySession = (): SessionData => ({
 const newConsole = (): ConsoleData => ({
   background: 'impulse', accent: '#107c10', sounds: true, chime: true, sleep: true, autoOff: 0,
   video: { hz50: true, hz24: false, hdr: true, vrr: false, lowLatency: true, ycc: false },
-  unlocked: [], toasts: [], best: {},
+  unlocked: [], toasts: [], best: {}, saves: {},
 })
 
 /* The focus returns to where it was when going back. */
@@ -109,8 +111,7 @@ export const useScarlettStore = create<SessionData & ConsoleData & Actions>()((s
     const { go, play, recent } = get()
     if (id !== 'library') set({ recent: [id, ...recent.filter(item => item !== id)].slice(0, 9) })
     if (isGame(id)) {
-      if (id === 'circuit' || id === 'orbit') play(id)
-      else go('game', id)
+      play(id)
     } else if (isApp(id)) {
       if (id === 'experiences') go('settings', id)
       else go(id)
@@ -143,7 +144,10 @@ export const useScarlettStore = create<SessionData & ConsoleData & Actions>()((s
 
   dismiss: () => set(state => ({ toasts: state.toasts.slice(1) })),
 
-  record: (game, score) => set(state => ({ best: { ...state.best, [game]: Math.max(score, state.best[game] ?? 0) } })),
+  record: (game, score, save) => set(state => ({
+    best: { ...state.best, [game]: Math.max(score, state.best[game] ?? 0) },
+    saves: save ? { ...state.saves, [game]: save } : state.saves,
+  })),
 
   endSession: () => { focused.clear(); set(emptySession()) },
 

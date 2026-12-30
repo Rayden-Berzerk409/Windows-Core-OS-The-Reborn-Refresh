@@ -1,4 +1,4 @@
-import type { Game } from './GameScreen'
+import type { Game } from './kit'
 
 /* A road of segments seen in perspective, two laps against five rivals. */
 const SEGMENT = 200
@@ -23,7 +23,7 @@ export function createCircuit(): Game {
   let time = 0
   let countdown = 3
   let shake = 0
-  const status = { score: 0, detail: '', over: false, won: false }
+  const status = { score: 0, over: false, won: false }
   const place = () => 1 + rivals.filter(rival => rival.z > position).length
 
   return {

@@ -5,7 +5,7 @@ import { Checkmark24Filled, LockClosed24Regular, Play24Filled, Trophy24Filled } 
 import { useSystemStore } from '../../../core/state/system.store'
 import { Glyph } from '../../gamepad/Glyph'
 import { usePadButtons } from '../../gamepad/pad.ui'
-import { achievementIds, achievements, achievementsOf, appIds, gameIds, gameSize, isPlayable, type GameId } from '../core/scarlett.catalog'
+import { achievementIds, achievements, achievementsOf, appIds, gameIds, gameSize, type GameId } from '../core/scarlett.catalog'
 import { useItemName } from '../core/scarlett.hooks'
 import { scoreOf, useScarlettStore } from '../core/scarlett.store'
 import { shellIcon } from '../../shell/core/shell.assets'
@@ -57,7 +57,7 @@ export function StoreView() {
     <button type="button" className="sc-hero" data-key="hero" data-autofocus onClick={() => go('game', 'circuit')}><Cover game="circuit" />
       <span><em>{t('store.featured')}</em><strong>{t('games.circuit.title')}</strong><small>{t('games.circuit.line')}</small></span></button>
     <h2>{t('store.all')}</h2>
-    <div className="sc-row">{gameIds.map(id => <button key={id} type="button" className="sc-poster" data-key={id} data-item={id} aria-label={t(`games.${id}.title`)} onClick={() => go('game', id)}><Cover game={id} /><span>{t(`games.${id}.title`)}<small>{t(isPlayable(id) ? 'store.playable' : 'store.concept')}</small></span></button>)}</div>
+    <div className="sc-row">{gameIds.map(id => <button key={id} type="button" className="sc-poster" data-key={id} data-item={id} aria-label={t(`games.${id}.title`)} onClick={() => go('game', id)}><Cover game={id} /><span>{t(`games.${id}.title`)}<small>{t(`games.${id}.genre`)}</small></span></button>)}</div>
   </div></>
 }
 
@@ -80,15 +80,13 @@ export function GameHub({ game }: { game: GameId }) {
   const unlocked = useScarlettStore(state => state.unlocked)
   const best = useScarlettStore(state => state.best[game])
   const { play } = useScarlettStore.getState()
-  const list = achievementsOf[game] ?? []
-  const playable = isPlayable(game)
+  const list = achievementsOf[game]
   return <div className="sc-hub">
     <div className="sc-hub-art"><Cover game={game} /></div>
     <div className="sc-hub-info">
       <h1>{t(`games.${game}.title`)}</h1><p>{t(`games.${game}.genre`)} · {gameSize[game]} GB</p>
       <p>{t(`games.${game}.line`)}</p>
-      {playable ? <button type="button" className="sc-button" data-primary data-autofocus onClick={() => play(game)}><Play24Filled />{t(running ? 'menu.resume' : 'menu.play')}</button>
-        : <><button type="button" className="sc-button" data-autofocus aria-disabled="true"><LockClosed24Regular />{t('store.concept')}</button><p>{t('store.conceptBody')}</p></>}
+      <button type="button" className="sc-button" data-primary data-autofocus onClick={() => play(game)}><Play24Filled />{t(running ? 'menu.resume' : 'menu.play')}</button>
       {best !== undefined && <p>{t('games.best', { score: best })}</p>}
       {list.map(id => <div key={id} className="sc-guide-achievement" data-done={unlocked.includes(id)}><Trophy24Filled /><span>{t(`achievements.${id}.title`)}<small>{t(`achievements.${id}.body`)}</small></span><b>{achievements[id]}</b></div>)}
       <p className="pad-hint"><Glyph button="b" />{t('hint.back')}</p>

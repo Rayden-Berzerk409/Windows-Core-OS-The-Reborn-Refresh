@@ -213,16 +213,13 @@
   "store": {
     "demo": "Demo: every game is made up and nothing can be bought here.",
     "featured": "Featured",
-    "all": "All games",
-    "playable": "Playable",
-    "concept": "Concept only",
-    "conceptBody": "This game only exists as a cover. To really play, open Emerald Circuit or Orbit."
+    "all": "All games"
   },
   "gamepass": {
     "body": "Hundreds of games in one place, on console and in the cloud.",
     "demo": "Demo with no real subscription.",
     "popular": "Popular",
-    "soon": "Coming soon"
+    "soon": "Recently added"
   },
   "search": {
     "placeholder": "Games, apps, and more",
@@ -264,6 +261,46 @@
     "ace": {
       "title": "Ace of the belt",
       "body": "Score 1,500 points in Orbit."
+    },
+    "diver": {
+      "title": "First dive",
+      "body": "Finish a game of Deep Tide."
+    },
+    "abyss": {
+      "title": "Lord of the abyss",
+      "body": "Return to the surface with the six relics."
+    },
+    "traveler": {
+      "title": "The way home",
+      "body": "Finish a game of The Last Lantern."
+    },
+    "keeper": {
+      "title": "Keeper of the light",
+      "body": "Get home with the lantern lit."
+    },
+    "builder": {
+      "title": "First cube",
+      "body": "Build something in Cubeland."
+    },
+    "architect": {
+      "title": "Island architect",
+      "body": "Complete the five requests."
+    },
+    "listener": {
+      "title": "Anyone there?",
+      "body": "Finish a game of Last Signal."
+    },
+    "answer": {
+      "title": "Message received",
+      "body": "Bring power back to the radio."
+    },
+    "rider": {
+      "title": "First run",
+      "body": "Finish a run in Ramp 7."
+    },
+    "legend": {
+      "title": "Ramp legend",
+      "body": "Score 5,000 points in Ramp 7."
     }
   },
   "accessories": {
@@ -337,9 +374,77 @@
     "fly": "Fly",
     "fire": "Fire",
     "shield": "Shield",
+    "dive": "Steer",
+    "sonar": "Sonar",
+    "lamp": "Turn the light on or off",
+    "walk": "Walk",
+    "jump": "Jump",
+    "flare": "Flare",
+    "move": "Move",
+    "put": "Place",
+    "take": "Remove",
+    "switch": "Change cube",
+    "rotate": "Turn the island",
+    "explore": "Walk and turn",
+    "run": "Run",
+    "focus": "Focus the flashlight",
+    "spin": "Speed and spins",
+    "ollie": "Ollie",
+    "flipTrick": "Flip the board",
+    "grabTrick": "Grab the board",
     "keys": {
       "circuit": "With a keyboard: arrows to accelerate, brake, and steer; M to pause.",
-      "orbit": "With a keyboard: arrows to fly, Space to fire, X for the shield; M to pause."
+      "orbit": "With a keyboard: arrows to fly, Space to fire, X for the shield; M to pause.",
+      "tide": "With a keyboard: arrows to steer, Space for the sonar, X for the light; M to pause.",
+      "forest": "With a keyboard: arrows to walk, Space to jump, X for the flare; M to pause.",
+      "blocks": "With a keyboard: arrows to move, Space to place, X to remove, Page Down to change cube, Y to turn; M to pause.",
+      "signal": "With a keyboard: arrows to walk and turn, Space to run, X to focus; M to pause.",
+      "skate": "With a keyboard: arrows to speed up and spin in the air, Space to ollie, X and Y for tricks; M to pause."
+    },
+    "aim": {
+      "circuit": "Finish in first place.",
+      "orbit": "Reach 1,500 points.",
+      "tide": "Collect the six relics and return to the surface. The creature follows light and noise.",
+      "forest": "Get home before the lantern goes out. Fireflies feed it.",
+      "blocks": "Build whatever you like and complete your neighbors’ requests. Your island saves itself.",
+      "signal": "Find the four fuses and return to the radio. Don’t look away from it.",
+      "skate": "Score 5,000 points in 75 seconds. Always land on your wheels."
+    },
+    "say": {
+      "oxygen": "Oxygen",
+      "tideStart": "Use the sonar to find the first relic.",
+      "tideBeast": "It saw you. Turn off the light and get away.",
+      "tideRelic": "Relic on board.",
+      "tideUp": "You have them all. Head for the surface!",
+      "flame": "Lantern",
+      "blocksGoals": "Requests",
+      "blocksTen": "Place 10 cubes",
+      "blocksKinds": "Use 6 different materials",
+      "blocksTower": "Raise a tower of 8 cubes",
+      "blocksTrees": "Plant 3 trees: leaves on wood",
+      "blocksLamps": "Light the island with 4 lamps",
+      "grass": "Grass",
+      "wood": "Wood",
+      "plank": "Planks",
+      "brick": "Brick",
+      "stone": "Stone",
+      "leaf": "Leaves",
+      "glass": "Glass",
+      "lamp": "Lamp",
+      "signal0": "“Hello? The tower has no power. Find the four fuses; the signal will guide you.”",
+      "signal1": "“That’s one. You’re not alone anymore. If you see it, don’t look away.”",
+      "signal2": "“Two. It only walks when no one is watching. Strong light drives it off.”",
+      "signal3": "“Three. It’s moving faster. Hurry.”",
+      "signal4": "“We have power! Come back to the radio, in the center.”",
+      "goal": "Goal:",
+      "fall": "Wipeout!",
+      "perfect": "Perfect landing",
+      "kickflip": "Kickflip",
+      "heelflip": "Heelflip",
+      "grab": "Grab",
+      "backflip": "Backflip",
+      "frontflip": "Frontflip",
+      "grind": "Grind"
     }
   }
 }

@@ -6,31 +6,19 @@ import { Glyph } from '../../gamepad/Glyph'
 import { readPad, rumble } from '../../../core/gamepad/gamepad'
 import { usePadButtons } from '../../gamepad/pad.ui'
 import { useScarlettStore } from '../core/scarlett.store'
-import { createCircuit } from './circuit'
-import { createOrbit } from './orbit'
-
-export interface GameContext {
-  readonly width: number
-  readonly height: number
-  readonly pad: ReturnType<typeof readPad>
-}
-export interface Game {
-  update: (seconds: number, context: GameContext) => void
-  draw: (canvas: CanvasRenderingContext2D, context: GameContext) => void
-  /* Left number, right number and, when it is over, the result. */
-  readonly status: { score: number; detail: string; over: boolean; won: boolean }
-}
+import type { GameId } from '../core/scarlett.catalog'
+import { games } from './games'
 
 const WIDTH = 1280
 const HEIGHT = 720
-const create = { circuit: createCircuit, orbit: createOrbit }
 
 /* Runs a game while it is in front; otherwise it stays paused in memory. */
-export function GameScreen({ game, shown, covered }: { game: 'circuit' | 'orbit'; shown: boolean; covered: boolean }) {
+export function GameScreen({ game, shown, covered }: { game: GameId; shown: boolean; covered: boolean }) {
   const { t } = useTranslation('scarlett')
   const canvas = useRef<HTMLCanvasElement>(null)
   const panel = useRef<HTMLDivElement>(null)
-  const [match, setMatch] = useState(() => create[game]())
+  const { create, controls, first, best: top } = games[game]
+  const [match, setMatch] = useState(() => create(useScarlettStore.getState().saves[game]))
   const [stage, setStage] = useState<'ready' | 'playing' | 'paused' | 'over'>('ready')
   const [score, setScore] = useState(0)
   const [won, setWon] = useState(false)
@@ -51,7 +39,7 @@ export function GameScreen({ game, shown, covered }: { game: 'circuit' | 'orbit'
     const step = (now: number) => {
       const seconds = Math.min(.05, (now - last) / 1000)
       last = now
-      const scene = { width: WIDTH, height: HEIGHT, pad: readPad() }
+      const scene = { width: WIDTH, height: HEIGHT, pad: readPad(), say: (key: string) => t(`play.say.${key}`) }
       if (playing) match.update(seconds, scene)
       match.draw(context, scene)
       if (playing && match.status.over) {
@@ -61,16 +49,22 @@ export function GameScreen({ game, shown, covered }: { game: 'circuit' | 'orbit'
         setWon(match.status.won)
         setStage('over')
         record(game, points)
-        unlock(game === 'circuit' ? 'racer' : 'pilot')
-        if (game === 'circuit' && match.status.won) unlock('champion')
-        if (game === 'orbit' && points >= 1500) unlock('ace')
+        unlock(first)
+        if (match.status.won) unlock(top)
         return
       }
+      if (playing && match.save && match.status.won) unlock(top)
       frame = requestAnimationFrame(step)
     }
     frame = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(frame)
-  }, [active, game, match, playing, record, unlock])
+    return () => {
+      cancelAnimationFrame(frame)
+      // A game without an end is saved every time it stops.
+      if (!playing || !match.save || !match.status.score) return
+      record(game, match.status.score, match.save())
+      unlock(first)
+    }
+  }, [active, first, game, match, playing, record, t, top, unlock])
 
   // While playing, no button keeps the focus.
   useEffect(() => {
@@ -91,7 +85,7 @@ export function GameScreen({ game, shown, covered }: { game: 'circuit' | 'orbit'
   }, active)
 
   function again() {
-    setMatch(create[game]())
+    setMatch(create())
     setStage('playing')
   }
 
@@ -100,9 +94,9 @@ export function GameScreen({ game, shown, covered }: { game: 'circuit' | 'orbit'
       <canvas ref={canvas} width={WIDTH} height={HEIGHT} aria-label={t(`games.${game}.title`)} />
       {!playing && <div className="sc-game-panel" ref={panel} inert={covered}>
         <h1>{stage === 'over' ? t(won ? 'play.won' : 'play.over') : stage === 'paused' ? t('play.paused') : t(`games.${game}.title`)}</h1>
+        {stage === 'ready' && <p>{t(`play.aim.${game}`)}</p>}
         {stage === 'over' ? <p>{t('play.score', { score })} · {t('games.best', { score: Math.max(best, score) })}</p>
-          : <ul>{(game === 'circuit' ? [['left', 'steer'], ['rt', 'gas'], ['lt', 'brake']] as const : [['left', 'fly'], ['a', 'fire'], ['b', 'shield']] as const)
-            .map(([button, key]) => <li key={key}><Glyph button={button} />{t(`play.${key}`)}</li>)}</ul>}
+          : <ul>{controls.map(([button, key]) => <li key={key}><Glyph button={button} />{t(`play.${key}`)}</li>)}</ul>}
         {stage === 'over' ? <button type="button" className="sc-button" data-primary data-autofocus onClick={again}>{t('play.again')}</button>
           : <button type="button" className="sc-button" data-primary data-autofocus onClick={() => setStage('playing')}>{t(stage === 'paused' ? 'play.continue' : 'play.start')}</button>}
         {stage === 'paused' && <button type="button" className="sc-button" onClick={again}>{t('play.restart')}</button>}

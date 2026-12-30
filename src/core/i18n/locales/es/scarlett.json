@@ -213,16 +213,13 @@
   "store": {
     "demo": "Demostración: todos los juegos son inventados y aquí no se compra nada.",
     "featured": "Destacado",
-    "all": "Todos los juegos",
-    "playable": "Se puede jugar",
-    "concept": "Solo es un concepto",
-    "conceptBody": "Este juego existe solo como portada. Para jugar de verdad, abre Circuito Esmeralda u Órbita."
+    "all": "Todos los juegos"
   },
   "gamepass": {
     "body": "Cientos de juegos en un solo lugar, en la consola y en la nube.",
     "demo": "Demostración sin suscripción real.",
     "popular": "Populares",
-    "soon": "Próximamente"
+    "soon": "Recién llegados"
   },
   "search": {
     "placeholder": "Juegos, aplicaciones y más",
@@ -264,6 +261,46 @@
     "ace": {
       "title": "As del cinturón",
       "body": "Consigue 1500 puntos en Órbita."
+    },
+    "diver": {
+      "title": "Primera inmersión",
+      "body": "Termina una partida de Marea Profunda."
+    },
+    "abyss": {
+      "title": "Señor del abismo",
+      "body": "Vuelve a la superficie con las seis reliquias."
+    },
+    "traveler": {
+      "title": "Camino a casa",
+      "body": "Termina una partida de El último farol."
+    },
+    "keeper": {
+      "title": "Guardián de la luz",
+      "body": "Llega a casa con el farol encendido."
+    },
+    "builder": {
+      "title": "Primer cubo",
+      "body": "Construye algo en Cubolandia."
+    },
+    "architect": {
+      "title": "Arquitecto de la isla",
+      "body": "Cumple los cinco encargos."
+    },
+    "listener": {
+      "title": "¿Hay alguien?",
+      "body": "Termina una partida de Última señal."
+    },
+    "answer": {
+      "title": "Respuesta recibida",
+      "body": "Devuelve la energía a la radio."
+    },
+    "rider": {
+      "title": "Primera bajada",
+      "body": "Termina una ronda en Rampa 7."
+    },
+    "legend": {
+      "title": "Leyenda de la rampa",
+      "body": "Consigue 5000 puntos en Rampa 7."
     }
   },
   "accessories": {
@@ -338,9 +375,77 @@
     "fly": "Volar",
     "fire": "Disparar",
     "shield": "Escudo",
+    "dive": "Navegar",
+    "sonar": "Sonar",
+    "lamp": "Encender o apagar la luz",
+    "walk": "Caminar",
+    "jump": "Saltar",
+    "flare": "Destello",
+    "move": "Mover",
+    "put": "Colocar",
+    "take": "Quitar",
+    "switch": "Cambiar de cubo",
+    "rotate": "Girar la isla",
+    "explore": "Caminar y girar",
+    "run": "Correr",
+    "focus": "Enfocar la linterna",
+    "spin": "Velocidad y giros",
+    "ollie": "Saltar",
+    "flipTrick": "Voltear la tabla",
+    "grabTrick": "Agarrar la tabla",
     "keys": {
       "circuit": "Con teclado: flechas para acelerar, frenar y girar; M para la pausa.",
-      "orbit": "Con teclado: flechas para volar, barra espaciadora para disparar, X para el escudo; M para la pausa."
+      "orbit": "Con teclado: flechas para volar, barra espaciadora para disparar, X para el escudo; M para la pausa.",
+      "tide": "Con teclado: flechas para navegar, barra espaciadora para el sonar, X para la luz; M para la pausa.",
+      "forest": "Con teclado: flechas para caminar, barra espaciadora para saltar, X para el destello; M para la pausa.",
+      "blocks": "Con teclado: flechas para mover, barra espaciadora para colocar, X para quitar, Av Pág para cambiar de cubo, Y para girar; M para la pausa.",
+      "signal": "Con teclado: flechas para caminar y girar, barra espaciadora para correr, X para enfocar; M para la pausa.",
+      "skate": "Con teclado: flechas para acelerar y girar en el aire, barra espaciadora para saltar, X y Y para los trucos; M para la pausa."
+    },
+    "aim": {
+      "circuit": "Termina en primer lugar.",
+      "orbit": "Llega a 1500 puntos.",
+      "tide": "Recoge las seis reliquias y vuelve a la superficie. La criatura sigue la luz y el ruido.",
+      "forest": "Llega a casa antes de que se apague el farol. Las luciérnagas lo alimentan.",
+      "blocks": "Construye lo que quieras y cumple los encargos de tus vecinos. Tu isla se guarda sola.",
+      "signal": "Encuentra los cuatro fusibles y regresa a la radio. No dejes de mirarlo.",
+      "skate": "Consigue 5000 puntos en 75 segundos. Cae siempre sobre las ruedas."
+    },
+    "say": {
+      "oxygen": "Oxígeno",
+      "tideStart": "Usa el sonar para encontrar la primera reliquia.",
+      "tideBeast": "Te vio. Apaga la luz y aléjate.",
+      "tideRelic": "Reliquia a bordo.",
+      "tideUp": "Las tienes todas. ¡Sube a la superficie!",
+      "flame": "Farol",
+      "blocksGoals": "Encargos",
+      "blocksTen": "Coloca 10 cubos",
+      "blocksKinds": "Usa 6 materiales distintos",
+      "blocksTower": "Levanta una torre de 8 cubos",
+      "blocksTrees": "Planta 3 árboles: hojas sobre madera",
+      "blocksLamps": "Ilumina la isla con 4 faroles",
+      "grass": "Césped",
+      "wood": "Madera",
+      "plank": "Tablones",
+      "brick": "Ladrillo",
+      "stone": "Piedra",
+      "leaf": "Hojas",
+      "glass": "Cristal",
+      "lamp": "Farol",
+      "signal0": "«¿Hola? La torre no tiene energía. Busca los cuatro fusibles; la señal te guía».",
+      "signal1": "«Ese es uno. Ya no estás a solas. Si lo ves, no apartes la mirada».",
+      "signal2": "«Dos. Solo camina cuando nadie lo mira. La luz fuerte lo ahuyenta».",
+      "signal3": "«Tres. Se está moviendo más rápido. Date prisa».",
+      "signal4": "«¡Ya hay energía! Vuelve a la radio, en el centro».",
+      "goal": "Meta:",
+      "fall": "¡Al suelo!",
+      "perfect": "Caída perfecta",
+      "kickflip": "Kickflip",
+      "heelflip": "Heelflip",
+      "grab": "Agarre",
+      "backflip": "Mortal atrás",
+      "frontflip": "Mortal adelante",
+      "grind": "Grind"
     }
   }
 }

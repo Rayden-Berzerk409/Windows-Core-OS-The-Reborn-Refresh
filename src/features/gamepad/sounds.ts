@@ -15,6 +15,28 @@ let context: AudioContext | null = null
 let enabled = true
 export const setPadSounds = (on: boolean) => { enabled = on }
 
+/* Tones of the games. They follow the volume of the system. */
+export function playTone(frequency: number, length: number, strength = .5, type: OscillatorType = 'sine', delay = 0) {
+  const { volume } = useDesktopStore.getState()
+  if (!volume || typeof AudioContext === 'undefined') return
+  try {
+    context ??= new AudioContext()
+    if (context.state === 'suspended') { void context.resume(); return }
+    const from = context.currentTime + delay
+    const tone = context.createOscillator()
+    const gain = context.createGain()
+    tone.type = type
+    tone.frequency.value = frequency
+    gain.gain.setValueAtTime(0, from)
+    // Square and saw waves sound louder than they are.
+    gain.gain.linearRampToValueAtTime(volume / 100 * strength * (type === 'sine' || type === 'triangle' ? .16 : .05), from + .01)
+    gain.gain.exponentialRampToValueAtTime(.0001, from + Math.max(.03, length))
+    tone.connect(gain).connect(context.destination)
+    tone.start(from)
+    tone.stop(from + length + .05)
+  } catch { /* Without audio everything else goes on. */ }
+}
+
 export function playSound(sound: PadSound) {
   const { volume } = useDesktopStore.getState()
   if (!enabled || !volume || typeof AudioContext === 'undefined') return

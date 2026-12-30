@@ -11,7 +11,7 @@ import { ShellNotices } from '../../mshell/ShellNotices'
 import { AchievementsView, GameHub, GamePassView, LibraryView, SearchView, StoreView } from '../apps/Views'
 import { ScarlettEdge } from '../apps/ScarlettEdge'
 import { SettingsView } from '../apps/SettingsView'
-import { isGame, isPlayable } from '../core/scarlett.catalog'
+import { isGame } from '../core/scarlett.catalog'
 import { rememberedFocus, useScarlettStore, type View } from '../core/scarlett.store'
 import { GameScreen } from '../games/GameScreen'
 import { AchievementToast } from './AchievementToast'
@@ -110,7 +110,7 @@ export function Console({ shown }: { shown: boolean }) {
 
   return <>
     <div ref={page} className="sc-page" data-view={view.id} hidden={playing} inert={covered || playing}><Page key={`${view.id}:${view.param}`} view={view} /></div>
-    {running && isPlayable(running) && <GameScreen key={running} game={running} shown={shown && playing} covered={covered} />}
+    {running && <GameScreen key={running} game={running} shown={shown && playing} covered={covered} />}
     {guide && <Guide tab={guide} />}
     {menu && <OptionsMenu item={menu} />}
     <AchievementToast />

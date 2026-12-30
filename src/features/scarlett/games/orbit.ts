@@ -1,4 +1,4 @@
-import type { Game } from './GameScreen'
+import type { Game } from './kit'
 
 interface Body { x: number; y: number; vx: number; vy: number; r: number; hp: number; kind: 'rock' | 'ship' | 'life'; turn: number; wait: number }
 interface Spark { x: number; y: number; vx: number; vy: number; life: number; color: string }
@@ -19,7 +19,7 @@ export function createOrbit(): Game {
   let safe = 2
   let energy = 1
   let shield = false
-  const status = { score: 0, detail: '', over: false, won: false }
+  const status = { score: 0, over: false, won: false }
 
   const burst = (x: number, y: number, color: string, count: number) => {
     for (let i = 0; i < count; i++) sparks.push({ x, y, vx: pick(-260, 260), vy: pick(-260, 260), life: pick(.3, .8), color })
