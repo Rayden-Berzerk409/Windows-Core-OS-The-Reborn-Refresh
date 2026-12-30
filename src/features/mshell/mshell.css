@@ -21,15 +21,14 @@
 
 /* ART */
 .mshell-art { position: relative; width: 100%; height: 100%; overflow: hidden; background-size: cover; background-position: center bottom; }
-.mshell-art svg { display: block; width: 100%; height: 100%; }
+.mshell-art > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .mshell-art[data-shell="aruba"] { background: linear-gradient(35deg, #94d5da, #477d8e, #163c59); }
 .mshell-art[data-shell="scarlett"] { background: linear-gradient(35deg, #74c947, #107c10, #081c0a); }
 .mshell-art[data-shell="oasis"] { background: linear-gradient(35deg, #c3b0ff, #8262c5, #171d50); }
 .mshell-art[data-shell="kiosk"] { background: linear-gradient(35deg, #a6c4da, #5685ac, #142f45); }
 .mshell-mini > span { position: absolute; display: grid; place-items: center; border-radius: 2px; background: #f3f3f3; box-shadow: 0 1px 5px #0006; }
-.mshell-ui[data-theme="dark"] .mshell-mini > :is(span, i) { background: #2b2b2b; }
-.mshell-mini img { width: calc(22 * var(--u)); height: calc(22 * var(--u)); object-fit: contain; }
-.mshell-mini > i { position: absolute; inset: auto 0 0; height: 7%; background: #fff; }
+.mshell-ui[data-theme="dark"] .mshell-mini > span { background: #2b2b2b; }
+.mshell-mini > span > img { width: calc(22 * var(--u)); height: calc(22 * var(--u)); object-fit: contain; }
 
 /* SHELLS OF THE TASK VIEW: dark glass in both themes, as over the wallpaper */
 .mshell-strip { --ms-panel: #12141bd9; --ms-solid: #1c1d22; --ms-hover: #ffffff17; --ms-ink: #fff; --ms-stroke: #ffffff1f; }
@@ -144,7 +143,6 @@
 .mshell-switch-back, .mshell-switch-shade { position: absolute; inset: 0; }
 .mshell-switch-shade { background: #03040a8c; }
 .mshell-switch-back > .mshell-art { position: absolute; inset: -10%; width: auto; height: auto; filter: blur(calc(70 * var(--u))); }
-.mshell-switch-back > .mshell-art svg { opacity: .35; }
 .mshell-switch-back[data-arriving="true"] { animation: mshell-in calc(var(--duration) * .45) calc(var(--duration) * .42) ease-in-out both; }
 .mshell-switch[data-style="morph"] .mshell-switch-back[data-arriving="true"] { animation: mshell-morph calc(var(--duration) * .6) calc(var(--duration) * .32) cubic-bezier(.65, 0, .2, 1) both; }
 .mshell-switch-copy { position: relative; width: min(88vw, max(460px, 820 * var(--u))); display: grid; justify-items: center; text-align: center; animation: mshell-rise 420ms cubic-bezier(.1, .9, .2, 1) both; }

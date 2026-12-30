@@ -131,7 +131,7 @@ export function ShellStore() {
 
   return (
     <section className="mshell-store" role="dialog" aria-modal="true" aria-label={t('mshell.title')}>
-      <div key={selected} className="mshell-store-back" data-shell={selected}><ShellArt shell={selected} /></div>
+      <div key={selected} className="mshell-store-back" data-shell={selected}><ShellArt shell={selected} backdrop /></div>
       <header>
         <h1>{t('mshell.title')}</h1>
         <span>{online ? <Wifi124Regular /> : <WifiOff24Regular />}{network.name ?? t('network.disconnected')}</span>
@@ -143,7 +143,7 @@ export function ShellStore() {
           <h2>{name}</h2>
           {body()}
         </div>
-        <div className="mshell-hero" key={selected}><ShellArt shell={selected} /></div>
+        <div className="mshell-hero" key={selected}><ShellArt shell={selected} large /></div>
       </div>
       <div ref={shelf} className="mshell-shelf" onKeyDown={event => {
         if (event.key === 'ArrowRight') move(1)

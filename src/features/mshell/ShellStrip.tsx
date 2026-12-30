@@ -5,18 +5,20 @@ import { jobProgress, mshellIds, mshellNames } from '../../core/mshell/mshell.po
 import { useSystemStore } from '../../core/state/system.store'
 import type { ShellId } from '../../core/types/system.types'
 import { useDesktopStore } from '../shell/core/desktop.store'
-import { shellAssets, shellIcon } from '../shell/core/shell.assets'
+import { shellIcon } from '../shell/core/shell.assets'
 import { useViewport, windowBox } from '../shell/core/viewport'
 import { appIcon } from '../shell/desktop/shell-apps'
 import { useMShellUI } from './mshell.ui'
 import { ShellArt } from './ShellArt'
+import { useShellPicture } from './shell-pictures'
 
 /* Windows 10X as it is right now, like the desktops of the task view. */
 function DesktopMiniature() {
   const view = useViewport()
+  const desktop = useShellPicture('windows-10x-desktop')
   const windows = useDesktopStore(state => state.windows)
   return (
-    <div className="mshell-art mshell-mini" aria-hidden="true" style={{ backgroundImage: `url("${shellAssets.wallpaperThumbnail}")` }}>
+    <div className="mshell-art mshell-mini" aria-hidden="true" style={{ backgroundImage: `url("${desktop}")` }}>
       {windows.filter(win => !win.minimized).toSorted((a, b) => a.z - b.z).map(win => {
         const box = windowBox(win, view)
         return <span key={win.id} style={{
@@ -24,7 +26,6 @@ function DesktopMiniature() {
           width: `${box.width / view.width * 100}%`, height: `${box.height / view.height * 100}%`,
         }}><img src={shellIcon(appIcon(win.app))} alt="" /></span>
       })}
-      <i />
     </div>
   )
 }

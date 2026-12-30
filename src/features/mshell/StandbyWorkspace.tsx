@@ -45,9 +45,9 @@ export function StandbyWorkspace({ shell }: { shell: ShellId }) {
   const change = <button type="button" onClick={() => open('overview')}><WindowMultipleSwap20Regular />{t('mshell.title')}</button>
   return (
     <main className="mshell-standby" data-shell={shell}>
-      <div className="mshell-standby-back"><ShellArt shell={shell} /></div>
+      <div className="mshell-standby-back"><ShellArt shell={shell} backdrop /></div>
       {phase === 'desktop' && <section>
-        <div className="mshell-standby-art"><ShellArt shell={shell} /></div>
+        <div className="mshell-standby-art"><ShellArt shell={shell} large /></div>
         <span className="mshell-eyebrow">{t(`shells:categories.${shellCatalog[shell].category}`)}</span>
         <h1>{mshellNames[shell]}</h1>
         <p>{t('mshell.standby.body', { shell: mshellNames[shell] })}</p>
