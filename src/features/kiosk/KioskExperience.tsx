@@ -57,7 +57,7 @@ export function KioskExperience({ suspended }: { suspended: boolean }) {
       {shown === 'shell-startup' && <KioskStartup reducedMotion={reducedMotion} />}
       {access && <div className="ki-access" data-stage={shown} inert={covered}>{shown === 'signin' ? <KioskSignIn /> : <KioskLock />}</div>}
       {shown === 'shell-welcome' && <div className="ki-welcome">
-        <h1>{t('access.welcome')}</h1><p>{t('access.preparing')}</p><OOBEProgressRing label={t('access.preparing')} /></div>}
+        <h1>{t('access.welcome')}</h1><p>{t('access.preparing')}</p><OOBEProgressRing size={48} label={t('access.preparing')} /></div>}
       {shown === 'shutdown' && <div className="ki-off">
         <button type="button" onClick={() => useSystemStore.getState().powerShell('start')}>{t('desktop:power.on')}</button></div>}
       {!suspended && brightness < 100 && <div className="ki-dim" style={{ opacity: (100 - brightness) / 130 }} />}

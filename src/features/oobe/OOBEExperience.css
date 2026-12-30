@@ -18,3 +18,7 @@
 .wcos-oobe-experience[data-stage="error"] {
   background: #ffffff;
 }
+
+.wcos-oobe-experience[data-dark][data-stage="interactive"] {
+  background: #000000;
+}

@@ -8,6 +8,7 @@ interface SetupWindowProps {
   titleBar?: ReactNode
   branding?: ReactNode
   navigation?: ReactNode
+  entrance?: boolean
 }
 
 export default function SetupWindow({
@@ -15,12 +16,14 @@ export default function SetupWindow({
   titleBar,
   branding,
   navigation,
+  entrance = false,
 }: SetupWindowProps) {
   return (
     <section
       className="wcos-setup-window wcos-solid wcos-elevation-medium"
       aria-label="Ventana de instalación de Windows"
       data-has-branding={Boolean(branding)}
+      data-entrance={entrance || undefined}
     >
       {titleBar && (
         <div className="wcos-setup-window-titlebar">

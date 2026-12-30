@@ -62,7 +62,7 @@ export function PhoneLinkScreen() {
       {linked || linking ? (
         <div className="wcos-oobe-phone-status" role="status">
           {linking
-            ? <OOBEProgressRing label={t('phoneLink.linking')} />
+            ? <OOBEProgressRing size={48} label={t('phoneLink.linking')} />
             : <CheckmarkCircle24Filled aria-hidden="true" />}
           <span>{t(linking ? 'phoneLink.linking' : 'phoneLink.linked')}</span>
         </div>

@@ -9,7 +9,7 @@ interface OOBEProgressRingProps {
 
 export function OOBEProgressRing({
   label,
-  size = 48,
+  size = 64,
   duration = 1.4,
 }: OOBEProgressRingProps) {
   const style = {
@@ -33,18 +33,18 @@ export function OOBEProgressRing({
           className="wcos-oobe-progress-track"
           cx="24"
           cy="24"
-          r="20"
+          r="21"
           fill="none"
-          strokeWidth="3.5"
+          strokeWidth="5.5"
         />
 
         <circle
           cx="24"
           cy="24"
-          r="20"
+          r="21"
           fill="none"
           stroke="currentColor"
-          strokeWidth="3.5"
+          strokeWidth="5.5"
           strokeLinecap="round"
         />
       </svg>

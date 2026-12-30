@@ -38,7 +38,7 @@ export function BootToSetupEntrance({ children, restarting }: {
   }, [stage, restarting, quality])
   useEffect(() => {
     if (stage !== 'animating' || !reducedMotion) return
-    const timer = window.setTimeout(() => setStage('ready'), 1819)
+    const timer = window.setTimeout(() => setStage('ready'), 300)
     return () => window.clearTimeout(timer)
   }, [stage, reducedMotion])
   return <div

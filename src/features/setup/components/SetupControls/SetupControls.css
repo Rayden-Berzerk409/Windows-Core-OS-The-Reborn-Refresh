@@ -55,17 +55,6 @@
   /* Preserve the existing window layout */
 
   display: contents;
-
-  /* Progress Motion Tokens */
-
---setup-progress-determinate-duration: 320ms;
-
---setup-progress-determinate-easing:
-  cubic-bezier(0.16, 1, 0.3, 1);
-
---setup-progress-indeterminate-duration: 2000ms;
-
---setup-progress-indeterminate-easing: linear;
 }
 
 /* ========================================

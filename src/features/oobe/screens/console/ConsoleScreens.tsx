@@ -9,7 +9,7 @@ import { ControllerArt } from '../../../gamepad/ControllerArt'
 import { Glyph } from '../../../gamepad/Glyph'
 import { XboxLogo } from '../../../gamepad/XboxLogo'
 import { usePadButtons } from '../../../gamepad/pad.ui'
-import { OOBEProgressRing } from '../../components/OOBEProgressRing'
+import { OOBEProgressBar } from '../../components/OOBEProgressBar'
 import { useOOBEStore } from '../../core/oobe.store'
 import { useOOBETransition } from '../../core/oobe-transition'
 import { AccountScreenLayout } from '../account/AccountScreenLayout'
@@ -235,7 +235,7 @@ export function ConsoleSettingsScreen() {
       visual={<div className="wcos-oobe-illustration wcos-console-cloud" aria-hidden="true"><i /><i /><i /><XboxLogo /></div>}>
       <h1>{t('setup.settings.title')}</h1>
       <p>{t('setup.settings.body')}</p>
-      <OOBEProgressRing label={t('setup.settings.title')} />
+      <OOBEProgressBar label={t('setup.settings.title')} duration={1.8} />
     </AccountScreenLayout>
   )
 }

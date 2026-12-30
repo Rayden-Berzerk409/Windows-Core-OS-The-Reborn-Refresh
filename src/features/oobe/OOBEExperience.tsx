@@ -146,6 +146,10 @@ export function OOBEExperience() {
         : 'error'
     })
 
+  /* What the window opens over: the last frame of the cinematic, white on
+     every shell but Scarlett, or the black of a restart. */
+  const [resumed] = useState(() => useSystemStore.getState().oobeResume !== null)
+
   /* Windows 11 hides the offline path until OOBE\BypassNRO.
      Express mode offers it directly. */
   const offlineAvailable = useSystemStore(
@@ -422,6 +426,7 @@ export function OOBEExperience() {
     <main
       className="wcos-oobe-experience"
       data-shell={isConsole ? 'scarlett' : undefined}
+      data-dark={isConsole || resumed || undefined}
       data-stage={completed ? 'post-oobe-complete' : atCheckpoint ? 'post-oobe' : stage}
     >
       {isConsole && stage === 'interactive' && !atCheckpoint && <PadHost />}

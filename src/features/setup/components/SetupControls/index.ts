@@ -28,22 +28,12 @@ export { default as SetupCheckBox }
 export { default as SetupSelectionList }
   from './SetupSelectionList'
 
-/* Feedback Controls */
-
-export { default as SetupProgressBar }
-  from './SetupProgressBar'
-
 /* Public Types */
 
 export type {
   SetupSelectionListColumn,
   SetupSelectionListItem,
 } from './SetupSelectionList'
-
-export type {
-  SetupProgressBarMode,
-  SetupProgressBarStatus,
-} from './SetupProgressBar'
 
 export {
   default as SetupOptionCard,

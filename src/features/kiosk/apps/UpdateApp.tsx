@@ -26,7 +26,7 @@ export function UpdateApp() {
 
   return <div className="ki-update">
     <header>
-      {stage === 'idle' ? <CheckmarkCircle48Filled data-good /> : working && !paused ? <OOBEProgressRing label={t(`update.${stage}`)} /> : <ArrowSyncCircle48Regular />}
+      {stage === 'idle' ? <CheckmarkCircle48Filled data-good /> : working && !paused ? <OOBEProgressRing size={48} label={t(`update.${stage}`)} /> : <ArrowSyncCircle48Regular />}
       <div><h1>{paused ? t('update.offline') : t(`update.${stage}`)}</h1>
         <p>{stage === 'idle' ? (checkedAt ? t('update.last', { value: moment(checkedAt) }) : t('update.never'))
           : stage === 'restart' ? t('update.restartBody') : stage === 'searching' ? '' : t('update.total', { count: items.length, size: total })}</p></div>

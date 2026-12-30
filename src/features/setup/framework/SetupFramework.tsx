@@ -12,6 +12,8 @@ import { SetupControlsProvider } from '../components/SetupControls'
 
 export interface SetupFrameworkProps {
   initialization?: ReactNode
+  /** The window comes back after the initialization. */
+  returning?: boolean
   children: ReactNode
   shell: SetupShellIdentity
   screenKey: string
@@ -26,6 +28,7 @@ export interface SetupFrameworkProps {
 
 export default function SetupFramework({
   initialization,
+  returning = false,
   children,
   shell,
   screenKey,
@@ -48,6 +51,7 @@ export default function SetupFramework({
           reducedMotion={reducedMotion}
         >
           <SetupWindow
+            entrance={returning && !reducedMotion}
             titleBar={
               <SetupTitleBar
                 effectiveTheme={effectiveTheme}

@@ -55,22 +55,41 @@ background-size: cover;
    Sizes come from the Windows 11 OOBE theme. */
 
 .wcos-oobe-frame {
-  position: relative;
+  --oobe-frame-width: min(90%, 1048px);
 
-  width: min(90%, 1048px);
+  position: relative;
+  flex-shrink: 0;
+
+  width: var(--oobe-frame-width);
   height: min(100% - 104px, 664px);
+}
+
+/* The window opens as in Windows 11: it arrives wide and closes in at the
+   sides, never up or down, while the page behind appears. */
+.wcos-oobe-layout[data-entrance="true"] {
+  animation: wcos-oobe-screen-enter 600ms cubic-bezier(.3, .2, .4, .9) backwards;
+}
+
+.wcos-oobe-layout[data-entrance="true"] .wcos-oobe-frame {
+  animation: wcos-oobe-frame-enter 900ms cubic-bezier(.3, .2, .4, .9) backwards;
+}
+
+@keyframes wcos-oobe-frame-enter {
+  from {
+    width: calc(var(--oobe-frame-width) * 1.252);
+  }
 }
 
 @media (min-width: 1441px) {
   .wcos-oobe-frame {
-    width: min(90%, 1200px);
+    --oobe-frame-width: min(90%, 1200px);
     height: min(100% - 104px, 760px);
   }
 }
 
 @media (min-width: 2560px) {
   .wcos-oobe-frame {
-    width: min(90%, 1600px);
+    --oobe-frame-width: min(90%, 1600px);
     height: min(100% - 104px, 1024px);
   }
 }
@@ -481,7 +500,7 @@ background-size: cover;
 }
 
 .wcos-oobe-progress-ring circle:not(.wcos-oobe-progress-track) {
-  stroke-dasharray: 28 126;
+  stroke-dasharray: 28 132;
   stroke-linecap: round;
 
   animation:
@@ -498,18 +517,18 @@ background-size: cover;
 
 @keyframes wcos-oobe-ring-dash {
   0% {
-    stroke-dasharray: 5 126;
+    stroke-dasharray: 6 132;
     stroke-dashoffset: 0;
   }
 
   50% {
-    stroke-dasharray: 85 126;
+    stroke-dasharray: 88 132;
     stroke-dashoffset: -18;
   }
 
   100% {
-    stroke-dasharray: 5 126;
-    stroke-dashoffset: -120;
+    stroke-dasharray: 6 132;
+    stroke-dashoffset: -126;
   }
 }
 
@@ -518,7 +537,7 @@ background-size: cover;
 
 @media (max-width: 800px) {
   .wcos-oobe-frame {
-    width: calc(100% - 32px);
+    --oobe-frame-width: calc(100% - 32px);
     height: calc(100% - 104px);
   }
 
@@ -559,6 +578,7 @@ background-size: cover;
 /* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
+  .wcos-oobe-layout,
   .wcos-oobe-layout *,
   .wcos-oobe-layout *::before,
   .wcos-oobe-layout *::after {

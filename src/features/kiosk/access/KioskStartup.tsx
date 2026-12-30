@@ -36,7 +36,7 @@ export function KioskStartup({ reducedMotion }: { reducedMotion: boolean }) {
   return (
     <div className="ki-startup" role="status" aria-label={t('access.starting')} data-leaving={duration * (1 - progress) < 700}>
       <BoardArt live={false} />
-      <OOBEProgressRing label={t('access.starting')} />
+      <OOBEProgressRing size={48} label={t('access.starting')} />
       <p>{updating ? t('access.updating', { percent: Math.floor(progress * 100) }) : t('access.starting')}</p>
       {updating && <p>{t('access.keepOn')}</p>}
     </div>

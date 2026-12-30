@@ -27,6 +27,7 @@ interface OOBELayoutProps {
   utilities?: ReactNode
   variant?: 'split' | 'centered'
   busy?: boolean
+  entrance?: boolean
 }
 
 export function OOBELayout({
@@ -36,6 +37,7 @@ export function OOBELayout({
   utilities,
   variant = 'split',
   busy = false,
+  entrance = false,
 }: OOBELayoutProps) {
   const { t } = useTranslation('oobe')
 
@@ -67,6 +69,7 @@ export function OOBELayout({
       data-variant={variant}
       data-rendering-profile={quality}
       data-loading={loading}
+      data-entrance={entrance || undefined}
       data-keeps-illustration={keepsIllustration}
       aria-busy={busy || loading}
       style={layoutStyle}

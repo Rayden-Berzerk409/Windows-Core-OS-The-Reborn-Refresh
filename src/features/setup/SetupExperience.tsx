@@ -305,6 +305,7 @@ export default function SetupExperience() {
         <SetupInitializationExperience quality={quality} mode={experienceMode}
           reducedMotion={reducedMotion} onComplete={completeInitialization} embedded />
       ) : undefined}
+      returning={initialized}
       shell={getSetupShellIdentity(selectedShell)}
       screenKey={previewScreen}
       {...screenDetails[previewScreen]}
